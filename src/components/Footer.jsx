@@ -59,45 +59,29 @@ const footerColumns = [
   ]
 ];
 
-export default function Footer() {
+const DEFAULT_FOOTER_DATA = {
+  socials: {
+    instagram: '#',
+    linkedin: '#',
+    whatsapp: '#',
+    phone: 'tel:+1234567890'
+  },
+  reachUs: {
+    supportEmail: 'support@oxavyn.com',
+    salesEmail: 'sales@oxavyn.com',
+    registeredOffice: '123 Innovation Drive, Tech Park Sector 5, New Delhi 110001, India',
+    corporateOffice: 'Oxavyn HQ, Tower B, Level 15, Cyber City, Gurugram, Haryana 122002'
+  }
+};
+
+export default function Footer({
+  initialShowStudentSections = true,
+  initialFooterData = DEFAULT_FOOTER_DATA
+}) {
   const [openSection, setOpenSection] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [showStudentSections, setShowStudentSections] = useState(true);
-  const [footerData, setFooterData] = useState({
-    socials: {
-      instagram: '#',
-      linkedin: '#',
-      whatsapp: '#',
-      phone: 'tel:+1234567890'
-    },
-    reachUs: {
-      supportEmail: 'support@oxavyn.com',
-      salesEmail: 'sales@oxavyn.com',
-      registeredOffice: '123 Innovation Drive, Tech Park Sector 5, New Delhi 110001, India',
-      corporateOffice: 'Oxavyn HQ, Tower B, Level 15, Cyber City, Gurugram, Haryana 122002'
-    }
-  });
-
-  // Fetch settings to conditionally hide student sections and load footer data
-  useEffect(() => {
-    const fetchSettings = async () => {
-      try {
-        const res = await fetch('/api/settings');
-        if (res.ok) {
-          const data = await res.json();
-          if (data.settings) {
-            data.settings.forEach(setting => {
-              if (setting.key === 'showStudentSections') setShowStudentSections(setting.value);
-              if (setting.key === 'footer_data') setFooterData(setting.value);
-            });
-          }
-        }
-      } catch (err) {
-        console.error("Failed to fetch settings", err);
-      }
-    };
-    fetchSettings();
-  }, []);
+  const showStudentSections = initialShowStudentSections;
+  const footerData = initialFooterData || DEFAULT_FOOTER_DATA;
 
   useEffect(() => {
     const handleResize = () => {

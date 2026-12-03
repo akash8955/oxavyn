@@ -322,3 +322,37 @@ a {
     /* Kept parallax (fixed) on mobile per request */
   }
 }
+
+/* Instant Route Transition Fallback */
+.route-loading-wrapper {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding-top: 80px;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.route-loading-spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 3px solid rgba(108, 92, 231, 0.2);
+  border-top-color: var(--accent-primary);
+  animation: route-spin 0.7s linear infinite;
+}
+
+.route-loading-text {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+@keyframes route-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

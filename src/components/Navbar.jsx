@@ -57,24 +57,6 @@ export default function Navbar({ initialShowStudentSections = true }) {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
-  // Fetch settings to conditionally toggle student dropdown vs simple banner page link
-  useEffect(() => {
-    const fetchSettings = async () => {
-      try {
-        const res = await fetch('/api/settings?key=showStudentSections');
-        if (res.ok) {
-          const data = await res.json();
-          if (data.setting !== null && data.setting !== undefined) {
-            setShowStudentSections(data.setting.value);
-          }
-        }
-      } catch (err) {
-        console.error("Failed to fetch settings", err);
-      }
-    };
-    fetchSettings();
-  }, [pathname]);
-
   // Transform links: When student sections are disabled, make "Students" a simple page link
   const processedNavLinks = navLinks.map(link => {
     if (link.name === "Students") {

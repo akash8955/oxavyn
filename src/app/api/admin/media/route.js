@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import connectToDatabase from '../../../../lib/db';
 import Media from '../../../../models/Media';
 
@@ -50,7 +51,9 @@ export async function POST(req) {
     
     const data = await req.json();
     const newMedia = await Media.create(data);
-    
+    revalidateTag('global-media', 'max');
+    revalidatePath('/', 'layout');
+
     return NextResponse.json({ message: 'Media created successfully', media: newMedia }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ message: 'Failed to create media', error: error.message }, { status: 500 });

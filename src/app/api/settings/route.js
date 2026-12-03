@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import dbConnect from '@/lib/db';
 import Settings from '@/models/Settings';
 
@@ -37,6 +38,8 @@ export async function POST(req) {
         );
         results.push(updated);
       }
+      revalidateTag('global-settings', 'max');
+      revalidatePath('/', 'layout');
       return NextResponse.json({ success: true, settings: results });
     } else {
       const { key, value } = body;
@@ -45,6 +48,8 @@ export async function POST(req) {
         { value },
         { new: true, upsert: true }
       );
+      revalidateTag('global-settings', 'max');
+      revalidatePath('/', 'layout');
       return NextResponse.json({ success: true, setting: updated });
     }
   } catch (error) {

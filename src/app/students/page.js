@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation';
-import connectToDatabase from '@/lib/db';
-import Settings from '@/models/Settings';
+import { getShowStudentSections } from '@/lib/globalData';
 import './StudentBanner.css';
 
 export const metadata = {
@@ -33,12 +32,10 @@ export const metadata = {
   },
 };
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 600;
 
 export default async function StudentsPage() {
-  await connectToDatabase();
-  const settingsDoc = await Settings.findOne({ key: 'showStudentSections' }).lean();
-  const showStudentSections = settingsDoc ? settingsDoc.value !== false : true;
+  const showStudentSections = await getShowStudentSections();
 
   // When toggle is ON, student dropdown feature is enabled and banner page is hidden
   if (showStudentSections) {

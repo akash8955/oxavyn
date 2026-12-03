@@ -28,18 +28,15 @@ export const metadata = {
   },
 };
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 600;
 
 import { redirect } from "next/navigation";
-import connectToDatabase from "@/lib/db";
-import Settings from "@/models/Settings";
+import { getShowStudentSections } from "@/lib/globalData";
 import InternshipClient from "./InternshipClient";
 import "./Internship.css";
 
 export default async function InternshipsPage() {
-  await connectToDatabase();
-  const settingsDoc = await Settings.findOne({ key: 'showStudentSections' }).lean();
-  const showStudentSections = settingsDoc ? settingsDoc.value !== false : true;
+  const showStudentSections = await getShowStudentSections();
 
   if (!showStudentSections) {
     redirect('/students');

@@ -102,7 +102,7 @@ export default function NotFound() {
         <div className="text-content">
           <h2 className="title">Oops! We broke the connection.</h2>
           <p className="description">Our little bot pulled the wrong wire and the page you are looking for is gone. Don't worry, you can head back to safety.</p>
-          <Link href="/" className="btn-home">
+          <Link href="/home" className="btn-home">
             <span className="btn-text">Go Back Home</span>
             <span className="btn-icon">⚡</span>
           </Link>

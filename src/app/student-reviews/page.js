@@ -2,15 +2,15 @@ import mongoose from 'mongoose';
 import { notFound } from 'next/navigation';
 
 import connectToDatabase from '@/lib/db';
+import { getShowStudentSections } from '@/lib/globalData';
 import StudentReview from '../../models/StudentReview';
-import Settings from '../../models/Settings';
 import StudentReviewsClient from './StudentReviewsClient';
 
 export const metadata = {
   title: 'Student Reviews | Oxavyn',
   description: 'Hear from our alumni. Discover how our internships and foundational programs have transformed careers.',
 };
-export const dynamic = 'force-dynamic';
+export const revalidate = 600;
 
 async function getReviews() {
   await connectToDatabase();
@@ -19,9 +19,7 @@ async function getReviews() {
 }
 
 export default async function StudentReviewsPage() {
-  await connectToDatabase();
-  const settingsDoc = await Settings.findOne({ key: 'showStudentSections' }).lean();
-  const showStudentSections = settingsDoc ? settingsDoc.value !== false : true;
+  const showStudentSections = await getShowStudentSections();
 
   if (!showStudentSections) {
     notFound();

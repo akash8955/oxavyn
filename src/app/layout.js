@@ -2,9 +2,7 @@ import { Inter, Outfit } from "next/font/google";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./globals.css";
-import connectToDatabase from '../lib/db';
-import Media from '../models/Media';
-import Settings from '../models/Settings';
+import { getGlobalMedia, getGlobalSettings } from '../lib/globalData';
 import { MediaProvider } from '../components/MediaProvider';
 
 const inter = Inter({
@@ -56,24 +54,13 @@ export const metadata = {
   },
 };
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 600;
 
 export default async function RootLayout({ children }) {
-  let allMedia = [];
-  let showStudentSections = true;
-  
-  try {
-    await connectToDatabase();
-    const mediaDocs = await Media.find({ isActive: true }).lean();
-    allMedia = JSON.parse(JSON.stringify(mediaDocs));
-    
-    const settingsDoc = await Settings.findOne({ key: 'showStudentSections' }).lean();
-    if (settingsDoc && settingsDoc.value !== undefined) {
-      showStudentSections = settingsDoc.value;
-    }
-  } catch (error) {
-    console.error("Global fetch failed:", error);
-  }
+  const [allMedia, { showStudentSections, footerData }] = await Promise.all([
+    getGlobalMedia(),
+    getGlobalSettings(),
+  ]);
 
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
@@ -87,7 +74,10 @@ export default async function RootLayout({ children }) {
         <MediaProvider initialMedia={allMedia}>
           <Navbar initialShowStudentSections={showStudentSections} />
           {children}
-          <Footer />
+          <Footer
+            initialShowStudentSections={showStudentSections}
+            initialFooterData={footerData}
+          />
         </MediaProvider>
       </body>
     </html>

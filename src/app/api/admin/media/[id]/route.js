@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import connectToDatabase from '../../../../../lib/db';
 import Media from '../../../../../models/Media';
 import cloudinary from '../../../../../lib/cloudinary';
@@ -28,7 +29,9 @@ export async function PUT(req, { params }) {
     }
 
     const updatedMedia = await Media.findByIdAndUpdate(id, data, { new: true });
-    
+    revalidateTag('global-media', 'max');
+    revalidatePath('/', 'layout');
+
     return NextResponse.json({ message: 'Media updated successfully', media: updatedMedia });
   } catch (error) {
     return NextResponse.json({ message: 'Failed to update media', error: error.message }, { status: 500 });
@@ -58,7 +61,9 @@ export async function DELETE(req, { params }) {
     }
 
     await Media.findByIdAndDelete(id);
-    
+    revalidateTag('global-media', 'max');
+    revalidatePath('/', 'layout');
+
     return NextResponse.json({ message: 'Media deleted successfully' });
   } catch (error) {
     return NextResponse.json({ message: 'Failed to delete media', error: error.message }, { status: 500 });
