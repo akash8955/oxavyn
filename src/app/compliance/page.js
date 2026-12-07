@@ -37,13 +37,7 @@ export const revalidate = 600;
 export default function Compliance() {
   return (
     <main style={{ minHeight: '100vh', background: 'var(--background)' }}>
-      <DynamicBackground page="LEGAL" section="Compliance" title="Banner Image" className="parallax-banner vh-80">
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8))', zIndex: 1 }}></div>
-        <div className="banner-content animate-fade-in" style={{ position: 'relative', zIndex: 2 }}>
-          <h1 style={{ color: 'white', WebkitTextFillColor: 'white', textShadow: '0 4px 12px rgba(0,0,0,0.6)' }}>Compliance</h1>
-          <p style={{ color: 'white', textShadow: '0 2px 8px rgba(0,0,0,0.6)' }}>We prioritize security, transparency, and trust in all our operations.</p>
-        </div>
-      </DynamicBackground>
+      <DynamicBackground page="LEGAL" section="Compliance" title="Banner Image" className="parallax-banner vh-110" />
 
       <div style={{ position: 'relative', maxWidth: '1000px', margin: '0 auto', padding: '4rem 2rem' }}>
         <div className="glass-panel animate-fade-in delay-1" style={{ padding: '3rem' }}>

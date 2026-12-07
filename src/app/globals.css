@@ -271,8 +271,8 @@ a {
     /* Kept parallax (fixed) on mobile per request */
   }
   .vh-80, .vh-90, .vh-110 {
-    height: 70vh;
-    min-height: 70vh;
+    height: 85vh;
+    min-height: 85vh;
   }
 }
 
@@ -302,6 +302,10 @@ a {
 
 /* GLOBAL PARALLAX BANNER STYLES */
 .global-dynamic-banner {
+  position: relative;
+  z-index: 2;
+  background-color: var(--background);
+  background-image: var(--banner-desktop, none);
   background-attachment: fixed !important;
   background-position: top center !important;
   background-repeat: no-repeat !important;
@@ -317,8 +321,10 @@ a {
 
 @media (max-width: 768px) {
   .global-dynamic-banner {
-    height: 70vh !important;
-    min-height: 70vh !important;
+    background-image: var(--banner-mobile, var(--banner-desktop, none));
+    background-position: center center !important;
+    height: 85vh !important;
+    min-height: 85vh !important;
     /* Kept parallax (fixed) on mobile per request */
   }
 }

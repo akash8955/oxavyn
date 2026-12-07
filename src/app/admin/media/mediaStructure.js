@@ -13,7 +13,14 @@ export const mediaStructure = [
   {
     title: 'ABOUT',
     children: [
-      { title: 'About Banner', slots: [{ title: 'Banner Image', type: 'image' }] },
+      {
+        title: 'About Banner',
+        isResponsiveBanner: true,
+        slots: [
+          { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+          { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+        ]
+      },
       { title: 'About Oxavyn', slots: Array.from({ length: 3 }, (_, i) => ({ title: `Image ${i + 1}`, type: 'image' })) },
       { title: 'Why Us Better', slots: [{ title: 'Image', type: 'image' }] },
       { title: 'Our 6D Approach', slots: [{ title: 'Image', type: 'image' }] },
@@ -46,8 +53,7 @@ export const mediaStructure = [
       {
         title: 'AI Development',
         slots: [
-          { title: 'Build With Intelligence', type: 'video' },
-          { title: 'See Intelligence in Motion', type: 'video' }
+          { title: 'Build With Intelligence', type: 'video' }
         ]
       }
     ]
@@ -128,50 +134,141 @@ export const mediaStructure = [
   {
     title: 'CAREERS',
     children: [
-      { title: 'Careers Banner', slots: [{ title: 'Career Banner Image', type: 'image' }] },
+      {
+        title: 'Careers Banner',
+        isResponsiveBanner: true,
+        slots: [
+          { title: 'Career Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+          { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+        ]
+      },
       { title: 'Careers Video', slots: [{ title: 'A Career Built For', type: 'video' }] },
       { title: 'Why Join', slots: [{ title: 'Why Join Oxavyn', type: 'image' }] }
     ]
   },
   {
     title: 'FAQ',
-    children: [{ title: 'FAQ Banner', slots: [{ title: 'Banner Image', type: 'image' }] }]
+    children: [{
+      title: 'FAQ Banner',
+      isResponsiveBanner: true,
+      slots: [
+        { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+        { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+      ]
+    }]
   },
   {
     title: 'CONTACT',
-    children: [{ title: 'Contact Banner', slots: [{ title: 'Banner Image', type: 'image' }] }]
+    children: [{
+      title: 'Contact Banner',
+      isResponsiveBanner: true,
+      slots: [
+        { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+        { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+      ]
+    }]
   },
   {
     title: 'CASE STUDIES',
-    children: [{ title: 'Case Studies Banner', slots: [{ title: 'Banner Image', type: 'image' }] }]
+    children: [{
+      title: 'Case Studies Banner',
+      isResponsiveBanner: true,
+      slots: [
+        { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+        { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+      ]
+    }]
   },
   {
     title: 'BLOG',
-    children: [{ title: 'Blog Banner', slots: [{ title: 'Banner Image', type: 'image' }] }]
+    children: [{
+      title: 'Blog Banner',
+      isResponsiveBanner: true,
+      slots: [
+        { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+        { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+      ]
+    }]
   },
   {
     title: 'HELP CENTER',
-    children: [{ title: 'Help Center Banner', slots: [{ title: 'Banner Image', type: 'image' }] }]
+    children: [{
+      title: 'Help Center Banner',
+      isResponsiveBanner: true,
+      slots: [
+        { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+        { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+      ]
+    }]
   },
   {
     title: 'STUDENT REVIEWS',
-    children: [{ title: 'Student Reviews Banner', slots: [{ title: 'Banner Image', type: 'image' }] }]
+    children: [{
+      title: 'Student Reviews Banner',
+      isResponsiveBanner: true,
+      slots: [
+        { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+        { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+      ]
+    }]
   },
   {
     title: 'CLIENT SUCCESS STORIES',
-    children: [{ title: 'Client Success Stories Banner', slots: [{ title: 'Banner Image', type: 'image' }] }]
+    children: [{
+      title: 'Client Success Stories Banner',
+      isResponsiveBanner: true,
+      slots: [
+        { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+        { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+      ]
+    }]
   },
   {
     title: 'TECHNOLOGY GUIDE',
-    children: [{ title: 'Technology Guide Banner', slots: [{ title: 'Banner Image', type: 'image' }] }]
+    children: [{
+      title: 'Technology Guide Banner',
+      isResponsiveBanner: true,
+      slots: [
+        { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+        { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+      ]
+    }]
   },
   {
     title: 'LEGAL',
     children: [
-      { title: 'Terms & Conditions', slots: [{ title: 'Banner Image', type: 'image' }] },
-      { title: 'Privacy Policy', slots: [{ title: 'Banner Image', type: 'image' }] },
-      { title: 'Compliance', slots: [{ title: 'Banner Image', type: 'image' }] },
-      { title: 'Refund & Cancellation Policy', slots: [{ title: 'Banner Image', type: 'image' }] }
+      {
+        title: 'Terms & Conditions',
+        isResponsiveBanner: true,
+        slots: [
+          { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+          { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+        ]
+      },
+      {
+        title: 'Privacy Policy',
+        isResponsiveBanner: true,
+        slots: [
+          { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+          { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+        ]
+      },
+      {
+        title: 'Compliance',
+        isResponsiveBanner: true,
+        slots: [
+          { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+          { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+        ]
+      },
+      {
+        title: 'Refund & Cancellation Policy',
+        isResponsiveBanner: true,
+        slots: [
+          { title: 'Banner Image', label: 'Laptop Banner Image', device: 'laptop', type: 'image' },
+          { title: 'Mobile Banner Image', label: 'Mobile Banner Image', device: 'mobile', type: 'image' }
+        ]
+      }
     ]
   }
 ];

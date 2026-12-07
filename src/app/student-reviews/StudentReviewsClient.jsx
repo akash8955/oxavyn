@@ -94,13 +94,7 @@ const ReviewSlider = ({ title, reviews }) => {
       <div className="reviews-ambient-bg"></div>
 
       {/* Banner Section */}
-      <DynamicBackground page="STUDENT REVIEWS" section="Student Reviews Banner" title="Banner Image" className="reviews-banner">
-        <div className="reviews-banner-overlay"></div>
-        <div className="reviews-banner-content animate-fade-in">
-          <h1>Student Excellence</h1>
-          <p>Hear from the brilliant minds who have elevated their careers through our elite programs.</p>
-        </div>
-      </DynamicBackground>
+      <DynamicBackground page="STUDENT REVIEWS" section="Student Reviews Banner" title="Banner Image" className="parallax-banner vh-110" />
 
       <div className="reviews-container">
         {/* Sliders */}

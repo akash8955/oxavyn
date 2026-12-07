@@ -68,9 +68,7 @@ const DEFAULT_FOOTER_DATA = {
   },
   reachUs: {
     supportEmail: 'support@oxavyn.com',
-    salesEmail: 'sales@oxavyn.com',
-    registeredOffice: '123 Innovation Drive, Tech Park Sector 5, New Delhi 110001, India',
-    corporateOffice: 'Oxavyn HQ, Tower B, Level 15, Cyber City, Gurugram, Haryana 122002'
+    contactPhone: '+1234567890'
   }
 };
 
@@ -82,6 +80,18 @@ export default function Footer({
   const [isMobile, setIsMobile] = useState(false);
   const showStudentSections = initialShowStudentSections;
   const footerData = initialFooterData || DEFAULT_FOOTER_DATA;
+
+  const rawSocialPhone = footerData?.socials?.phone || '+1234567890';
+  const socialPhoneHref = rawSocialPhone.startsWith('tel:')
+    ? rawSocialPhone
+    : `tel:${rawSocialPhone.replace(/[^\d+]/g, '')}`;
+
+  const rawContactPhone =
+    footerData?.reachUs?.contactPhone ||
+    footerData?.socials?.phone ||
+    '+1234567890';
+  const displayPhone = rawContactPhone.replace(/^tel:/i, '').trim();
+  const dialPhoneHref = `tel:${displayPhone.replace(/[^\d+]/g, '')}`;
 
   useEffect(() => {
     const handleResize = () => {
@@ -117,7 +127,7 @@ export default function Footer({
             <a href={footerData.socials.whatsapp} className="social-icon" aria-label="WhatsApp">
               <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12.031 0C5.385 0 0 5.385 0 12.03c0 2.126.551 4.195 1.6 6.02L.031 24l6.104-1.6c1.764.966 3.754 1.474 5.896 1.474 6.645 0 12.029-5.384 12.029-12.03C24.06 5.384 18.675 0 12.031 0zm0 21.84c-1.782 0-3.525-.48-5.056-1.385l-.36-.215-3.76.985.998-3.666-.236-.375C2.617 15.58 2.059 13.84 2.059 12.03c0-5.5 4.477-9.973 9.972-9.973 5.5 0 9.973 4.473 9.973 9.973s-4.473 9.97-9.973 9.97zm5.474-7.465c-.3-.15-1.776-.877-2.052-.977-.275-.1-.475-.15-.675.15-.2.3-.775.975-.95 1.175-.175.2-.35.225-.65.075-1.341-.667-2.38-1.354-3.284-2.585-.233-.317.234-.292.825-1.476.1-.15.05-.282-.025-.432-.075-.15-.675-1.626-.925-2.226-.242-.582-.487-.503-.675-.513-.175-.008-.375-.011-.575-.011-.2 0-.525.075-.8.375-.275.3-1.05 1.025-1.05 2.5s1.075 2.9 1.225 3.1c.15.2 2.115 3.226 5.12 4.526 1.93.834 2.766.726 3.25.61.564-.134 1.776-.726 2.026-1.426.25-.7.25-1.3.175-1.426-.075-.125-.275-.2-.575-.35z"/></svg>
             </a>
-            <a href={footerData.socials.phone} className="social-icon" aria-label="Phone">
+            <a href={socialPhoneHref} className="social-icon" aria-label="Phone">
               <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
             </a>
           </div>
@@ -129,24 +139,54 @@ export default function Footer({
               <a href={`mailto:${footerData.reachUs.supportEmail}`}>{footerData.reachUs.supportEmail}</a>
             </div>
             <div className="reach-us-item">
-              <span className="icon">✉</span>
-              <a href={`mailto:${footerData.reachUs.salesEmail}`}>{footerData.reachUs.salesEmail}</a>
+              <a href={dialPhoneHref} className="reach-us-phone-link" aria-label={`Call ${displayPhone}`}>
+                <span className="icon phone-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <span>{displayPhone}</span>
+              </a>
             </div>
-            
-            <div className="reach-us-item">
-              <span className="icon location-icon">📍</span>
-              <div>
-                <strong>Registered Office Address:</strong>
-                <p style={{ whiteSpace: 'pre-line' }}>{footerData.reachUs.registeredOffice}</p>
-              </div>
-            </div>
-            
-            <div className="reach-us-item">
-              <span className="icon location-icon">📍</span>
-              <div>
-                <strong>Corporate Office Address:</strong>
-                <p style={{ whiteSpace: 'pre-line' }}>{footerData.reachUs.corporateOffice}</p>
-              </div>
+
+            <div className="footer-why-choose">
+              <h3 className="why-choose-title">Why Choose Oxavyn</h3>
+              <ul className="why-choose-list">
+                <li className="why-choose-item">
+                  <span className="why-choose-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </span>
+                  <span>Enterprise-Grade Solutions</span>
+                </li>
+                <li className="why-choose-item">
+                  <span className="why-choose-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+                      <circle cx="12" cy="8" r="2.75" />
+                      <path d="M7.5 19v-1.25A3.75 3.75 0 0 1 11.25 14h1.5a3.75 3.75 0 0 1 3.75 3.75V19" />
+                      <circle cx="5.75" cy="9.5" r="2.1" />
+                      <path d="M2.25 18.5v-1a3 3 0 0 1 3-3h.75" />
+                      <circle cx="18.25" cy="9.5" r="2.1" />
+                      <path d="M21.75 18.5v-1a3 3 0 0 0-3-3H18" />
+                    </svg>
+                  </span>
+                  <span>Expert &amp; Certified Team</span>
+                </li>
+                <li className="why-choose-item">
+                  <span className="why-choose-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
+                      <path d="M4 13v-1a8 8 0 0 1 16 0v1" />
+                      <rect x="2.5" y="12" width="3.5" height="5.5" rx="1.5" />
+                      <rect x="18" y="12" width="3.5" height="5.5" rx="1.5" />
+                      <path d="M20 17.5a3.5 3.5 0 0 1-3.5 3.5H13" />
+                      <rect x="10.5" y="19.5" width="3" height="2" rx="1" />
+                    </svg>
+                  </span>
+                  <span>24×7 Customer Support</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>

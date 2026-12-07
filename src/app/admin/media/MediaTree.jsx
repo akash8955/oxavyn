@@ -1,6 +1,6 @@
 'use client';
 import React, { useState } from 'react';
-import { ChevronDown, ChevronRight, CheckCircle, Circle } from 'lucide-react';
+import { ChevronDown, ChevronRight, CheckCircle, Circle, Monitor, Smartphone } from 'lucide-react';
 
 export default function MediaTree({ structure, mediaList, selectedSlot, onSelect }) {
   const [expanded, setExpanded] = useState({});
@@ -47,13 +47,17 @@ export default function MediaTree({ structure, mediaList, selectedSlot, onSelect
                               page: page.title,
                               section: section.title,
                               title: slot.title,
+                              label: slot.label,
+                              device: slot.device,
                               type: slot.type
                             })}
                           >
                             <span className="status-icon">
                               {filled ? <CheckCircle size={12} className="text-success" /> : <Circle size={12} className="text-gray-light" />}
                             </span>
-                            <span>{slot.title}</span>
+                            {slot.device === 'laptop' && <Monitor size={13} />}
+                            {slot.device === 'mobile' && <Smartphone size={13} />}
+                            <span>{slot.label || slot.title}</span>
                           </div>
                         );
                       })}

@@ -12,13 +12,7 @@ export default function TechGuidesClient({ techGuides = [] }) {
       <div className="tech-ambient-bg"></div>
 
       {/* Banner Section */}
-      <DynamicBackground page="TECHNOLOGY GUIDE" section="Technology Guide Banner" title="Banner Image" className="tech-hero-banner">
-        <div className="tech-hero-overlay"></div>
-        <div className="tech-hero-content animate-fade-in">
-          <h1>Technology Guides</h1>
-          <p>In-depth insights, whitepapers, and technical teardowns from the elite engineering minds at Oxavyn.</p>
-        </div>
-      </DynamicBackground>
+      <DynamicBackground page="TECHNOLOGY GUIDE" section="Technology Guide Banner" title="Banner Image" className="parallax-banner vh-110" />
 
       <div className="tech-main-container">
         {/* Guides Grid */}

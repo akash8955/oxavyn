@@ -147,7 +147,7 @@ export default function UploadModal({ slot, existingMedia, onClose, onSuccess })
         
         <form onSubmit={handleSubmit} className="modal-body">
           <p className="text-gray" style={{ marginBottom: '1.5rem' }}>
-            Uploading for: <span className="font-bold">{slot.page} &gt; {slot.section} &gt; {slot.title}</span>
+            Uploading for: <span className="font-bold">{slot.page} &gt; {slot.section} &gt; {slot.label || slot.title}</span>
           </p>
 
           <div className="form-group">

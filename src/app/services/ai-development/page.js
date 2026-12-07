@@ -7,7 +7,6 @@ import './AiDev.css';
 
 export default function AiDevelopmentPage() {
   const vid1Ref = useRef(null);
-  const vid2Ref = useRef(null);
   
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -272,38 +271,6 @@ export default function AiDevelopmentPage() {
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 3v18h18"></path><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path></svg>
               Predictive Analytics
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 06: VIDEO EXPERIENCE | 500-600vh */}
-      <section id="video-experience" style={{flexDirection: 'column', justifyContent: 'center'}}>
-        <div className="ai-center animate-on-scroll">
-          <span className="ai-eyebrow">VIDEO EXPERIENCE</span>
-          <h2 className="ai-heading" style={{fontSize: 'clamp(36px, 5vw, 56px)'}}>
-            See Intelligence<br/>
-            <span className="ai-gradient-text">In Motion.</span>
-          </h2>
-        </div>
-        
-        <div 
-          className="video-showcase animate-on-scroll"
-          onMouseEnter={() => handleVideoEnter(vid2Ref)}
-          onMouseLeave={() => handleVideoLeave(vid2Ref)}
-        >
-          <div className="vid-particles" style={{top: '-50px', left: '-50px'}}></div>
-          <div className="vid-particles" style={{bottom: '-50px', right: '-50px', background: 'radial-gradient(circle, rgba(99,102,241,0.4) 0%, transparent 70%)'}}></div>
-          
-          <div className="frameless-video">
-            <DynamicMedia 
-              page="SERVICES"
-              section="AI Development"
-              title="See Intelligence in Motion"
-              ref={vid2Ref}
-              playsInline
-              preload="auto"
-              poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'><rect width='100%' height='100%' fill='%23fdf2f8'/><text x='50%' y='50%' font-family='sans-serif' font-size='24' font-weight='bold' fill='%23f472b6' text-anchor='middle' dominant-baseline='middle'>[AI VIDEO 02]</text></svg>"
-            />
           </div>
         </div>
       </section>

@@ -12,9 +12,7 @@ export const DEFAULT_FOOTER_DATA = {
   },
   reachUs: {
     supportEmail: 'support@oxavyn.com',
-    salesEmail: 'sales@oxavyn.com',
-    registeredOffice: '123 Innovation Drive, Tech Park Sector 5, New Delhi 110001, India',
-    corporateOffice: 'Oxavyn HQ, Tower B, Level 15, Cyber City, Gurugram, Haryana 122002',
+    contactPhone: '+1234567890',
   },
 };
 

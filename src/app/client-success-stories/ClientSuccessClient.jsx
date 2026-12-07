@@ -43,13 +43,7 @@ export default function ClientSuccessClient({ stories = [] }) {
       <div className="cs-ambient-bg"></div>
 
       {/* Banner Section */}
-      <DynamicBackground page="CLIENT SUCCESS STORIES" section="Client Success Stories Banner" title="Banner Image" className="cs-hero-banner">
-        <div className="cs-hero-overlay"></div>
-        <div className="cs-hero-content animate-fade-in">
-          <h1>Client Success Stories</h1>
-          <p>Discover how the world's most ambitious enterprises achieve extraordinary results with Oxavyn's bespoke digital solutions.</p>
-        </div>
-      </DynamicBackground>
+      <DynamicBackground page="CLIENT SUCCESS STORIES" section="Client Success Stories Banner" title="Banner Image" className="parallax-banner vh-110" />
 
       <div className="cs-main-container">
         {/* Stories Grid */}

@@ -9,7 +9,7 @@ export default function CaseStudiesClient({ caseStudies = [] }) {
       <div className="case-studies-ambient-bg"></div>
 
       {/* Banner Section */}
-      <DynamicBackground page="CASE STUDIES" section="Case Studies Banner" title="Banner Image" className="cs-banner" />
+      <DynamicBackground page="CASE STUDIES" section="Case Studies Banner" title="Banner Image" className="parallax-banner vh-110" />
 
       <div className="cs-container">
         <div className="cs-list">

@@ -21,13 +21,7 @@ export default function HelpCenterClient() {
       <div className="help-ambient-bg"></div>
 
       {/* Banner Section */}
-      <DynamicBackground page="HELP CENTER" section="Help Center Banner" title="Banner Image" className="help-banner">
-        <div className="help-banner-overlay"></div>
-        <div className="help-banner-content animate-fade-in">
-          <h1>Exquisite Support</h1>
-          <p>Experience our white-glove assistance and connect with our elite advisors.</p>
-        </div>
-      </DynamicBackground>
+      <DynamicBackground page="HELP CENTER" section="Help Center Banner" title="Banner Image" className="parallax-banner vh-110" />
 
       <div className="help-container">
         <div className="help-grid">

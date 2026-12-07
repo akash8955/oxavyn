@@ -22,9 +22,7 @@ export default function SettingsDashboard() {
     },
     reachUs: {
       supportEmail: 'support@oxavyn.com',
-      salesEmail: 'sales@oxavyn.com',
-      registeredOffice: '123 Innovation Drive, Tech Park Sector 5, New Delhi 110001, India',
-      corporateOffice: 'Oxavyn HQ, Tower B, Level 15, Cyber City, Gurugram, Haryana 122002'
+      contactPhone: '+1234567890'
     }
   });
   const [internshipPaymentSettings, setInternshipPaymentSettings] = useState({
@@ -66,7 +64,14 @@ export default function SettingsDashboard() {
             data.settings.forEach(setting => {
               if (setting.key === 'showStudentSections') setShowStudentSections(setting.value);
               if (setting.key === 'contact_map_location') setMapSettings(setting.value);
-              if (setting.key === 'footer_data') setFooterData(setting.value);
+              if (setting.key === 'footer_data' && setting.value) {
+                setFooterData(prev => ({
+                  ...prev,
+                  ...setting.value,
+                  socials: { ...prev.socials, ...(setting.value.socials || {}) },
+                  reachUs: { ...prev.reachUs, ...(setting.value.reachUs || {}) }
+                }));
+              }
               if (setting.key === 'internship_payment_settings') setInternshipPaymentSettings(setting.value);
               if (setting.key === 'course_payment_settings') setCoursePaymentSettings(setting.value);
               if (setting.key === 'foundation_payment_settings') setFoundationPaymentSettings(setting.value);
@@ -430,24 +435,14 @@ export default function SettingsDashboard() {
                 </div>
 
                 <h4 style={{ fontSize: '1rem', color: '#334155', marginBottom: '1rem' }}>Reach Us At</h4>
-                <div style={{ display: 'grid', gap: '1rem' }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Support Email</label>
-                      <input type="text" name="supportEmail" value={footerData.reachUs.supportEmail} onChange={handleFooterReachChange} style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #e2e8f0' }} />
-                    </div>
-                    <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Sales Email</label>
-                      <input type="text" name="salesEmail" value={footerData.reachUs.salesEmail} onChange={handleFooterReachChange} style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #e2e8f0' }} />
-                    </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Support Email</label>
+                    <input type="text" name="supportEmail" value={footerData.reachUs.supportEmail || ''} onChange={handleFooterReachChange} style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #e2e8f0' }} />
                   </div>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Registered Office Address</label>
-                    <textarea name="registeredOffice" value={footerData.reachUs.registeredOffice} onChange={handleFooterReachChange} rows={2} style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #e2e8f0', resize: 'vertical' }} />
-                  </div>
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Corporate Office Address</label>
-                    <textarea name="corporateOffice" value={footerData.reachUs.corporateOffice} onChange={handleFooterReachChange} rows={2} style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #e2e8f0', resize: 'vertical' }} />
+                    <label style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginBottom: '0.25rem' }}>Contact Mobile Number</label>
+                    <input type="tel" name="contactPhone" value={footerData.reachUs.contactPhone || ''} onChange={handleFooterReachChange} placeholder="e.g. +91 98765 43210" style={{ width: '100%', padding: '0.5rem', borderRadius: '4px', border: '1px solid #e2e8f0' }} />
                   </div>
                 </div>
               </div>
