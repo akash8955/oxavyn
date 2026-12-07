@@ -29,13 +29,19 @@ export const metadata = {
 };
 
 import ContactNew from '@/components/ContactNew';
+import { getContactMapSettings } from '@/lib/globalData';
 
+export const revalidate = 600;
 
+export default async function ContactPage() {
+  const { showContactMap, contactMapLocation } = await getContactMapSettings();
 
-export default function ContactPage() {
   return (
     <main>
-      <ContactNew />
+      <ContactNew
+        initialShowMap={showContactMap}
+        initialMapSettings={contactMapLocation}
+      />
     </main>
   );
 }

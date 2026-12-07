@@ -7,6 +7,7 @@ import '../AdminDashboard.css';
 
 export default function SettingsDashboard() {
   const [showStudentSections, setShowStudentSections] = useState(true);
+  const [showContactMap, setShowContactMap] = useState(true);
   const [mapSettings, setMapSettings] = useState({
     title: 'HQ & STUDIO',
     subtitle: 'Oxavyn Gurugram',
@@ -63,6 +64,7 @@ export default function SettingsDashboard() {
           if (data.settings) {
             data.settings.forEach(setting => {
               if (setting.key === 'showStudentSections') setShowStudentSections(setting.value);
+              if (setting.key === 'showContactMap') setShowContactMap(setting.value !== false);
               if (setting.key === 'contact_map_location') setMapSettings(setting.value);
               if (setting.key === 'footer_data' && setting.value) {
                 setFooterData(prev => ({
@@ -93,6 +95,7 @@ export default function SettingsDashboard() {
     try {
       const payload = [
         { key: 'showStudentSections', value: showStudentSections },
+        { key: 'showContactMap', value: showContactMap },
         { key: 'contact_map_location', value: mapSettings },
         { key: 'footer_data', value: footerData },
         { key: 'internship_payment_settings', value: internshipPaymentSettings },
@@ -133,6 +136,23 @@ export default function SettingsDashboard() {
       }
     } catch (err) {
       console.error('Failed to save student toggle', err);
+    }
+  };
+
+  const handleToggleContactMap = async (checked) => {
+    setShowContactMap(checked);
+    try {
+      const res = await fetch('/api/settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: 'showContactMap', value: checked }),
+      });
+      if (res.ok) {
+        setMessage(checked ? 'Contact page map is now visible!' : 'Contact page map is now hidden!');
+        setTimeout(() => setMessage(''), 3500);
+      }
+    } catch (err) {
+      console.error('Failed to save contact map toggle', err);
     }
   };
 
@@ -388,7 +408,18 @@ export default function SettingsDashboard() {
 
               {/* SECTION 2: Contact Page Map */}
               <div style={{ background: '#fff', borderRadius: '12px', padding: '2rem', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
-                <h3 style={{ fontSize: '1.2rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><MapPin size={20} /> Contact Page Map Location</h3>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', gap: '1rem' }}>
+                  <div>
+                    <h3 style={{ fontSize: '1.2rem', marginBottom: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}><MapPin size={20} /> Contact Page Map Location</h3>
+                    <p style={{ color: '#64748b', fontSize: '0.88rem', margin: 0 }}>Show or hide the Google Map section on the Contact page.</p>
+                  </div>
+                  <label style={{ position: 'relative', display: 'inline-block', width: '60px', height: '34px', flexShrink: 0 }} title="Show or hide map on Contact page">
+                    <input type="checkbox" checked={showContactMap} onChange={(e) => handleToggleContactMap(e.target.checked)} style={{ opacity: 0, width: 0, height: 0 }} />
+                    <span style={{ position: 'absolute', cursor: 'pointer', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: showContactMap ? '#10b981' : '#cbd5e1', transition: '.4s', borderRadius: '34px' }}>
+                      <span style={{ position: 'absolute', content: '""', height: '26px', width: '26px', left: showContactMap ? '30px' : '4px', bottom: '4px', backgroundColor: 'white', transition: '.4s', borderRadius: '50%' }} />
+                    </span>
+                  </label>
+                </div>
                 
                 <div style={{ display: 'grid', gap: '1rem' }}>
                   <div>

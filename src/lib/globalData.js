@@ -16,6 +16,13 @@ export const DEFAULT_FOOTER_DATA = {
   },
 };
 
+export const DEFAULT_MAP_SETTINGS = {
+  title: 'HQ & STUDIO',
+  subtitle: 'Oxavyn Gurugram',
+  src: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.0123456!2d77.085!3d28.502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d195c8c5c5c5%3A0x1234567890abcdef!2sUdyog%20Vihar%20Phase%203%2C%20Gurugram!5e0!3m2!1sen!2sin!4v1611234567890!5m2!1sen!2sin',
+  mapLink: 'https://www.google.com/maps?q=416+Phase+III+Udyog+Vihar+Sector+20+Gurugram+Haryana+122008',
+};
+
 const fetchCachedMedia = unstable_cache(
   async () => {
     await connectToDatabase();
@@ -30,11 +37,13 @@ const fetchCachedSettings = unstable_cache(
   async () => {
     await connectToDatabase();
     const docs = await Settings.find({
-      key: { $in: ['showStudentSections', 'footer_data'] },
+      key: { $in: ['showStudentSections', 'footer_data', 'showContactMap', 'contact_map_location'] },
     }).lean();
 
     let showStudentSections = true;
     let footerData = DEFAULT_FOOTER_DATA;
+    let showContactMap = true;
+    let contactMapLocation = DEFAULT_MAP_SETTINGS;
 
     for (const doc of docs) {
       if (doc.key === 'showStudentSections' && doc.value !== undefined) {
@@ -43,9 +52,15 @@ const fetchCachedSettings = unstable_cache(
       if (doc.key === 'footer_data' && doc.value) {
         footerData = JSON.parse(JSON.stringify(doc.value));
       }
+      if (doc.key === 'showContactMap' && doc.value !== undefined) {
+        showContactMap = doc.value !== false;
+      }
+      if (doc.key === 'contact_map_location' && doc.value) {
+        contactMapLocation = JSON.parse(JSON.stringify(doc.value));
+      }
     }
 
-    return { showStudentSections, footerData };
+    return { showStudentSections, footerData, showContactMap, contactMapLocation };
   },
   ['global-settings'],
   { tags: ['global-settings'], revalidate: 600 }
@@ -68,6 +83,8 @@ export async function getGlobalSettings() {
     return {
       showStudentSections: true,
       footerData: DEFAULT_FOOTER_DATA,
+      showContactMap: true,
+      contactMapLocation: DEFAULT_MAP_SETTINGS,
     };
   }
 }
@@ -75,4 +92,9 @@ export async function getGlobalSettings() {
 export async function getShowStudentSections() {
   const { showStudentSections } = await getGlobalSettings();
   return showStudentSections;
+}
+
+export async function getContactMapSettings() {
+  const { showContactMap, contactMapLocation } = await getGlobalSettings();
+  return { showContactMap, contactMapLocation };
 }
