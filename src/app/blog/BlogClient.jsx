@@ -19,12 +19,7 @@ export default function BlogClient({ blogs = [] }) {
       <div className="blog-ambient-bg"></div>
       
       {/* Banner Section */}
-      <DynamicBackground page="BLOG" section="Blog Banner" title="Banner Image" className="blog-banner">
-        <div className="blog-banner-content animate-fade-in">
-          <h1>Insights & Innovations</h1>
-          <p>Discover the latest trends in technology, luxury design, and enterprise solutions.</p>
-        </div>
-      </DynamicBackground>
+      <DynamicBackground page="BLOG" section="Blog Banner" title="Banner Image" className="parallax-banner vh-110" />
 
       {/* Filter Bar */}
       <div className="blog-filter-bar">
