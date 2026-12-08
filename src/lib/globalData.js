@@ -12,7 +12,7 @@ export const DEFAULT_FOOTER_DATA = {
   },
   reachUs: {
     supportEmail: 'support@oxavyn.com',
-    contactPhone: '+1234567890',
+    hrEmail: 'hr@oxavyn.com',
   },
 };
 
@@ -37,10 +37,11 @@ const fetchCachedSettings = unstable_cache(
   async () => {
     await connectToDatabase();
     const docs = await Settings.find({
-      key: { $in: ['showStudentSections', 'footer_data', 'showContactMap', 'contact_map_location'] },
+      key: { $in: ['showStudentSections', 'showSocialIcons', 'footer_data', 'showContactMap', 'contact_map_location'] },
     }).lean();
 
     let showStudentSections = true;
+    let showSocialIcons = true;
     let footerData = DEFAULT_FOOTER_DATA;
     let showContactMap = true;
     let contactMapLocation = DEFAULT_MAP_SETTINGS;
@@ -48,6 +49,9 @@ const fetchCachedSettings = unstable_cache(
     for (const doc of docs) {
       if (doc.key === 'showStudentSections' && doc.value !== undefined) {
         showStudentSections = doc.value !== false;
+      }
+      if (doc.key === 'showSocialIcons' && doc.value !== undefined) {
+        showSocialIcons = doc.value !== false;
       }
       if (doc.key === 'footer_data' && doc.value) {
         footerData = JSON.parse(JSON.stringify(doc.value));
@@ -60,7 +64,7 @@ const fetchCachedSettings = unstable_cache(
       }
     }
 
-    return { showStudentSections, footerData, showContactMap, contactMapLocation };
+    return { showStudentSections, showSocialIcons, footerData, showContactMap, contactMapLocation };
   },
   ['global-settings'],
   { tags: ['global-settings'], revalidate: 600 }
@@ -82,6 +86,7 @@ export async function getGlobalSettings() {
     console.error('Global settings fetch failed:', error);
     return {
       showStudentSections: true,
+      showSocialIcons: true,
       footerData: DEFAULT_FOOTER_DATA,
       showContactMap: true,
       contactMapLocation: DEFAULT_MAP_SETTINGS,
@@ -92,6 +97,11 @@ export async function getGlobalSettings() {
 export async function getShowStudentSections() {
   const { showStudentSections } = await getGlobalSettings();
   return showStudentSections;
+}
+
+export async function getShowSocialIcons() {
+  const { showSocialIcons } = await getGlobalSettings();
+  return showSocialIcons;
 }
 
 export async function getContactMapSettings() {

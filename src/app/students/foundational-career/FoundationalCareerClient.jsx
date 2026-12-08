@@ -252,7 +252,7 @@ export default function FoundationalCareerClient() {
                   <h3 className="fc-course-title">{card.title}</h3>
                   
                   <div className="fc-course-media" style={{ height: '200px' }}>
-                    <DynamicMedia page="STUDENT" section="FOUNDATION" title={`Choose Your Story ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px' }} controls={true} />
+                    <DynamicMedia page="STUDENT" section="FOUNDATION" title={`Choose Your Story ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px' }} controls={true} autoPlay={false} playOnHover={true} />
                   </div>
 
                   <div className="fc-course-tags">

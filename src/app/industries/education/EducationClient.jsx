@@ -117,7 +117,7 @@ export default function EducationClient() {
               style={{ width: '100%', maxWidth: '1100px', margin: '0 auto 3rem' }}
             >
               <div className="career-video-container">
-                <ResponsiveVideo page="INDUSTRIES" section="Education" title="Education Connects" />
+                <ResponsiveVideo page="INDUSTRIES" section="Education" title="Education Connects" controls />
               </div>
             </motion.div>
 

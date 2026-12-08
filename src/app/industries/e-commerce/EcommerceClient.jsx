@@ -114,7 +114,7 @@ export default function EcommerceClient() {
               style={{ width: '100%', maxWidth: '1100px', margin: '0 auto 3rem' }}
             >
               <div className="career-video-container">
-                <ResponsiveVideo page="INDUSTRIES" section="E-Commerce" title="Built Smarter" />
+                <ResponsiveVideo page="INDUSTRIES" section="E-Commerce" title="Built Smarter" controls />
               </div>
             </motion.div>
 

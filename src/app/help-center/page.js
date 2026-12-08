@@ -29,9 +29,11 @@ export const metadata = {
 };
 
 import HelpCenterClient from './HelpCenterClient';
+import { getShowSocialIcons } from '@/lib/globalData';
 
+export const revalidate = 600;
 
-
-export default function HelpCenterPage() {
-  return <HelpCenterClient />;
+export default async function HelpCenterPage() {
+  const showSocialIcons = await getShowSocialIcons();
+  return <HelpCenterClient initialShowSocialIcons={showSocialIcons} />;
 }

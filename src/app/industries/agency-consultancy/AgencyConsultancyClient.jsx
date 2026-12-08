@@ -118,7 +118,7 @@ export default function AgencyConsultancyClient() {
               style={{ width: '100%', maxWidth: '1100px', margin: '0 auto 3rem' }}
             >
               <div className="career-video-container">
-                <ResponsiveVideo page="INDUSTRIES" section="Agencies" title="Connected Agency" />
+                <ResponsiveVideo page="INDUSTRIES" section="Agencies" title="Connected Agency" controls />
               </div>
             </motion.div>
 

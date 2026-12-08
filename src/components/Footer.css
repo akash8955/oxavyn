@@ -108,26 +108,6 @@
   line-height: 1.4;
 }
 
-.reach-us-phone-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: #d1d5db;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.reach-us-phone-link .phone-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 0;
-}
-
-.reach-us-phone-link:hover {
-  color: #ffffff;
-}
-
 .footer-why-choose {
   margin-top: 0.75rem;
 }

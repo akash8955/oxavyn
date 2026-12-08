@@ -1,5 +1,5 @@
 "use client";
-import { mediaStructure } from '../app/admin/media/mediaStructure';
+import { mediaStructure } from '../app/velixa_admin_ops/media/mediaStructure';
 import { useGlobalMedia } from './MediaProvider';
 
 // Precompute managed slot keys once for O(1) lookup across all renders

@@ -3,8 +3,8 @@ import { NextResponse } from 'next/server';
 export function middleware(request) {
   const { pathname } = request.nextUrl;
   
-  // Protect all /admin routes
-  if (pathname.startsWith('/admin')) {
+  // Protect all /velixa_admin_ops routes
+  if (pathname.startsWith('/velixa_admin_ops')) {
     const token = request.cookies.get('auth_token');
     
     // If no token exists, redirect to home page as requested

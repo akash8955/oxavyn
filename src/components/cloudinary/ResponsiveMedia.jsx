@@ -15,12 +15,53 @@ const ResponsiveMedia = React.forwardRef(({
   loop = false,
   controls = false,
   priority = false,
+  playOnHover = false,
   ...props
 }, ref) => {
   // ALL HOOKS MUST BE AT THE TOP LEVEL BEFORE ANY EARLY RETURNS
   const internalVideoRef = useRef(null);
-  const [isMobile, setIsMobile] = useState(false);
+  const isInViewRef = useRef(false);
+  const userMutedRef = useRef(false);
+  const programmaticMuteRef = useRef(false);
+  const programmaticPlayRef = useRef(false);
+  const blockedByAutoplayRef = useRef(false);
   const [imgError, setImgError] = useState(false);
+
+  const setVideoMuted = (video, shouldMute) => {
+    if (!video || video.muted === shouldMute) return;
+    programmaticMuteRef.current = true;
+    video.muted = shouldMute;
+    Promise.resolve().then(() => {
+      programmaticMuteRef.current = false;
+    });
+  };
+
+  const playVideoSafely = (video) => {
+    if (!video) return undefined;
+    programmaticPlayRef.current = true;
+    const playPromise = video.play();
+    Promise.resolve().then(() => {
+      programmaticPlayRef.current = false;
+    });
+    return playPromise;
+  };
+
+  const playVideoWithSound = (video) => {
+    if (!video) return;
+    blockedByAutoplayRef.current = false;
+    window.dispatchEvent(new CustomEvent('video-unmute', { detail: { element: video } }));
+    setVideoMuted(video, false);
+    const playPromise = playVideoSafely(video);
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        // Browser autoplay policy blocked unmuted playback before user gesture; play muted fallback
+        blockedByAutoplayRef.current = true;
+        setVideoMuted(video, true);
+        const mutedPromise = playVideoSafely(video);
+        if (mutedPromise !== undefined) mutedPromise.catch(() => {});
+      });
+    }
+  };
   
   useEffect(() => {
     setImgError(false);
@@ -28,48 +69,63 @@ const ResponsiveMedia = React.forwardRef(({
 
   useEffect(() => {
     if (type !== 'video') return;
-    const handleResize = () => setIsMobile(window.innerWidth <= 768);
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [type]);
+    const video = internalVideoRef.current;
+    if (!video) return;
 
-  useEffect(() => {
-    if (type !== 'video' || !isMobile) return;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting && internalVideoRef.current) {
-          internalVideoRef.current.muted = false;
-          const playPromise = internalVideoRef.current.play();
-          if (playPromise !== undefined) {
-            playPromise.catch(() => {
-              internalVideoRef.current.muted = true;
-              internalVideoRef.current.play().catch(() => {});
-            });
+        const currentVideo = internalVideoRef.current;
+        if (!currentVideo) return;
+
+        if (entry.isIntersecting) {
+          isInViewRef.current = true;
+          if (!playOnHover) {
+            if (!userMutedRef.current) {
+              playVideoWithSound(currentVideo);
+            } else {
+              window.dispatchEvent(new CustomEvent('video-unmute', { detail: { element: currentVideo } }));
+              const p = playVideoSafely(currentVideo);
+              if (p !== undefined) p.catch(() => {});
+            }
           }
-          window.dispatchEvent(new CustomEvent('video-unmute', { detail: { element: internalVideoRef.current } }));
-        } else if (internalVideoRef.current) {
-          internalVideoRef.current.muted = true;
-          internalVideoRef.current.pause();
+        } else {
+          isInViewRef.current = false;
+          userMutedRef.current = false;
+          blockedByAutoplayRef.current = false;
+          setVideoMuted(currentVideo, true);
+          currentVideo.pause();
         }
       });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.35 });
 
-    if (internalVideoRef.current) observer.observe(internalVideoRef.current);
+    observer.observe(video);
     return () => {
-      if (internalVideoRef.current) observer.unobserve(internalVideoRef.current);
+      observer.disconnect();
     };
-  }, [type, isMobile]);
+  }, [type, src, playOnHover]);
 
   useEffect(() => {
     if (type !== 'video') return;
     const handleGlobalUnmute = (e) => {
       if (e.detail.element !== internalVideoRef.current && internalVideoRef.current) {
-        internalVideoRef.current.muted = true;
+        setVideoMuted(internalVideoRef.current, true);
+        internalVideoRef.current.pause();
+      }
+    };
+    const handleFirstInteraction = () => {
+      const currentVideo = internalVideoRef.current;
+      if (currentVideo && isInViewRef.current && blockedByAutoplayRef.current && !userMutedRef.current) {
+        playVideoWithSound(currentVideo);
       }
     };
     window.addEventListener('video-unmute', handleGlobalUnmute);
-    return () => window.removeEventListener('video-unmute', handleGlobalUnmute);
+    window.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
+    window.addEventListener('keydown', handleFirstInteraction, { passive: true });
+    return () => {
+      window.removeEventListener('video-unmute', handleGlobalUnmute);
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('keydown', handleFirstInteraction);
+    };
   }, [type]);
 
   if (!src) return null;
@@ -87,22 +143,24 @@ const ResponsiveMedia = React.forwardRef(({
   };
 
   const handleMouseEnter = () => {
-    if (type !== 'video' || isMobile || !internalVideoRef.current) return;
-    internalVideoRef.current.muted = false;
-    const playPromise = internalVideoRef.current.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        // If unmuting is blocked by browser, revert to muted and play again
-        internalVideoRef.current.muted = true;
-        internalVideoRef.current.play().catch(() => {});
-      });
-    }
-    window.dispatchEvent(new CustomEvent('video-unmute', { detail: { element: internalVideoRef.current } }));
+    if (type !== 'video' || !internalVideoRef.current) return;
+    userMutedRef.current = false;
+    playVideoWithSound(internalVideoRef.current);
   };
 
-  const handleMouseLeave = () => {
-    if (type !== 'video' || isMobile || !internalVideoRef.current) return;
-    internalVideoRef.current.muted = true;
+  const handleVideoPlay = () => {
+    if (programmaticPlayRef.current || type !== 'video' || !internalVideoRef.current) return;
+    window.dispatchEvent(new CustomEvent('video-unmute', { detail: { element: internalVideoRef.current } }));
+    if (!userMutedRef.current) {
+      setVideoMuted(internalVideoRef.current, false);
+    }
+  };
+
+  const handleVolumeChange = () => {
+    if (programmaticMuteRef.current || !internalVideoRef.current) return;
+    if (isInViewRef.current) {
+      userMutedRef.current = internalVideoRef.current.muted;
+    }
   };
 
   // Video logic
@@ -116,15 +174,16 @@ const ResponsiveMedia = React.forwardRef(({
           poster={posterUrl}
           className={className}
           style={style}
-          autoPlay={autoPlay}
+          autoPlay={playOnHover ? false : autoPlay}
           muted={muted}
           loop={loop}
           playsInline
           controls={controls}
-          preload={autoPlay ? "auto" : "none"}
+          preload={!playOnHover && autoPlay ? "auto" : "metadata"}
           ref={setRefs}
           onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
+          onPlay={handleVideoPlay}
+          onVolumeChange={handleVolumeChange}
           {...props}
         />
       );
@@ -134,15 +193,16 @@ const ResponsiveMedia = React.forwardRef(({
           src={src}
           className={className}
           style={style}
-          autoPlay={autoPlay}
+          autoPlay={playOnHover ? false : autoPlay}
           muted={muted}
           loop={loop}
           playsInline
           controls={controls}
-          preload={autoPlay ? "auto" : "none"}
+          preload={!playOnHover && autoPlay ? "auto" : "metadata"}
           ref={setRefs}
           onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
+          onPlay={handleVideoPlay}
+          onVolumeChange={handleVolumeChange}
           {...props}
         />
       );

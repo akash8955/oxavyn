@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { mediaStructure } from '../app/admin/media/mediaStructure';
+import { mediaStructure } from '../app/velixa_admin_ops/media/mediaStructure';
 import ResponsiveMedia from './cloudinary/ResponsiveMedia';
 import { useGlobalMedia } from './MediaProvider';
 

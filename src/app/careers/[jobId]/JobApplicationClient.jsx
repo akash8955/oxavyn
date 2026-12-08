@@ -167,7 +167,7 @@ export default function JobApplicationClient({ jobId }) {
           )}
         </div>
 
-        {isSubmitted ? (
+        {job.detailedDescription && (isSubmitted ? (
           <div className="success-message glass-panel animate-fade-in delay-1">
             <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
             <h2>Application Submitted Successfully!</h2>
@@ -390,7 +390,7 @@ export default function JobApplicationClient({ jobId }) {
               </div>
             </form>
           </div>
-        )}
+        ))}
       </div>
     </div>
   );

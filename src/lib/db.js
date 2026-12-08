@@ -14,25 +14,38 @@ async function connectToDatabase() {
       "Please define the MONGODB_URI environment variable"
     );
   }
-  if (cached.conn) {
+  if (cached.conn && mongoose.connection.readyState === 1) {
     return cached.conn;
   }
 
-  if (!cached.promise) {
+  const connectOnce = () => {
     const opts = {
       bufferCommands: false,
+      maxPoolSize: 5,
+      serverSelectionTimeoutMS: 30000,
     };
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-      return mongoose;
-    });
+    return mongoose.connect(MONGODB_URI, opts).then((m) => m);
+  };
+
+  if (!cached.promise) {
+    cached.promise = connectOnce();
   }
-  
+
   try {
     cached.conn = await cached.promise;
   } catch (e) {
     cached.promise = null;
-    throw e;
+    cached.conn = null;
+    // Retry once on transient Atlas network resets
+    cached.promise = connectOnce();
+    try {
+      cached.conn = await cached.promise;
+    } catch (retryErr) {
+      cached.promise = null;
+      cached.conn = null;
+      throw retryErr;
+    }
   }
 
   return cached.conn;

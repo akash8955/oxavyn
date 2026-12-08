@@ -120,7 +120,7 @@ export default function HealthcareClient() {
               style={{ width: '100%', maxWidth: '1100px', margin: '0 auto 3rem' }}
             >
               <div className="career-video-container">
-                <ResponsiveVideo page="INDUSTRIES" section="Healthcare" title="Transform Healthcare" />
+                <ResponsiveVideo page="INDUSTRIES" section="Healthcare" title="Transform Healthcare" controls />
               </div>
             </motion.div>
 

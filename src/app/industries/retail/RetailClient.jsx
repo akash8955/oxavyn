@@ -116,7 +116,7 @@ export default function RetailClient() {
               style={{ width: '100%', maxWidth: '1100px', margin: '0 auto 3rem' }}
             >
               <div className="career-video-container">
-                <ResponsiveVideo page="INDUSTRIES" section="Retail" title="The Modern Retail" />
+                <ResponsiveVideo page="INDUSTRIES" section="Retail" title="The Modern Retail" controls />
               </div>
             </motion.div>
 

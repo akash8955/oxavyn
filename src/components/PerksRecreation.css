@@ -1,6 +1,6 @@
 .perks-section {
   padding: 100px 20px;
-  background: linear-gradient(135deg, #e8e2ff 0%, #fff3e2 100%);
+  background: linear-gradient(135deg, #fdf4ff 0%, #fff7ea 52%, #effaff 100%);
   width: 100%;
   position: relative;
   overflow: hidden;
@@ -17,7 +17,7 @@
   text-align: center;
   font-size: 3rem;
   font-weight: 800;
-  color: #3b2b73;
+  color: #111827;
   margin-bottom: 60px;
 }
 

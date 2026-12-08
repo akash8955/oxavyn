@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { mediaStructure } from '../app/admin/media/mediaStructure';
+import { mediaStructure } from '../app/velixa_admin_ops/media/mediaStructure';
 import ResponsiveMedia from './cloudinary/ResponsiveMedia';
 import './ResponsiveVideo.css';
 
@@ -7,7 +7,7 @@ import './ResponsiveVideo.css';
 const mediaCache = {};
 const CACHE_TTL = 5000; // 5 seconds
 
-export default function ResponsiveVideo({ page, section, title, src: fallbackSrc, className = "" }) {
+export default function ResponsiveVideo({ page, section, title, src: fallbackSrc, className = "", controls = false }) {
   // Check if this component is managed by the admin panel
   const isManagedByAdmin = () => {
     if (!page || !section || !title) return false;
@@ -76,6 +76,7 @@ export default function ResponsiveVideo({ page, section, title, src: fallbackSrc
         autoPlay
         loop
         muted
+        controls={controls}
       />
     </div>
   );

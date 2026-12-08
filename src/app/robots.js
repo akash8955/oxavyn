@@ -3,7 +3,7 @@ export default function robots() {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin/', '/api/', '/private/'],
+      disallow: ['/velixa_admin_ops/', '/velixa_admin_login_ops', '/velixa_admin_signup_ops', '/api/', '/private/'],
     },
     sitemap: 'https://oxavyn.com/sitemap.xml',
   }
