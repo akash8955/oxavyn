@@ -14,9 +14,7 @@ const footerColumns = [
         { name: "AI Development", href: "/services/ai-development" },
         { name: "Generative AI", href: "/services/generative-ai" },
         { name: "Machine Learning", href: "/services/machine-learning" },
-        { name: "Data Analytics", href: "/services/data-analytics" },
         { name: "Business Intelligence", href: "/services/business-intelligence" },
-        { name: "Data Science", href: "/services/data-science" },
         { name: "Workflow Automation", href: "/services/workflow-automation" },
         { name: "CRM Automation", href: "/services/crm-automation" },
         { name: "Business Process Automation", href: "/services/business-process-automation" }
@@ -72,20 +70,43 @@ const DEFAULT_FOOTER_DATA = {
   }
 };
 
+const DEFAULT_PAGE_VISIBILITY = {
+  showSaasDevelopment: true,
+  showBusinessProcessAutomation: true,
+  showFoodBeverage: true,
+  showHelpCenter: true,
+};
+
 export default function Footer({
   initialShowStudentSections = true,
   initialShowSocialIcons = true,
+  initialPageVisibility = DEFAULT_PAGE_VISIBILITY,
   initialFooterData = DEFAULT_FOOTER_DATA
 }) {
   const [openSection, setOpenSection] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
-  const showStudentSections = initialShowStudentSections;
+  const [showStudentSections, setShowStudentSections] = useState(initialShowStudentSections);
   const [showSocialIcons, setShowSocialIcons] = useState(initialShowSocialIcons);
+  const [pageVisibility, setPageVisibility] = useState({
+    ...DEFAULT_PAGE_VISIBILITY,
+    ...(initialPageVisibility || {}),
+  });
   const [footerData, setFooterData] = useState(initialFooterData || DEFAULT_FOOTER_DATA);
+
+  useEffect(() => {
+    setShowStudentSections(initialShowStudentSections);
+  }, [initialShowStudentSections]);
 
   useEffect(() => {
     setShowSocialIcons(initialShowSocialIcons);
   }, [initialShowSocialIcons]);
+
+  useEffect(() => {
+    setPageVisibility({
+      ...DEFAULT_PAGE_VISIBILITY,
+      ...(initialPageVisibility || {}),
+    });
+  }, [initialPageVisibility]);
 
   useEffect(() => {
     setFooterData(initialFooterData || DEFAULT_FOOTER_DATA);
@@ -99,14 +120,24 @@ export default function Footer({
         if (!res.ok || !isMounted) return;
         const data = await res.json();
         if (!data.settings || !isMounted) return;
+        const nextVis = {};
         data.settings.forEach((setting) => {
+          if (setting.key === 'showStudentSections' && setting.value !== undefined) {
+            setShowStudentSections(setting.value !== false);
+          }
           if (setting.key === 'showSocialIcons' && setting.value !== undefined) {
             setShowSocialIcons(setting.value !== false);
+          }
+          if (setting.key in DEFAULT_PAGE_VISIBILITY && setting.value !== undefined) {
+            nextVis[setting.key] = setting.value !== false;
           }
           if (setting.key === 'footer_data' && setting.value) {
             setFooterData(setting.value);
           }
         });
+        if (Object.keys(nextVis).length > 0) {
+          setPageVisibility((prev) => ({ ...prev, ...nextVis }));
+        }
       } catch (err) {
         console.error('Failed to sync footer settings', err);
       }
@@ -243,6 +274,10 @@ export default function Footer({
                     {group.links
                       .filter(link => {
                         if (link.name === "Student Reviews" && !showStudentSections) return false;
+                        if (link.href === "/services/saas-development" && !pageVisibility.showSaasDevelopment) return false;
+                        if ((link.name === "Business Process Automation" || link.href === "/services/business-process-automation") && !pageVisibility.showBusinessProcessAutomation) return false;
+                        if (link.name === "Food & Beverage" && !pageVisibility.showFoodBeverage) return false;
+                        if ((link.name === "Help Center" || link.href === "/help-center") && !pageVisibility.showHelpCenter) return false;
                         return true;
                       })
                       .map((link, i) => (

@@ -6,7 +6,17 @@ import { usePathname } from "next/navigation";
 import "./Navbar.css";
 import { navLinks } from "./navData";
 
-export default function Navbar({ initialShowStudentSections = true }) {
+const DEFAULT_PAGE_VISIBILITY = {
+  showSaasDevelopment: true,
+  showBusinessProcessAutomation: true,
+  showFoodBeverage: true,
+  showHelpCenter: true,
+};
+
+export default function Navbar({
+  initialShowStudentSections = true,
+  initialPageVisibility = DEFAULT_PAGE_VISIBILITY,
+}) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
@@ -41,10 +51,51 @@ export default function Navbar({ initialShowStudentSections = true }) {
   }, [pathname]);
 
   const [showStudentSections, setShowStudentSections] = useState(initialShowStudentSections);
+  const [pageVisibility, setPageVisibility] = useState({
+    ...DEFAULT_PAGE_VISIBILITY,
+    ...(initialPageVisibility || {}),
+  });
 
   useEffect(() => {
     setShowStudentSections(initialShowStudentSections);
   }, [initialShowStudentSections]);
+
+  useEffect(() => {
+    setPageVisibility({
+      ...DEFAULT_PAGE_VISIBILITY,
+      ...(initialPageVisibility || {}),
+    });
+  }, [initialPageVisibility]);
+
+  useEffect(() => {
+    let isMounted = true;
+    const syncVisibility = async () => {
+      try {
+        const res = await fetch('/api/settings', { cache: 'no-store' });
+        if (!res.ok || !isMounted) return;
+        const data = await res.json();
+        if (!data.settings || !isMounted) return;
+        const nextVis = {};
+        data.settings.forEach((setting) => {
+          if (setting.key === 'showStudentSections' && setting.value !== undefined) {
+            setShowStudentSections(setting.value !== false);
+          }
+          if (setting.key in DEFAULT_PAGE_VISIBILITY && setting.value !== undefined) {
+            nextVis[setting.key] = setting.value !== false;
+          }
+        });
+        if (Object.keys(nextVis).length > 0) {
+          setPageVisibility((prev) => ({ ...prev, ...nextVis }));
+        }
+      } catch (err) {
+        console.error('Failed to sync navbar settings', err);
+      }
+    };
+    syncVisibility();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -57,16 +108,32 @@ export default function Navbar({ initialShowStudentSections = true }) {
     return () => document.removeEventListener('click', handleClickOutside);
   }, []);
 
-  // Transform links: When student sections are disabled, make "Students" a simple page link
+  // Transform links: hide disabled student sections and disabled service pages
   const processedNavLinks = navLinks.map(link => {
-    if (link.name === "Students") {
-      if (!showStudentSections) {
-        return {
-          name: "Students",
-          href: "/students",
-          isDropdown: false
-        };
-      }
+    if (link.name === "Students" && !showStudentSections) {
+      return {
+        name: "Students",
+        href: "/students",
+        isDropdown: false
+      };
+    }
+    if (link.name === "Services" && link.rows) {
+      return {
+        ...link,
+        rows: link.rows.map(row => ({
+          ...row,
+          columns: row.columns
+            .map(col => ({
+              ...col,
+              items: col.items.filter(item => {
+                if (item.href === '/services/saas-development' && !pageVisibility.showSaasDevelopment) return false;
+                if (item.href === '/services/business-process-automation' && !pageVisibility.showBusinessProcessAutomation) return false;
+                return true;
+              })
+            }))
+            .filter(col => col.items.length > 0)
+        }))
+      };
     }
     return link;
   });

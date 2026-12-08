@@ -57,10 +57,28 @@ export const metadata = {
 export const revalidate = 600;
 
 export default async function RootLayout({ children }) {
-  const [allMedia, { showStudentSections, showSocialIcons, footerData }] = await Promise.all([
+  const [
+    allMedia,
+    {
+      showStudentSections,
+      showSocialIcons,
+      showSaasDevelopment,
+      showBusinessProcessAutomation,
+      showFoodBeverage,
+      showHelpCenter,
+      footerData,
+    },
+  ] = await Promise.all([
     getGlobalMedia(),
     getGlobalSettings(),
   ]);
+
+  const pageVisibility = {
+    showSaasDevelopment,
+    showBusinessProcessAutomation,
+    showFoodBeverage,
+    showHelpCenter,
+  };
 
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
@@ -72,11 +90,15 @@ export default async function RootLayout({ children }) {
       </head>
       <body>
         <MediaProvider initialMedia={allMedia}>
-          <Navbar initialShowStudentSections={showStudentSections} />
+          <Navbar
+            initialShowStudentSections={showStudentSections}
+            initialPageVisibility={pageVisibility}
+          />
           {children}
           <Footer
             initialShowStudentSections={showStudentSections}
             initialShowSocialIcons={showSocialIcons}
+            initialPageVisibility={pageVisibility}
             initialFooterData={footerData}
           />
         </MediaProvider>

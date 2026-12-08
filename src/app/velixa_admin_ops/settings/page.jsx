@@ -7,6 +7,10 @@ import '../AdminDashboard.css';
 
 export default function SettingsDashboard() {
   const [showStudentSections, setShowStudentSections] = useState(true);
+  const [showSaasDevelopment, setShowSaasDevelopment] = useState(true);
+  const [showBusinessProcessAutomation, setShowBusinessProcessAutomation] = useState(true);
+  const [showFoodBeverage, setShowFoodBeverage] = useState(true);
+  const [showHelpCenter, setShowHelpCenter] = useState(true);
   const [showSocialIcons, setShowSocialIcons] = useState(true);
   const [showContactMap, setShowContactMap] = useState(true);
   const [mapSettings, setMapSettings] = useState({
@@ -64,7 +68,11 @@ export default function SettingsDashboard() {
           const data = await res.json();
           if (data.settings) {
             data.settings.forEach(setting => {
-              if (setting.key === 'showStudentSections') setShowStudentSections(setting.value);
+              if (setting.key === 'showStudentSections') setShowStudentSections(setting.value !== false);
+              if (setting.key === 'showSaasDevelopment') setShowSaasDevelopment(setting.value !== false);
+              if (setting.key === 'showBusinessProcessAutomation') setShowBusinessProcessAutomation(setting.value !== false);
+              if (setting.key === 'showFoodBeverage') setShowFoodBeverage(setting.value !== false);
+              if (setting.key === 'showHelpCenter') setShowHelpCenter(setting.value !== false);
               if (setting.key === 'showSocialIcons') setShowSocialIcons(setting.value !== false);
               if (setting.key === 'showContactMap') setShowContactMap(setting.value !== false);
               if (setting.key === 'contact_map_location') setMapSettings(setting.value);
@@ -97,6 +105,10 @@ export default function SettingsDashboard() {
     try {
       const payload = [
         { key: 'showStudentSections', value: showStudentSections },
+        { key: 'showSaasDevelopment', value: showSaasDevelopment },
+        { key: 'showBusinessProcessAutomation', value: showBusinessProcessAutomation },
+        { key: 'showFoodBeverage', value: showFoodBeverage },
+        { key: 'showHelpCenter', value: showHelpCenter },
         { key: 'showSocialIcons', value: showSocialIcons },
         { key: 'showContactMap', value: showContactMap },
         { key: 'contact_map_location', value: mapSettings },
@@ -125,22 +137,65 @@ export default function SettingsDashboard() {
     }
   };
 
-  const handleToggleStudentSections = async (checked) => {
-    setShowStudentSections(checked);
+  const handleToggleVisibility = async (key, checked, setter, label) => {
+    setter(checked);
     try {
       const res = await fetch('/api/settings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ key: 'showStudentSections', value: checked }),
+        body: JSON.stringify({ key, value: checked }),
       });
       if (res.ok) {
-        setMessage(checked ? 'Student & Review features enabled (banner hidden)!' : 'Student & Review features disabled (banner page activated)!');
+        setMessage(checked ? `${label} is now visible!` : `${label} is now hidden!`);
         setTimeout(() => setMessage(''), 3500);
       }
     } catch (err) {
-      console.error('Failed to save student toggle', err);
+      console.error(`Failed to save ${key} toggle`, err);
     }
   };
+
+  const visibilityControls = [
+    {
+      key: 'showStudentSections',
+      title: 'Student & Review Pages',
+      description: 'Toggle the visibility of Student Internships, Foundation, and Student Reviews in the navigation menu and routes.',
+      checked: showStudentSections,
+      setter: setShowStudentSections,
+      label: 'Student & Review Pages',
+    },
+    {
+      key: 'showSaasDevelopment',
+      title: 'SaaS Development Page',
+      description: 'Show or hide the SaaS Development page (/services/saas-development) in navigation and route access.',
+      checked: showSaasDevelopment,
+      setter: setShowSaasDevelopment,
+      label: 'SaaS Development Page',
+    },
+    {
+      key: 'showBusinessProcessAutomation',
+      title: 'Business Process Automation Page',
+      description: 'Show or hide Business Process Automation (/services/business-process-automation) in navigation, footer, and route access.',
+      checked: showBusinessProcessAutomation,
+      setter: setShowBusinessProcessAutomation,
+      label: 'Business Process Automation Page',
+    },
+    {
+      key: 'showFoodBeverage',
+      title: 'Food & Beverage Page Link',
+      description: 'Show or hide the Food & Beverage industry link in the website footer.',
+      checked: showFoodBeverage,
+      setter: setShowFoodBeverage,
+      label: 'Food & Beverage',
+    },
+    {
+      key: 'showHelpCenter',
+      title: 'Help Center Page',
+      description: 'Show or hide the Help Center page (/help-center) in the footer and route access.',
+      checked: showHelpCenter,
+      setter: setShowHelpCenter,
+      label: 'Help Center Page',
+    },
+  ];
 
   const handleToggleContactMap = async (checked) => {
     setShowContactMap(checked);
@@ -407,20 +462,40 @@ export default function SettingsDashboard() {
               
               {/* SECTION 1: Features & Visibility */}
               <div style={{ background: '#fff', borderRadius: '12px', padding: '2rem', boxShadow: '0 4px 6px rgba(0,0,0,0.05)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <div>
-                    <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem' }}>Student & Review Pages</h3>
-                    <p style={{ color: '#64748b', fontSize: '0.9rem' }}>Toggle the visibility of Student Internships, Foundation, and Student Reviews in the navigation menu and routes.</p>
-                  </div>
-                  <label style={{ position: 'relative', display: 'inline-block', width: '60px', height: '34px', flexShrink: 0 }}>
-                    <input type="checkbox" checked={showStudentSections} onChange={(e) => handleToggleStudentSections(e.target.checked)} style={{ opacity: 0, width: 0, height: 0 }} />
-                    <span style={{ position: 'absolute', cursor: 'pointer', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: showStudentSections ? '#10b981' : '#cbd5e1', transition: '.4s', borderRadius: '34px' }}>
-                      <span style={{ position: 'absolute', content: '""', height: '26px', width: '26px', left: showStudentSections ? '30px' : '4px', bottom: '4px', backgroundColor: 'white', transition: '.4s', borderRadius: '50%' }} />
-                    </span>
-                  </label>
+                <h3 style={{ fontSize: '1.2rem', marginBottom: '1.25rem' }}>Page Visibility Settings</h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                  {visibilityControls.map((ctrl, idx) => (
+                    <div
+                      key={ctrl.key}
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: '1rem',
+                        paddingTop: idx > 0 ? '1.25rem' : 0,
+                        borderTop: idx > 0 ? '1px solid #f1f5f9' : 'none',
+                      }}
+                    >
+                      <div>
+                        <h4 style={{ fontSize: '1rem', color: '#334155', margin: '0 0 0.25rem 0' }}>{ctrl.title}</h4>
+                        <p style={{ color: '#64748b', fontSize: '0.88rem', margin: 0 }}>{ctrl.description}</p>
+                      </div>
+                      <label style={{ position: 'relative', display: 'inline-block', width: '60px', height: '34px', flexShrink: 0 }} title={`Show or hide ${ctrl.title}`}>
+                        <input
+                          type="checkbox"
+                          checked={ctrl.checked}
+                          onChange={(e) => handleToggleVisibility(ctrl.key, e.target.checked, ctrl.setter, ctrl.label)}
+                          style={{ opacity: 0, width: 0, height: 0 }}
+                        />
+                        <span style={{ position: 'absolute', cursor: 'pointer', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: ctrl.checked ? '#10b981' : '#cbd5e1', transition: '.4s', borderRadius: '34px' }}>
+                          <span style={{ position: 'absolute', content: '""', height: '26px', width: '26px', left: ctrl.checked ? '30px' : '4px', bottom: '4px', backgroundColor: 'white', transition: '.4s', borderRadius: '50%' }} />
+                        </span>
+                      </label>
+                    </div>
+                  ))}
                 </div>
                 {message && (
-                  <div style={{ marginTop: '0.75rem', fontSize: '0.875rem', color: message.includes('fail') || message.includes('Error') ? '#ef4444' : '#10b981', fontWeight: '500' }}>
+                  <div style={{ marginTop: '1rem', fontSize: '0.875rem', color: message.includes('fail') || message.includes('Error') ? '#ef4444' : '#10b981', fontWeight: '500' }}>
                     {message}
                   </div>
                 )}

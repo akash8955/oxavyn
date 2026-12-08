@@ -1,3 +1,6 @@
+import { notFound } from 'next/navigation';
+import { getGlobalSettings } from '@/lib/globalData';
+
 export const metadata = {
   title: "SaaS Development Company in Jaipur | OXAVYN",
   description: "Build scalable SaaS products with OXAVYN, including product architecture, web applications, subscription systems, integrations and cloud-ready platforms.",
@@ -27,6 +30,10 @@ export const metadata = {
     images: ["/images/oxavyn-digital-transformation.jpg"],
   },
 };
-export default function Layout({ children }) {
+export default async function Layout({ children }) {
+  const { showSaasDevelopment } = await getGlobalSettings();
+  if (!showSaasDevelopment) {
+    notFound();
+  }
   return children;
 }

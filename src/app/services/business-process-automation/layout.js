@@ -1,3 +1,6 @@
+import { notFound } from 'next/navigation';
+import { getGlobalSettings } from '@/lib/globalData';
+
 export const metadata = {
   title: "Business Process Automation Services | OXAVYN",
   description: "OXAVYN helps businesses automate processes, connect systems, reduce repetitive work and create more efficient digital operations.",
@@ -27,6 +30,10 @@ export const metadata = {
     images: ["/images/oxavyn-digital-transformation.jpg"],
   },
 };
-export default function Layout({ children }) {
+export default async function Layout({ children }) {
+  const { showBusinessProcessAutomation } = await getGlobalSettings();
+  if (!showBusinessProcessAutomation) {
+    notFound();
+  }
   return children;
 }

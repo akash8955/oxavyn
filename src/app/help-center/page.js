@@ -28,12 +28,16 @@ export const metadata = {
   },
 };
 
+import { notFound } from 'next/navigation';
 import HelpCenterClient from './HelpCenterClient';
-import { getShowSocialIcons } from '@/lib/globalData';
+import { getGlobalSettings } from '@/lib/globalData';
 
 export const revalidate = 600;
 
 export default async function HelpCenterPage() {
-  const showSocialIcons = await getShowSocialIcons();
-  return <HelpCenterClient initialShowSocialIcons={showSocialIcons} />;
+  const { showHelpCenter, footerData } = await getGlobalSettings();
+  if (!showHelpCenter) {
+    notFound();
+  }
+  return <HelpCenterClient initialFooterData={footerData} />;
 }
