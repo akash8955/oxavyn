@@ -2,6 +2,7 @@ import React from 'react';
 import connectToDatabase from '@/lib/db';
 import Blog from '../../models/Blog';
 import BlogClient from './BlogClient';
+import { ensureSeoBlogsSeeded } from '@/lib/seedSeoBlogs';
 import { SEO_COMPARISON_ARTICLES } from '@/data/seoComparisonArticles';
 import {
   SITE_URL,
@@ -53,20 +54,19 @@ export const metadata = {
 export const revalidate = 600;
 
 async function getBlogs() {
-  let dbBlogs = [];
   try {
     await connectToDatabase();
-    const blogs = await Blog.find().sort({ createdAt: -1 }).lean();
-    dbBlogs = blogs.map((b) => ({
+    await ensureSeoBlogsSeeded();
+    const rawBlogs = await Blog.find().sort({ createdAt: -1 }).lean();
+    const blogs = JSON.parse(JSON.stringify(rawBlogs));
+    return blogs.map((b) => ({
       ...b,
-      _id: b._id.toString(),
-      id: b._id.toString(),
+      id: b.slug || b._id,
     }));
   } catch (err) {
     console.error('Failed to fetch DB blogs:', err);
+    return SEO_COMPARISON_ARTICLES;
   }
-
-  return [...dbBlogs, ...SEO_COMPARISON_ARTICLES];
 }
 
 export default async function BlogPage() {

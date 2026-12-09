@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import connectToDatabase from '@/lib/db';
 import Blog from '../../../models/Blog';
 import BlogArticleClient from './BlogArticleClient';
+import { ensureSeoBlogsSeeded } from '@/lib/seedSeoBlogs';
 import {
   SEO_COMPARISON_ARTICLES,
   getSeoComparisonArticle,
@@ -17,19 +18,28 @@ export function generateStaticParams() {
 }
 
 async function getBlog(id) {
-  const staticArticle = getSeoComparisonArticle(id);
-  if (staticArticle) {
-    return { ...staticArticle, isSeoGuide: true };
-  }
+  try {
+    await connectToDatabase();
+    await ensureSeoBlogsSeeded();
 
-  await connectToDatabase();
-  let blog = null;
-  if (mongoose.Types.ObjectId.isValid(id)) {
-    blog = await Blog.findById(id).lean();
-  }
+    const query = mongoose.Types.ObjectId.isValid(id)
+      ? { $or: [{ _id: id }, { slug: id }] }
+      : { slug: id };
 
-  if (!blog) return null;
-  return { ...blog, _id: blog._id.toString(), id: blog._id.toString() };
+    const rawBlog = await Blog.findOne(query).lean();
+    if (rawBlog) {
+      const blog = JSON.parse(JSON.stringify(rawBlog));
+      return {
+        ...blog,
+        id: blog.slug || blog._id,
+      };
+    }
+    return null;
+  } catch (err) {
+    console.error('Failed to fetch blog from DB:', err);
+    const fallbackArticle = getSeoComparisonArticle(id);
+    return fallbackArticle ? { ...fallbackArticle, isSeoGuide: true } : null;
+  }
 }
 
 export async function generateMetadata({ params }) {

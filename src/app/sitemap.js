@@ -86,39 +86,48 @@ export default async function sitemap() {
     { path: '/compliance', changeFrequency: 'yearly', priority: 0.4 },
   ];
 
-  const entries = staticRoutes
-    .filter((route) => !hiddenRoutes.has(route.path))
-    .map((route) => ({
-      url: `${baseUrl}${route.path || '/'}`,
-      lastModified: new Date(),
-      changeFrequency: route.changeFrequency,
-      priority: route.priority,
-    }));
-
-  for (const article of SEO_COMPARISON_ARTICLES) {
-    entries.push({
-      url: `${baseUrl}/blog/${article.slug}`,
-      lastModified: article.updatedAt ? new Date(article.updatedAt) : new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    });
+  const entries = [];
+  for (const route of staticRoutes) {
+    if (!hiddenRoutes.has(route.path)) {
+      entries.push({
+        url: `${baseUrl}${route.path || '/'}`,
+        lastModified: new Date(),
+        changeFrequency: route.changeFrequency,
+        priority: route.priority,
+      });
+    }
   }
 
   try {
     await connectToDatabase();
+    const { ensureSeoBlogsSeeded } = await import('@/lib/seedSeoBlogs');
+    await ensureSeoBlogsSeeded();
     const [blogs, studies, guides, jobs] = await Promise.all([
-      Blog.find({}, '_id createdAt').lean(),
+      Blog.find({}, '_id slug updatedAt createdAt').lean(),
       CaseStudy.find({}, '_id createdAt').lean(),
       TechGuide.find({}, '_id createdAt').lean(),
       JobPosting.find({}, '_id updatedAt createdAt').lean(),
     ]);
 
+    const seenBlogUrls = new Set();
+    for (const entry of entries) {
+      if (entry.url.includes('/blog/')) seenBlogUrls.add(entry.url);
+    }
+
     for (const b of blogs) {
+      const blogPath = b.slug || b._id.toString();
+      const fullUrl = `${baseUrl}/blog/${blogPath}`;
+      if (seenBlogUrls.has(fullUrl)) continue;
+      seenBlogUrls.add(fullUrl);
       entries.push({
-        url: `${baseUrl}/blog/${b._id.toString()}`,
-        lastModified: b.createdAt ? new Date(b.createdAt) : new Date(),
+        url: fullUrl,
+        lastModified: b.updatedAt
+          ? new Date(b.updatedAt)
+          : b.createdAt
+            ? new Date(b.createdAt)
+            : new Date(),
         changeFrequency: 'monthly',
-        priority: 0.7,
+        priority: b.slug ? 0.8 : 0.7,
       });
     }
 
@@ -150,6 +159,14 @@ export default async function sitemap() {
     }
   } catch (err) {
     console.error('Sitemap dynamic routes fetch failed:', err);
+    for (const article of SEO_COMPARISON_ARTICLES) {
+      entries.push({
+        url: `${baseUrl}/blog/${article.slug}`,
+        lastModified: article.updatedAt ? new Date(article.updatedAt) : new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.8,
+      });
+    }
   }
 
   return entries;
