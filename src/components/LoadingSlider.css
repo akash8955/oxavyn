@@ -1,0 +1,234 @@
+.loading-slider-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 14% 16%, rgba(255, 159, 67, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 86% 84%, rgba(255, 115, 29, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 50% 48%, #ffffff 0%, #fffbf7 60%, #fff6ec 100%);
+}
+
+/* Soft Corner Ribbons */
+.loading-wave {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.loading-wave-top {
+  top: 0;
+  left: 0;
+  width: min(560px, 68vw);
+  height: min(300px, 34vh);
+}
+
+.loading-wave-bottom {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: min(230px, 28vh);
+}
+
+/* Center Stage */
+.loading-slider-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.loading-rings-stage {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+/* Faint Concentric Circular Tracks */
+.loading-track {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.loading-track-outer {
+  width: 274px;
+  height: 274px;
+  border: 1px solid rgba(255, 138, 61, 0.18);
+  box-shadow: 0 0 36px rgba(255, 138, 61, 0.08);
+}
+
+.loading-track-mid {
+  width: 228px;
+  height: 228px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+.loading-track-inner {
+  width: 184px;
+  height: 184px;
+  border: 1px solid rgba(255, 165, 89, 0.22);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 55%, rgba(255, 247, 237, 0.55) 100%);
+}
+
+/* Smooth Rotating Segmented Arcs */
+.loading-arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.loading-arc-outer {
+  animation: oxavyn-spin-cw 8s linear infinite;
+}
+
+.loading-arc-mid {
+  animation: oxavyn-spin-ccw 4.8s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(255, 107, 0, 0.32));
+}
+
+.loading-arc-inner {
+  animation: oxavyn-spin-cw 3.6s linear infinite;
+}
+
+@keyframes oxavyn-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes oxavyn-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.loading-logo-badge {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.loading-slider-logo {
+  width: 168px;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* Caption & Progress Slider */
+.loading-slider-message {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: #374151;
+  letter-spacing: 0.01em;
+  margin: 0 0 14px 0;
+}
+
+.loading-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.loading-progress-track {
+  position: relative;
+  width: 240px;
+  height: 9px;
+  border-radius: 999px;
+  background: #ece8e3;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.loading-progress-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff5500 0%, #ff7b00 60%, #ffa726 100%);
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.45);
+  transition: width 80ms linear;
+}
+
+.loading-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  animation: oxavyn-bar-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes oxavyn-bar-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.loading-progress-percent {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1f2937;
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2ch;
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .loading-rings-stage {
+    width: 240px;
+    height: 240px;
+  }
+
+  .loading-track-outer {
+    width: 220px;
+    height: 220px;
+  }
+
+  .loading-track-mid {
+    width: 182px;
+    height: 182px;
+  }
+
+  .loading-track-inner {
+    width: 148px;
+    height: 148px;
+  }
+
+  .loading-slider-logo {
+    width: 132px;
+  }
+
+  .loading-progress-track {
+    width: 190px;
+  }
+}
