@@ -1,39 +1,62 @@
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  OG_IMAGE_PATH,
+  buildWebDevServiceSchema,
+  buildWebDevBreadcrumbSchema,
+} from '@/lib/seo';
+
+const PAGE_TITLE = "Website & Web App Development Company | OXAVYN";
+const PAGE_DESCRIPTION =
+  "OXAVYN develops responsive business websites, custom web applications and e-commerce platforms with modern design, scalable technology and SEO-friendly foundations.";
+
 export const metadata = {
-  title: "Professional Website Development | Web Development Company",
-  description: "OXAVYN Pvt. Ltd. provides professional website development and custom web applications designed around scalability, security, and long-term business growth.",
-  keywords: [
-    "Professional website development",
-    "Web development company",
-    "web development company in Jaipur",
-    "custom web application development",
-    "OXAVYN Pvt. Ltd."
-  ],
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://oxavyn.com/services/web-development"
+    canonical: `${SITE_URL}/services/web-development`,
   },
   openGraph: {
-    title: "Professional Website Development | OXAVYN Pvt. Ltd.",
-    description: "OXAVYN Pvt. Ltd. provides professional website development and custom web applications designed around scalability, security, and long-term business growth.",
-    url: "https://oxavyn.com/services/web-development",
-    siteName: "OXAVYN Pvt. Ltd.",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}/services/web-development`,
+    siteName: COMPANY_NAME,
     images: [
       {
-        url: "/images/logo.png",
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-      }
+        alt: PAGE_TITLE,
+      },
     ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Professional Website Development | OXAVYN Pvt. Ltd.",
-    description: "OXAVYN Pvt. Ltd. provides professional website development and custom web applications designed around scalability, security, and long-term business growth.",
-    images: ["/images/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE_PATH],
   },
 };
 
 export default function Layout({ children }) {
-  return children;
+  const serviceSchema = buildWebDevServiceSchema();
+  const breadcrumbSchema = buildWebDevBreadcrumbSchema();
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {children}
+    </>
+  );
 }

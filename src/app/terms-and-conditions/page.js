@@ -1,42 +1,83 @@
+import React from 'react';
+import DynamicBackground from '@/components/DynamicBackground';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildBreadcrumbSchema,
+} from '@/lib/seo';
+import { getGlobalSettings } from '@/lib/globalData';
+
+const PAGE_TITLE = 'Terms and Conditions | OXAVYN Website Usage Terms';
+const PAGE_DESCRIPTION =
+  "Review OXAVYN's Terms and Conditions for website access, acceptable use, intellectual property, user responsibilities, service information and applicable terms.";
+const PAGE_PATH = '/terms-and-conditions';
+const PAGE_IMAGE = '/images/seo/terms-and-conditions-oxavyn.webp';
+
 export const metadata = {
-  title: "Terms & Conditions | OXAVYN",
-  description: "Read the OXAVYN Terms & Conditions governing website use, services, projects, payments, intellectual property and related responsibilities.",
-  
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://oxavyn.com/terms-and-conditions"
+    canonical: `${SITE_URL}${PAGE_PATH}`,
   },
   openGraph: {
-    title: "Terms & Conditions | OXAVYN",
-    description: "Read the OXAVYN Terms & Conditions governing website use, services, projects, payments, intellectual property and related responsibilities.",
-    url: "https://oxavyn.com/terms-and-conditions",
-    siteName: "Oxavyn",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}${PAGE_PATH}`,
+    siteName: COMPANY_NAME,
     images: [
       {
-        url: "/images/logo.png",
+        url: PAGE_IMAGE,
         width: 1200,
         height: 630,
-      }
+        alt: PAGE_TITLE,
+      },
     ],
-    locale: "en_US",
-    type: "website",
+    locale: 'en_US',
+    type: 'website',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Terms & Conditions | OXAVYN",
-    description: "Read the OXAVYN Terms & Conditions governing website use, services, projects, payments, intellectual property and related responsibilities.",
-    images: ["/images/logo.png"],
+    card: 'summary_large_image',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [PAGE_IMAGE],
   },
 };
 
-import React from 'react';
-import DynamicBackground from '@/components/DynamicBackground';
-
-
 export const revalidate = 600;
 
-export default function TermsAndConditions() {
+export default async function TermsAndConditions() {
+  const { footerData } = await getGlobalSettings();
+  const organizationSchema = buildOrganizationSchema(footerData);
+  const webPageSchema = buildWebPageSchema({
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: PAGE_PATH,
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Terms and Conditions', path: PAGE_PATH },
+  ]);
+
   return (
     <main style={{ minHeight: '100vh', background: 'var(--background)' }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <h1 className="seo-sr-only">Terms and Conditions</h1>
       <DynamicBackground page="LEGAL" section="Terms & Conditions" title="Banner Image" className="parallax-banner vh-110" />
 
       <div style={{ position: 'relative', maxWidth: '1000px', margin: '0 auto', padding: '4rem 2rem' }}>
@@ -256,6 +297,30 @@ export default function TermsAndConditions() {
 
         </div>
       </div>
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Terms Summary, Project Agreements & Related Pages"
+        eyebrow="OXAVYN WEBSITE TERMS"
+        sections={[
+          {
+            heading: 'Website Usage, Services & Project Agreements Summary',
+            bullets: [
+              'Lawful and responsible usage applies across all website content, forms, and services.',
+              'Actual project deliverables, milestones, IP ownership, timelines, and fees are governed by signed proposals or statements of work.',
+              'Published service descriptions are informational and subject to agreed written project scope.',
+            ],
+          },
+        ]}
+        linksHeading="Related Legal & Service Pages"
+        internalLinks={[
+          { label: 'Privacy Policy', href: '/privacy-policy' },
+          { label: 'Custom Software Services', href: '/services/custom-software' },
+          { label: 'Web Development Services', href: '/services/web-development' },
+          { label: 'Refund and Cancellation', href: '/refund-and-cancellation' },
+          { label: 'Contact OXAVYN', href: '/contact' },
+        ]}
+      />
     </main>
   );
 }

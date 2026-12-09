@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from 'react';
-import Head from 'next/head';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 import './GenAiDev.css';
 
 export default function GenerativeAiPage() {
@@ -24,12 +24,6 @@ export default function GenerativeAiPage() {
   }, []);
 
   return (
-    <>
-      <Head>
-        <title>Generative AI | Oxavyn</title>
-        <meta name="description" content="Oxavyn builds enterprise Generative AI that transforms how organizations create, reason, and operate." />
-      </Head>
-
       <main className="genai-page">
       
       {/* SECTION 01: HERO | 0-100vh */}
@@ -367,7 +361,7 @@ export default function GenerativeAiPage() {
         <div className="genai-cta-container animate-on-scroll">
           <span className="genai-eyebrow">BUILD WITH GENERATIVE AI</span>
           <h2 className="genai-heading" style={{fontSize: 'clamp(32px, 4vw, 48px)', marginBottom: '1rem'}}>
-            Your Ideas. <span className="genai-gradient-text">Amplified by Intelligence.</span>
+            Build Your Generative AI <span className="genai-gradient-text">Application With OXAVYN.</span>
           </h2>
           <p className="genai-desc" style={{margin: '0 auto 2rem', fontSize: '1.1rem'}}>
             Whether you want to create an AI-powered product, transform an existing application, automate a complex workflow, or explore what generative AI can do for your business, Oxavyn can help turn the opportunity into a practical digital experience.
@@ -382,8 +376,97 @@ export default function GenerativeAiPage() {
           </div>
         </div>
       </section>
+
 
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Generative AI Services, LLM Integration FAQs & Related Links"
+        eyebrow="GENERATIVE AI & LLM SOLUTIONS"
+        sections={[
+          {
+            heading: 'Generative AI Development Services',
+            paragraphs: [
+              'OXAVYN helps businesses implement practical Generative AI solutions—from custom LLM integrations and RAG applications to conversational chatbots and workflow assistants.',
+            ],
+            bullets: [
+              'Custom Generative AI application development',
+              'Custom AI chatbot development',
+              'Large Language Model (LLM) & OpenAI API integration',
+              'Retrieval-Augmented Generation (RAG) applications',
+              'AI document processing & summarization',
+              'Knowledge-based AI assistants & business automation',
+            ],
+          },
+          {
+            heading: 'Retrieval-Augmented Generation (RAG) Applications',
+            paragraphs: [
+              'RAG enables AI applications to retrieve verified context from your approved knowledge bases, product documentation, or internal documents before generating responses—useful for customer support, internal search, and document lookup.',
+            ],
+          },
+          {
+            heading: 'LLM Integration & Business Automation',
+            paragraphs: [
+              'Connect Large Language Models into existing websites, mobile apps, customer portals, and software platforms via clean APIs with thoughtful human-in-the-loop review for sensitive tasks.',
+            ],
+          },
+          {
+            heading: 'Business Use Cases for Generative AI',
+            paragraphs: [
+              'Common enterprise and SMB applications supported by Generative AI:',
+            ],
+            bullets: [
+              'Customer support & product information assistance',
+              'Internal knowledge search & document summarization',
+              'Drafting content & structured data extraction',
+              'Conversational search & employee productivity tools',
+            ],
+          },
+        ]}
+        processHeading="Our Generative AI Development Process"
+        processSteps={[
+          'Identify the practical business use case',
+          'Define approved data sources and expected outputs',
+          'Select an appropriate LLM and API architecture',
+          'Design prompts, RAG retrieval, and application workflows',
+          'Develop the frontend experience and backend integration',
+          'Evaluate response quality, latency, and edge cases',
+          'Deploy with access controls and usage monitoring',
+        ]}
+        faqs={[
+          {
+            q: 'What is Generative AI?',
+            a: 'Generative AI refers to AI systems capable of generating text, summaries, structured responses, or media outputs based on input context and prompts.',
+          },
+          {
+            q: 'Can you build a custom AI chatbot?',
+            a: 'Yes. Custom chatbots can be engineered around approved business documents, workflows, and supported LLM APIs.',
+          },
+          {
+            q: 'What is an LLM integration?',
+            a: 'An LLM integration connects a large language model directly into your website, SaaS product, or internal platform via secure APIs.',
+          },
+          {
+            q: 'What is RAG in AI development?',
+            a: 'Retrieval-Augmented Generation (RAG) retrieves relevant excerpts from your selected knowledge sources so responses remain grounded in your business data.',
+          },
+          {
+            q: 'Can Generative AI be integrated into existing software?',
+            a: 'Yes. Suitable APIs and backend services can embed Generative AI workflows cleanly into existing applications.',
+          },
+          {
+            q: 'How much does Generative AI development cost?',
+            a: 'Costs depend on model API usage, data pipelines, retrieval complexity, integrations, and security/monitoring requirements.',
+          },
+        ]}
+        linksHeading="Explore Related OXAVYN Services"
+        internalLinks={[
+          { label: 'AI Development & Integration', href: '/services/ai-development' },
+          { label: 'Machine Learning Solutions', href: '/services/machine-learning' },
+          { label: 'Third-Party API Integration', href: '/services/third-party-integrations' },
+          { label: 'Custom Software Development', href: '/services/custom-software' },
+          { label: 'Contact OXAVYN', href: '/contact' },
+        ]}
+      />
       </main>
-    </>
   );
 }

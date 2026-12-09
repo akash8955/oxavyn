@@ -94,17 +94,24 @@ export default function HeroSlider() {
             aria-hidden={index !== currentSlide}
           >
             <div className="slide-content">
-              <h1 className="slide-title">
-                {slide.title} <br />
-                <span>{slide.subtitle}</span>
-              </h1>
+              {index === 0 ? (
+                <h1 className="slide-title">
+                  {slide.title} <br />
+                  <span>{slide.subtitle}</span>
+                </h1>
+              ) : (
+                <h2 className="slide-title">
+                  {slide.title} <br />
+                  <span>{slide.subtitle}</span>
+                </h2>
+              )}
               <p className="slide-description">{slide.description}</p>
               <Link href={slide.link || "#"} className="btn-primary slide-btn">{slide.cta}</Link>
             </div>
             
             <div className="slide-visual">
               {slide.image.startsWith('/') ? (
-                <DynamicMedia page="HOME" section="Banner" title={`Banner ${slide.id}`} fallbackSrc={slide.image} alt="" className="hero-graphic" priority={index === 0} />
+                <DynamicMedia page="HOME" section="Banner" title={`Banner ${slide.id}`} fallbackSrc={slide.image} alt={`${slide.title} - ${slide.subtitle}`} className="hero-graphic" priority={index === 0} />
               ) : (
                 <div className="glass-panel visual-card">
                   <span className="visual-icon">{slide.image}</span>

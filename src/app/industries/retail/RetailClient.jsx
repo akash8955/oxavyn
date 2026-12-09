@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import DynamicMedia from '@/components/DynamicMedia';
 import ResponsiveVideo from '@/components/ResponsiveVideo';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 
 export default function RetailClient() {
   const [formData, setFormData] = useState({
@@ -164,7 +165,7 @@ export default function RetailClient() {
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <DynamicMedia page="INDUSTRIES" section="Retail" title="Operations Behind" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="Retail" title="Operations Behind" alt="Retail management software connecting customers, inventory, sales, and store operations" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -238,7 +239,7 @@ export default function RetailClient() {
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                <DynamicMedia page="INDUSTRIES" section="Retail" title="Turn Every Customer Interaction" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="Retail" title="Turn Every Customer Interaction" alt="Retail CRM system displaying customer profiles, purchase history, and follow-ups" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -319,7 +320,7 @@ export default function RetailClient() {
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
-                <DynamicMedia page="INDUSTRIES" section="Retail" title="Foundation For Growth" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="Retail" title="Foundation For Growth" alt="Retail ERP inventory and multi-store supply chain workflow dashboard" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -402,7 +403,7 @@ export default function RetailClient() {
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <DynamicMedia page="INDUSTRIES" section="Retail" title="Turn Retail Data" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="Retail" title="Turn Retail Data" alt="Retail sales and inventory analytics dashboard for store performance visibility" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -571,6 +572,94 @@ export default function RetailClient() {
         </div>
       </section>
 
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Retail Software, POS Integration Solutions, FAQs & Links"
+        eyebrow="RETAIL SOFTWARE DEVELOPMENT & FAQ"
+        sections={[
+          {
+            heading: 'Improve Retail Operations With Custom Digital Solutions',
+            paragraphs: [
+              'Retailers coordinate product catalogues, stock movement, customer relationships, supplier orders, and multi-channel store sales simultaneously.',
+              'OXAVYN builds custom retail management software, inventory tracking systems, POS integrations, retail CRM workflows, and executive dashboards that unify store and online operations.',
+            ],
+          },
+          {
+            heading: 'Our Retail Software Development Services',
+            bullets: [
+              'Retail Management Software — tailored systems for store activities and daily operations',
+              'Inventory Management Software — structured product records, stock levels, and movement tracking',
+              'Retail POS Integration — connect compatible POS terminals with inventory and reporting',
+              'Retail CRM Development — customer profiles, purchase history, and retention workflows',
+              'Order Management Solutions — coordinated order handling across stores and online channels',
+              'Multi-Store Management Systems — centralised operational visibility across locations',
+              'Retail Business Dashboards — monitor sales, stock health, and store KPIs',
+              'Retail E-commerce Integration — connect physical retail records with compatible online stores',
+            ],
+          },
+          {
+            heading: 'Features of Custom Retail Software',
+            bullets: [
+              'Product, SKU, pricing, category, and stock movement management',
+              'Multi-store inventory visibility, order workflows, and POS API integration',
+              'Customer relationship tracking, role-based store permissions, and reporting',
+              'Third-party accounting, ERP, and logistics system connectivity',
+            ],
+          },
+          {
+            heading: 'Retail Businesses We Support',
+            paragraphs: [
+              'Custom retail software supports apparel and fashion retailers, jewellery stores, electronics outlets, supermarkets, beauty and personal care shops, home lifestyle brands, multi-location chains, and hybrid online-offline retailers.',
+            ],
+          },
+        ]}
+        processHeading="Our Retail Software Development Process"
+        processSteps={[
+          'Understand your store operations, stock, and sales workflows',
+          'Identify required inventory, CRM, POS, and reporting features',
+          'Plan scalable database and multi-store application architecture',
+          'Design intuitive store staff and management interfaces',
+          'Develop custom software modules and management dashboards',
+          'Integrate compatible POS terminals, e-commerce sites, and APIs',
+          'Test workflows and deploy across retail locations',
+        ]}
+        faqs={[
+          {
+            q: 'What is retail software development?',
+            a: 'Retail software development creates tailored applications and dashboards to manage retail store operations, product inventory, POS workflows, sales, and customer relationships.',
+          },
+          {
+            q: 'Can OXAVYN develop custom inventory management software?',
+            a: 'Yes. OXAVYN develops custom inventory systems tailored to your product variants, warehouse locations, stock alerts, and replenishment workflows.',
+          },
+          {
+            q: 'Can retail software integrate with POS systems?',
+            a: 'Yes, whenever the selected point-of-sale provider supports documented APIs, webhooks, or compatible data sync methods.',
+          },
+          {
+            q: 'Can one retail management system support multiple stores?',
+            a: 'Yes. Multi-store retail platforms can centralise inventory visibility, store permissions, and consolidated performance dashboards across locations.',
+          },
+          {
+            q: 'Can retail software connect with an e-commerce website?',
+            a: 'Yes. Compatible online storefronts can be synchronised with store inventory, product updates, and customer records.',
+          },
+          {
+            q: 'Can OXAVYN develop retail dashboards?',
+            a: 'Yes. Custom retail dashboards can present real-time or scheduled sales, category, inventory, and store metrics in one clear view.',
+          },
+        ]}
+        linksHeading="Related OXAVYN Retail & Engineering Services"
+        internalLinks={[
+          { label: 'Custom Software Development', href: '/services/custom-software' },
+          { label: 'Web Development', href: '/services/web-development' },
+          { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+          { label: 'CRM Automation', href: '/services/crm-automation' },
+          { label: 'Data Analytics', href: '/services/data-analytics' },
+          { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+        ]}
+      />
     </div>
   );
 }

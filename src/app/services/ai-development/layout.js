@@ -1,39 +1,67 @@
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  OG_IMAGE_PATH,
+  buildServiceSchema,
+  buildServiceBreadcrumbSchema,
+} from '@/lib/seo';
+
+const PAGE_TITLE = "AI Development Company | Custom AI Solutions for Business | OXAVYN";
+const PAGE_DESCRIPTION =
+  "OXAVYN develops AI-powered business applications, intelligent automation, machine learning integrations and custom AI solutions tailored to business needs.";
+
 export const metadata = {
-  title: "AI Development & Integration Services | AI Development Company",
-  description: "OXAVYN Pvt. Ltd. develops practical AI solutions and AI integration services for businesses, including Generative AI, intelligent workflows, assistants, and automation.",
-  keywords: [
-    "AI development company",
-    "AI integration services",
-    "AI automation company",
-    "AI development company in Jaipur",
-    "OXAVYN Pvt. Ltd."
-  ],
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://oxavyn.com/services/ai-development"
+    canonical: `${SITE_URL}/services/ai-development`,
   },
   openGraph: {
-    title: "AI Development & Integration Services | OXAVYN Pvt. Ltd.",
-    description: "OXAVYN Pvt. Ltd. develops practical AI solutions and AI integration services for businesses, including Generative AI, intelligent workflows, assistants, and automation.",
-    url: "https://oxavyn.com/services/ai-development",
-    siteName: "OXAVYN Pvt. Ltd.",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}/services/ai-development`,
+    siteName: COMPANY_NAME,
     images: [
       {
-        url: "/images/logo.png",
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-      }
+        alt: PAGE_TITLE,
+      },
     ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Development & Integration Services | OXAVYN Pvt. Ltd.",
-    description: "OXAVYN Pvt. Ltd. develops practical AI solutions and AI integration services for businesses, including Generative AI, intelligent workflows, assistants, and automation.",
-    images: ["/images/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE_PATH],
   },
 };
 
 export default function Layout({ children }) {
-  return children;
+  const serviceSchema = buildServiceSchema({
+    name: 'AI Development & Integration Services',
+    serviceType: 'Artificial Intelligence Development',
+    description: PAGE_DESCRIPTION,
+    path: '/services/ai-development',
+  });
+  const breadcrumbSchema = buildServiceBreadcrumbSchema('AI Development', '/services/ai-development');
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {children}
+    </>
+  );
 }

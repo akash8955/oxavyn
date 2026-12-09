@@ -1,5 +1,6 @@
 import connectToDatabase from '@/lib/db';
 import { getGlobalSettings } from '@/lib/globalData';
+import { SEO_COMPARISON_ARTICLES } from '@/data/seoComparisonArticles';
 import Blog from '@/models/Blog';
 import CaseStudy from '@/models/CaseStudy';
 import TechGuide from '@/models/TechGuide';
@@ -93,6 +94,15 @@ export default async function sitemap() {
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     }));
+
+  for (const article of SEO_COMPARISON_ARTICLES) {
+    entries.push({
+      url: `${baseUrl}/blog/${article.slug}`,
+      lastModified: article.updatedAt ? new Date(article.updatedAt) : new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    });
+  }
 
   try {
     await connectToDatabase();

@@ -1,42 +1,83 @@
+import React from 'react';
+import DynamicBackground from '@/components/DynamicBackground';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildBreadcrumbSchema,
+} from '@/lib/seo';
+import { getGlobalSettings } from '@/lib/globalData';
+
+const PAGE_TITLE = 'Privacy Policy | OXAVYN Website & Data Privacy';
+const PAGE_DESCRIPTION =
+  'Read the OXAVYN Privacy Policy to understand how personal information may be collected, used, protected and managed when you use our website and services.';
+const PAGE_PATH = '/privacy-policy';
+const PAGE_IMAGE = '/images/seo/privacy-policy-oxavyn.webp';
+
 export const metadata = {
-  title: "Privacy Policy | OXAVYN",
-  description: "Read the OXAVYN Privacy Policy to understand how information is collected, used, protected and managed across our website and services.",
-  
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://oxavyn.com/privacy-policy"
+    canonical: `${SITE_URL}${PAGE_PATH}`,
   },
   openGraph: {
-    title: "Privacy Policy | OXAVYN",
-    description: "Read the OXAVYN Privacy Policy to understand how information is collected, used, protected and managed across our website and services.",
-    url: "https://oxavyn.com/privacy-policy",
-    siteName: "Oxavyn",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}${PAGE_PATH}`,
+    siteName: COMPANY_NAME,
     images: [
       {
-        url: "/images/logo.png",
+        url: PAGE_IMAGE,
         width: 1200,
         height: 630,
-      }
+        alt: PAGE_TITLE,
+      },
     ],
-    locale: "en_US",
-    type: "website",
+    locale: 'en_US',
+    type: 'website',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Privacy Policy | OXAVYN",
-    description: "Read the OXAVYN Privacy Policy to understand how information is collected, used, protected and managed across our website and services.",
-    images: ["/images/logo.png"],
+    card: 'summary_large_image',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [PAGE_IMAGE],
   },
 };
 
-import React from 'react';
-import DynamicBackground from '@/components/DynamicBackground';
-
-
 export const revalidate = 600;
 
-export default function PrivacyPolicy() {
+export default async function PrivacyPolicy() {
+  const { footerData } = await getGlobalSettings();
+  const organizationSchema = buildOrganizationSchema(footerData);
+  const webPageSchema = buildWebPageSchema({
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: PAGE_PATH,
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: PAGE_PATH },
+  ]);
+
   return (
     <main style={{ minHeight: '100vh', background: 'var(--background)' }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <h1 className="seo-sr-only">Privacy Policy</h1>
       <DynamicBackground page="LEGAL" section="Privacy Policy" title="Banner Image" className="parallax-banner vh-110" />
 
       <div style={{ position: 'relative', maxWidth: '1000px', margin: '0 auto', padding: '4rem 2rem' }}>
@@ -448,6 +489,28 @@ export default function PrivacyPolicy() {
 
         </div>
       </div>
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Privacy Summary, Data Protection Overview & Related Pages"
+        eyebrow="OXAVYN PRIVACY SUMMARY"
+        sections={[
+          {
+            heading: 'Summary of Information Practices & Your Rights',
+            bullets: [
+              'Information submitted via forms (contact details, business requirements, and enquiry messages) is used to respond and evaluate service requests.',
+              'Technical usage information and essential cookies help operate and secure oxavyn.com.',
+              'Technical and organisational safeguards protect submitted information; requests regarding access, correction, or deletion can be directed via the Contact page.',
+            ],
+          },
+        ]}
+        linksHeading="Related Legal & Contact Pages"
+        internalLinks={[
+          { label: 'Contact OXAVYN', href: '/contact' },
+          { label: 'Terms and Conditions', href: '/terms-and-conditions' },
+          { label: 'Compliance Practices', href: '/compliance' },
+        ]}
+      />
     </main>
   );
 }

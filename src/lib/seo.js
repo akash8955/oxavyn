@@ -1,32 +1,11 @@
 export const SITE_URL = 'https://oxavyn.com';
-export const COMPANY_NAME = 'OXAVYN Pvt. Ltd.';
-export const COMPANY_LEGAL_NAME = 'OXAVYN Private Limited';
+export const COMPANY_NAME = 'OXAVYN';
+export const COMPANY_OFFICIAL_NAME = 'OXAVYN Pvt. Ltd.';
 export const OG_IMAGE_PATH = '/images/logo.png';
 
-export const DEFAULT_SEO_TITLE = 'OXAVYN Pvt. Ltd. | Custom Software & AI Integration Company';
+export const DEFAULT_SEO_TITLE = 'OXAVYN | Custom Software, Website & AI Development Company';
 export const DEFAULT_SEO_DESCRIPTION =
-  'OXAVYN Pvt. Ltd. is a custom software and AI integration company offering professional website development, web and mobile applications, AI solutions, SaaS development, and third-party API integrations.';
-
-export const SHORT_PROFILE_DESCRIPTION =
-  'OXAVYN Pvt. Ltd. is a technology and custom software development company specializing in professional website development, web applications, mobile apps, AI integration, Generative AI, SaaS solutions, CRM, ERP, business automation, and third-party API integrations. We help businesses build scalable digital solutions and accelerate their digital transformation.';
-
-export const SEO_KEYWORDS = [
-  'OXAVYN Pvt. Ltd.',
-  'OXAVYN Private Limited',
-  'OXAVYN',
-  'Custom software development company',
-  'AI development company',
-  'Web development company',
-  'Software development company',
-  'AI automation company',
-  'Custom software solutions',
-  'Professional website development',
-  'AI integration services',
-  'Third-party API integration',
-  'Mobile app development',
-  'SaaS development',
-  'CRM and ERP development',
-];
+  'OXAVYN builds custom business software, professional websites, web and mobile applications, AI-powered solutions and third-party integrations to help businesses grow.';
 
 export function buildOrganizationSchema(footerData) {
   const socials = footerData?.socials || {};
@@ -42,9 +21,8 @@ export function buildOrganizationSchema(footerData) {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: COMPANY_NAME,
-    legalName: COMPANY_LEGAL_NAME,
-    alternateName: ['OXAVYN', 'Oxavyn', COMPANY_NAME, COMPANY_LEGAL_NAME],
-    url: SITE_URL,
+    alternateName: ['OXAVYN Pvt. Ltd.', 'OXAVYN Private Limited', 'Oxavyn'],
+    url: `${SITE_URL}/`,
     logo: {
       '@type': 'ImageObject',
       url: `${SITE_URL}/icon-512x512.png`,
@@ -52,17 +30,9 @@ export function buildOrganizationSchema(footerData) {
       height: 512,
     },
     image: `${SITE_URL}${OG_IMAGE_PATH}`,
-    description: SHORT_PROFILE_DESCRIPTION,
+    description: DEFAULT_SEO_DESCRIPTION,
     email: reachUs.supportEmail || 'support@oxavyn.com',
     ...(sameAs.length > 0 ? { sameAs } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '416, Phase III, Udyog Vihar, Sector 20',
-      addressLocality: 'Gurugram',
-      addressRegion: 'Haryana',
-      postalCode: '122008',
-      addressCountry: 'IN',
-    },
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -84,7 +54,326 @@ export function buildWebsiteSchema() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: COMPANY_NAME,
-    alternateName: ['OXAVYN', 'Oxavyn', COMPANY_LEGAL_NAME],
+    alternateName: ['OXAVYN Pvt. Ltd.', 'OXAVYN Private Limited'],
     url: `${SITE_URL}/`,
   };
 }
+
+export function buildAboutPageSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About OXAVYN | Custom Software & Technology Development',
+    description:
+      'Discover OXAVYN, a technology development company building custom software, business websites, web and mobile applications, AI solutions and integrations.',
+    url: `${SITE_URL}/about`,
+    mainEntity: {
+      '@type': 'Organization',
+      name: COMPANY_NAME,
+      url: `${SITE_URL}/`,
+    },
+  };
+}
+
+export function buildContactPageSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: 'Contact OXAVYN | Software, Website & App Development Enquiries',
+    description:
+      'Contact OXAVYN to discuss custom software development, website design, web applications, mobile app development, AI solutions and business integrations.',
+    url: `${SITE_URL}/contact`,
+    mainEntity: {
+      '@type': 'Organization',
+      name: COMPANY_NAME,
+      url: `${SITE_URL}/`,
+    },
+  };
+}
+
+export function buildCareersCollectionSchema(jobs = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Careers at OXAVYN | Software Development Jobs & Internships',
+    description:
+      'Explore career opportunities and technology internships at OXAVYN. Learn, build projects and develop practical skills in software, web, app and AI technologies.',
+    url: `${SITE_URL}/careers`,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: jobs.map((job, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `${SITE_URL}/careers/${job._id}`,
+        name: job.title,
+      })),
+    },
+  };
+}
+
+export function buildJobPostingSchemas(jobs = []) {
+  return jobs.map((job) => ({
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: job.title,
+    description: job.detailedDescription || job.description || `${job.title} at OXAVYN`,
+    datePosted: job.createdAt ? new Date(job.createdAt).toISOString().split('T')[0] : undefined,
+    employmentType: job.type || 'Full-time',
+    hiringOrganization: {
+      '@type': 'Organization',
+      name: COMPANY_NAME,
+      sameAs: `${SITE_URL}/`,
+    },
+    ...(job.location
+      ? {
+          jobLocation: {
+            '@type': 'Place',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: job.location,
+            },
+          },
+        }
+      : {}),
+    url: `${SITE_URL}/careers/${job._id}`,
+  }));
+}
+
+export function buildWebDevServiceSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Website & Web Application Development',
+    serviceType: 'Website & Web Application Development',
+    description:
+      'OXAVYN develops responsive business websites, custom web applications and e-commerce platforms with modern design, scalable technology and SEO-friendly foundations.',
+    url: `${SITE_URL}/services/web-development`,
+    provider: {
+      '@type': 'Organization',
+      name: COMPANY_NAME,
+      url: `${SITE_URL}/`,
+    },
+  };
+}
+
+export function buildWebDevBreadcrumbSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${SITE_URL}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Services',
+        item: `${SITE_URL}/services/web-development`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Web Development',
+        item: `${SITE_URL}/services/web-development`,
+      },
+    ],
+  };
+}
+
+export function buildServiceSchema({ name, serviceType, description, path }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    serviceType: serviceType || name,
+    description,
+    url: `${SITE_URL}${path}`,
+    provider: {
+      '@type': 'Organization',
+      name: COMPANY_NAME,
+      url: `${SITE_URL}/`,
+    },
+  };
+}
+
+export function buildServiceBreadcrumbSchema(serviceName, path) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${SITE_URL}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Services',
+        item: `${SITE_URL}${path}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: serviceName,
+        item: `${SITE_URL}${path}`,
+      },
+    ],
+  };
+}
+
+export function buildIndustryBreadcrumbSchema(industryName, path) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${SITE_URL}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Industries',
+        item: `${SITE_URL}${path}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: industryName,
+        item: `${SITE_URL}${path}`,
+      },
+    ],
+  };
+}
+
+export function buildLocationBreadcrumbSchema(cityName, path) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${SITE_URL}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Locations',
+        item: `${SITE_URL}${path}`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: cityName,
+        item: `${SITE_URL}${path}`,
+      },
+    ],
+  };
+}
+
+export function buildBreadcrumbSchema(items = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((entry, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: entry.name,
+      item: entry.path.startsWith('http') ? entry.path : `${SITE_URL}${entry.path}`,
+    })),
+  };
+}
+
+export function buildCollectionPageSchema({ name, description, path, items = [] }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: COMPANY_NAME,
+      url: `${SITE_URL}/`,
+    },
+    ...(items.length > 0
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: items.map((item, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: item.name,
+              url: item.url.startsWith('http') ? item.url : `${SITE_URL}${item.url}`,
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+export function buildStudentCourseSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: 'OXAVYN Technology Training & Real-World Project Program',
+    description:
+      'A six-month practical technology program featuring four months of focused training in a selected technology followed by two months of real-world project experience.',
+    url: `${SITE_URL}/students`,
+    provider: {
+      '@type': 'Organization',
+      name: COMPANY_NAME,
+      sameAs: `${SITE_URL}/`,
+    },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'blended',
+      courseWorkload: 'P6M',
+    },
+  };
+}
+
+export function buildWebPageSchema({ name, description, path }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: COMPANY_NAME,
+      url: `${SITE_URL}/`,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: COMPANY_NAME,
+      url: `${SITE_URL}/`,
+    },
+  };
+}
+
+export function buildFaqPageSchema(faqs = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  };
+}
+

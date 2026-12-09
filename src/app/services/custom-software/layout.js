@@ -1,39 +1,67 @@
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  OG_IMAGE_PATH,
+  buildServiceSchema,
+  buildServiceBreadcrumbSchema,
+} from '@/lib/seo';
+
+const PAGE_TITLE = "Custom Software Development Company | Business Software | OXAVYN";
+const PAGE_DESCRIPTION =
+  "OXAVYN develops custom business software, CRM, ERP, SaaS and tailored applications to automate workflows, connect systems and improve business operations.";
+
 export const metadata = {
-  title: "Custom Software Development Company & Solutions",
-  description: "OXAVYN Pvt. Ltd. is a custom software development company building tailored software solutions for business processes, workflows, and enterprise scalability.",
-  keywords: [
-    "Custom software development company",
-    "Custom software solutions",
-    "Software development company",
-    "custom software development company in Jaipur",
-    "OXAVYN Pvt. Ltd."
-  ],
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://oxavyn.com/services/custom-software"
+    canonical: `${SITE_URL}/services/custom-software`,
   },
   openGraph: {
-    title: "Custom Software Development Company & Solutions | OXAVYN Pvt. Ltd.",
-    description: "OXAVYN Pvt. Ltd. is a custom software development company building tailored software solutions for business processes, workflows, and enterprise scalability.",
-    url: "https://oxavyn.com/services/custom-software",
-    siteName: "OXAVYN Pvt. Ltd.",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}/services/custom-software`,
+    siteName: COMPANY_NAME,
     images: [
       {
-        url: "/images/logo.png",
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-      }
+        alt: PAGE_TITLE,
+      },
     ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom Software Development Company & Solutions | OXAVYN Pvt. Ltd.",
-    description: "OXAVYN Pvt. Ltd. is a custom software development company building tailored software solutions for business processes, workflows, and enterprise scalability.",
-    images: ["/images/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE_PATH],
   },
 };
 
 export default function Layout({ children }) {
-  return children;
+  const serviceSchema = buildServiceSchema({
+    name: 'Custom Software Development',
+    serviceType: 'Custom Software Development',
+    description: PAGE_DESCRIPTION,
+    path: '/services/custom-software',
+  });
+  const breadcrumbSchema = buildServiceBreadcrumbSchema('Custom Software Development', '/services/custom-software');
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {children}
+    </>
+  );
 }

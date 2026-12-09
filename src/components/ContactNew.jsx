@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import DynamicMedia from './DynamicMedia';
 import DynamicBackground from './DynamicBackground';
+import ServiceSeoAppendix from './ServiceSeoAppendix';
 import './ContactNew.css';
 
 const DEFAULT_MAP_SETTINGS = {
@@ -467,6 +468,38 @@ export default function ContactNew({
           </div>
         </div>
       </section>
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Services & Project Consultation Areas"
+        eyebrow="HOW WE CAN HELP"
+        sections={[
+          {
+            heading: 'Start a Conversation With OXAVYN',
+            paragraphs: [
+              'Share your project requirements—whether you need a professional business website, custom software development, a web or mobile app, AI integration consultation, or third-party API integrations.',
+            ],
+          },
+          {
+            heading: 'Enquiry Areas Supported',
+            bullets: [
+              'Custom Software, CRM, ERP & SaaS Development',
+              'Website Design & E-commerce Platforms',
+              'Android & iOS Mobile Application Development',
+              'AI Integration & Workflow Automation Solutions',
+            ],
+          },
+        ]}
+        linksHeading="Explore OXAVYN Services Before Reaching Out"
+        internalLinks={[
+          { label: 'Web Development', href: '/services/web-development' },
+          { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+          { label: 'Custom Software', href: '/services/custom-software' },
+          { label: 'AI Development', href: '/services/ai-development' },
+          { label: 'CRM Automation', href: '/services/crm-automation' },
+          { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+        ]}
+      />
 
     </div>
   );

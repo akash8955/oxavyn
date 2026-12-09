@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef } from 'react';
-import Head from 'next/head';
 import Link from 'next/link';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 import './MlDev.css';
 
 export default function MachineLearningDevelopment() {
@@ -26,12 +26,6 @@ export default function MachineLearningDevelopment() {
   }, []);
 
   return (
-    <>
-      <Head>
-        <title>Machine Learning Development | Oxavyn</title>
-        <meta name="description" content="Oxavyn builds machine learning solutions that transform complex data into intelligent predictions, automated decisions, and measurable business outcomes." />
-      </Head>
-
       <main className="ml-page">
         {/* SECTION 01: HERO | 0-100vh */}
         <section id="hero" style={{minHeight: '100vh', padding: '12rem 5% 6rem'}}>
@@ -397,8 +391,7 @@ export default function MachineLearningDevelopment() {
           <div className="ml-cta-container animate-on-scroll">
             <span className="ml-eyebrow">BUILD WITH MACHINE LEARNING</span>
             <h2 className="ml-heading" style={{fontSize: 'clamp(36px, 4vw, 56px)', marginBottom: '1.5rem'}}>
-              Turn Your Data<br/>
-              Into an <span className="ml-gradient-text">Intelligent Advantage.</span>
+              Explore Machine Learning <span className="ml-gradient-text">Solutions With OXAVYN.</span>
             </h2>
             <p className="ml-desc" style={{margin: '0 auto 3rem', maxWidth: '800px'}}>
               Whether you need predictive analytics, intelligent recommendations, forecasting, anomaly detection, or a complete machine learning platform, Oxavyn combines data engineering, model development, product design, and scalable infrastructure to turn complex information into practical intelligence.
@@ -423,8 +416,92 @@ export default function MachineLearningDevelopment() {
               INTELLIGENCE, ENGINEERED FOR WHAT'S NEXT.
             </p>
           </div>
-        </section>
+        </section>
+
+        <ServiceSeoAppendix
+          compact
+          summaryLabel="Explore Machine Learning Services, Predictive Analytics FAQs & Links"
+          eyebrow="MACHINE LEARNING CAPABILITIES"
+          sections={[
+            {
+              heading: 'Custom Machine Learning Development',
+              paragraphs: [
+                'OXAVYN helps businesses evaluate available data and build machine learning models tailored to real operational objectives.',
+              ],
+              bullets: [
+                'Custom machine learning applications',
+                'Predictive modeling & demand forecasting',
+                'Data classification & customer segmentation',
+                'Recommendation systems',
+                'Pattern recognition & anomaly detection',
+                'Machine learning API & software integration',
+              ],
+            },
+            {
+              heading: 'Predictive Analytics and Forecasting',
+              paragraphs: [
+                'When suitable historical data is available, machine learning models help identify patterns and support sales forecasting, demand planning, and operational resource modeling.',
+              ],
+            },
+            {
+              heading: 'Data Classification, Prediction & Recommendation Systems',
+              paragraphs: [
+                'Train supervised or similarity-based models to categorize documents, segment users, detect operational anomalies, or surface relevant products and services based on activity.',
+              ],
+            },
+            {
+              heading: 'Machine Learning Model Integration',
+              paragraphs: [
+                'Connect trained ML models directly into web applications, business dashboards, and analytics platforms via reliable APIs and backend services.',
+              ],
+            },
+          ]}
+          processHeading="Our Machine Learning Development Process"
+          processSteps={[
+            'Understand the business problem and objective',
+            'Evaluate data availability and quality',
+            'Prepare, clean, and process datasets',
+            'Select appropriate machine learning approaches',
+            'Train and validate models against evaluation metrics',
+            'Integrate models into web or software applications',
+            'Monitor model performance and refine over time',
+          ]}
+          faqs={[
+            {
+              q: 'What does a machine learning development company do?',
+              a: 'It helps businesses design, train, evaluate, and integrate software models that learn patterns from data to support predictions and automated analysis.',
+            },
+            {
+              q: 'What is the difference between AI and machine learning?',
+              a: 'Artificial intelligence is the broader discipline of intelligent systems, while machine learning is a core approach within AI that learns patterns from data.',
+            },
+            {
+              q: 'Can machine learning help with sales forecasting?',
+              a: 'Yes, it can support demand and sales forecasting when sufficient clean historical data is available for modeling.',
+            },
+            {
+              q: 'Can machine learning be integrated into an existing application?',
+              a: 'Yes. Models can be deployed behind REST APIs and integrated directly into existing business applications and dashboards.',
+            },
+            {
+              q: 'Does machine learning require large amounts of data?',
+              a: 'Data needs vary by problem type—some classification workflows start with modest datasets while complex forecasting requires larger representative records.',
+            },
+            {
+              q: 'How much does machine learning development cost?',
+              a: 'Costs depend on data preparation complexity, model architecture, evaluation rigor, cloud infrastructure, and integration scope.',
+            },
+          ]}
+          linksHeading="Explore Related Data & AI Services"
+          internalLinks={[
+            { label: 'AI Development', href: '/services/ai-development' },
+            { label: 'Generative AI', href: '/services/generative-ai' },
+            { label: 'Data Analytics', href: '/services/data-analytics' },
+            { label: 'Data Science', href: '/services/data-science' },
+            { label: 'Business Intelligence', href: '/services/business-intelligence' },
+            { label: 'Contact OXAVYN', href: '/contact' },
+          ]}
+        />
       </main>
-    </>
   );
 }

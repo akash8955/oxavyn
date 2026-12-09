@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import DynamicMedia from '@/components/DynamicMedia';
 import ResponsiveVideo from '@/components/ResponsiveVideo';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 
 export default function EcommerceClient() {
   const [formData, setFormData] = useState({
@@ -185,7 +186,7 @@ export default function EcommerceClient() {
               className="std-media-side"
             >
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                <DynamicMedia page="INDUSTRIES" section="E-Commerce" title="Turn Every Customer" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="E-Commerce" title="Turn Every Customer" alt="E-commerce customer CRM profile and purchase history journey interface" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -265,7 +266,7 @@ export default function EcommerceClient() {
               className="std-media-side"
             >
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <DynamicMedia page="INDUSTRIES" section="E-Commerce" title="Manage Business" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="E-Commerce" title="Manage Business" alt="E-commerce inventory, order fulfillment, and vendor operations platform" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -548,6 +549,95 @@ export default function EcommerceClient() {
         </div>
       </section>
 
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore E-commerce Website & Software Solutions, FAQs & Links"
+        eyebrow="E-COMMERCE DEVELOPMENT SERVICES & FAQ"
+        sections={[
+          {
+            heading: 'Build an Online Shopping Experience Designed Around Your Business',
+            paragraphs: [
+              'A successful online store requires more than an attractive storefront—it depends on smooth product browsing, structured inventory control, reliable payment checkout, and clear order management.',
+              'OXAVYN provides custom e-commerce website development and custom admin panels built around your B2C or B2B business model and third-party API integrations.',
+            ],
+          },
+          {
+            heading: 'Our E-commerce Development Services',
+            bullets: [
+              'Custom E-commerce Website Development — responsive online stores tailored to your brand',
+              'E-commerce Application Development — web and mobile shopping experiences',
+              'Custom Shopping Platforms — tailored digital storefronts for specialised product models',
+              'E-commerce Admin Panel Development — centralised dashboards for products, orders, and customers',
+              'Payment Gateway Integration — integrate supported payment providers smoothly',
+              'Inventory and Order Management Integration — synchronise stock levels and order status',
+              'B2B and B2C E-commerce Development — workflows built for wholesale or consumer buyers',
+              'E-commerce API Integrations — connect shipping, CRM, accounting, and marketing tools',
+            ],
+          },
+          {
+            heading: 'Important Features of an E-commerce Website',
+            bullets: [
+              'Responsive product catalogue with search and category filtering',
+              'Shopping cart, checkout flows, and customer account dashboards',
+              'Payment gateway integration and structured order tracking',
+              'Product, stock, discount, and coupon administration',
+              'Sales analytics, reporting, and SEO-friendly page structure',
+            ],
+          },
+          {
+            heading: 'E-commerce Solutions for Different Business Models',
+            paragraphs: [
+              'OXAVYN develops custom digital commerce solutions for fashion and lifestyle brands, jewellery stores, electronics retailers, beauty and personal care brands, home products, wholesale B2B suppliers, and direct-to-consumer brands.',
+            ],
+          },
+        ]}
+        processHeading="Our E-commerce Development Process"
+        processSteps={[
+          'Understand your product catalogue and sales model',
+          'Plan storefront structure and admin features',
+          'Design mobile-first shopping and checkout UX',
+          'Develop storefront, backend APIs, and product database',
+          'Integrate payment gateways, shipping, and external services',
+          'Test checkout, order workflows, and admin dashboards',
+          'Deploy with SEO-friendly foundations and monitor performance',
+        ]}
+        faqs={[
+          {
+            q: 'What does an e-commerce website development company do?',
+            a: 'An e-commerce website development company builds custom online stores, product catalogues, shopping carts, payment gateway integrations, and backend admin dashboards for online businesses.',
+          },
+          {
+            q: 'Can OXAVYN build a custom online store?',
+            a: 'Yes. OXAVYN develops custom online shopping websites tailored to your products, brand identity, B2B/B2C workflows, and required integrations.',
+          },
+          {
+            q: 'Can you integrate payment gateways?',
+            a: 'Yes. Supported payment gateways are integrated cleanly according to provider APIs, checkout requirements, and security guidelines.',
+          },
+          {
+            q: 'Can I manage products and orders through an admin panel?',
+            a: 'Yes. Every store can include a custom admin panel for managing products, pricing, orders, inventory, and customer enquiries.',
+          },
+          {
+            q: 'Can you integrate an e-commerce website with a CRM?',
+            a: 'Yes. Compatible CRM platforms can be connected using supported APIs or webhooks to sync customer orders and follow-ups.',
+          },
+          {
+            q: 'How much does e-commerce website development cost?',
+            a: 'Pricing depends on storefront design complexity, product catalog structure, custom checkout logic, payment/shipping APIs, and project scope.',
+          },
+        ]}
+        linksHeading="Related OXAVYN Commerce & Web Solutions"
+        internalLinks={[
+          { label: 'Web Development', href: '/services/web-development' },
+          { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+          { label: 'Custom Software Development', href: '/services/custom-software' },
+          { label: 'CRM Automation', href: '/services/crm-automation' },
+          { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+          { label: 'Data Analytics', href: '/services/data-analytics' },
+        ]}
+      />
     </div>
   );
 }

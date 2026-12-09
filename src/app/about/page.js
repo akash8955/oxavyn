@@ -1,49 +1,64 @@
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  OG_IMAGE_PATH,
+  buildAboutPageSchema,
+  buildOrganizationSchema,
+} from "../../lib/seo";
+import { getGlobalSettings } from "../../lib/globalData";
+import AboutEditorial from "../../components/AboutEditorial";
+
+const PAGE_TITLE = "About OXAVYN | Custom Software & Technology Development";
+const PAGE_DESCRIPTION =
+  "Discover OXAVYN, a technology development company building custom software, business websites, web and mobile applications, AI solutions and integrations.";
+
 export const metadata = {
   title: {
-    absolute: "About OXAVYN Pvt. Ltd. | Custom Software & AI Integration Company",
+    absolute: PAGE_TITLE,
   },
-  description: "OXAVYN Pvt. Ltd. (OXAVYN Private Limited) is a custom software development and AI integration company specializing in professional website development, mobile apps, SaaS platforms, CRM/ERP solutions, and business automation.",
-  keywords: [
-    "About OXAVYN Pvt. Ltd.",
-    "OXAVYN Pvt. Ltd.",
-    "OXAVYN Private Limited",
-    "Custom software development company",
-    "AI development company",
-    "Web development company",
-  ],
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://oxavyn.com/about"
+    canonical: `${SITE_URL}/about`,
   },
   openGraph: {
-    title: "About OXAVYN Pvt. Ltd. | Custom Software & AI Integration Company",
-    description: "OXAVYN Pvt. Ltd. is a custom software and AI integration company offering professional website development, web and mobile applications, AI solutions, SaaS development, and third-party API integrations.",
-    url: "https://oxavyn.com/about",
-    siteName: "OXAVYN Pvt. Ltd.",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}/about`,
+    siteName: COMPANY_NAME,
     images: [
       {
-        url: "/images/logo.png",
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "OXAVYN Pvt. Ltd.",
-      }
+        alt: PAGE_TITLE,
+      },
     ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "About OXAVYN Pvt. Ltd. | Custom Software & AI Integration Company",
-    description: "OXAVYN Pvt. Ltd. is a custom software and AI integration company offering professional website development, web and mobile applications, AI solutions, SaaS development, and third-party API integrations.",
-    images: ["/images/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE_PATH],
   },
 };
 
-import AboutEditorial from "../../components/AboutEditorial";
+export default async function About() {
+  const { footerData } = await getGlobalSettings();
+  const aboutSchema = buildAboutPageSchema();
+  const organizationSchema = buildOrganizationSchema(footerData);
 
-
-export default function About() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
       <AboutEditorial />
     </main>
   );

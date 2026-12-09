@@ -2,6 +2,7 @@
 import React from 'react';
 import DynamicBackground from '@/components/DynamicBackground';
 import ResponsiveMedia from '@/components/cloudinary/ResponsiveMedia';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 import './TechGuides.css';
 
 import Link from 'next/link';
@@ -10,6 +11,7 @@ export default function TechGuidesClient({ techGuides = [] }) {
   return (
     <div className="tech-guides-page">
       <div className="tech-ambient-bg"></div>
+      <h1 className="seo-sr-only">Technology Guides for Smarter Digital Development</h1>
 
       {/* Banner Section */}
       <DynamicBackground page="TECHNOLOGY GUIDE" section="Technology Guide Banner" title="Banner Image" className="parallax-banner vh-110" />
@@ -52,11 +54,74 @@ export default function TechGuidesClient({ techGuides = [] }) {
             <p>Our engineers are ready to architect the impossible. Let's discuss your next enterprise deployment.</p>
             <div className="tech-cta-buttons">
               <Link href="/contact" className="btn-primary">Talk to an Expert</Link>
-              <Link href="/services" className="btn-secondary">Explore Services</Link>
+              <Link href="/services/custom-software" className="btn-secondary">Explore Services</Link>
             </div>
           </div>
         </section>
       </div>
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Technology Topics, Editorial Notes, FAQs & Related Services"
+        eyebrow="OXAVYN TECHNOLOGY GUIDES"
+        sections={[
+          {
+            heading: 'Explore Technology Topics',
+            bullets: [
+              'Software Development — custom architecture, frontend, backend systems, databases, and APIs',
+              'Website & Web Application Development — responsive UX, performance, security, and SEO foundations',
+              'Mobile Application Development — Android, iOS, and cross-platform app development workflows',
+              'Artificial Intelligence & Generative AI — LLM applications, chatbots, prompt engineering, and RAG',
+              'Machine Learning & Data Science — predictive analytics, data preparation, and statistical modelling',
+              'Cloud Computing, API Integrations & Business Automation — infrastructure, webhooks, and CRM workflows',
+            ],
+          },
+          {
+            heading: 'Why Read OXAVYN Technology Guides?',
+            bullets: [
+              'Practical explanations of modern engineering concepts in accessible language',
+              'Business-focused comparisons to evaluate software architecture and integrations',
+              'Useful learning references for founders, developers, students, and decision-makers',
+              'Content focused on clear guidance across custom software, AI, and automation workflows',
+            ],
+          },
+        ]}
+        faqs={[
+          {
+            q: 'What are technology guides?',
+            a: 'Technology guides are educational resources explaining software development, web and mobile architectures, digital tools, cloud infrastructure, and practical engineering approaches.',
+          },
+          {
+            q: 'Who can benefit from OXAVYN technology guides?',
+            a: 'Business owners, startup founders, students, developers, and teams evaluating modern digital solutions can benefit from these guides.',
+          },
+          {
+            q: 'Does OXAVYN publish software development tutorials?',
+            a: 'Yes. Published guides cover practical topics including websites, mobile applications, databases, API integrations, and core software practices.',
+          },
+          {
+            q: 'Where can I learn about AI and automation?',
+            a: 'Explore our dedicated AI Development, Generative AI, Machine Learning, and Workflow Automation service sections linked below alongside related guides.',
+          },
+          {
+            q: 'How often are technology guides updated?',
+            a: 'Guides are reviewed and updated as tools, APIs, and recommended engineering practices evolve, with accurate publication details shown on published articles.',
+          },
+        ]}
+        linksHeading="Explore Related OXAVYN Engineering Services"
+        internalLinks={[
+          { label: 'Web Development', href: '/services/web-development' },
+          { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+          { label: 'AI Development', href: '/services/ai-development' },
+          { label: 'Generative AI', href: '/services/generative-ai' },
+          { label: 'Machine Learning', href: '/services/machine-learning' },
+          { label: 'Data Analytics', href: '/services/data-analytics' },
+          { label: 'Business Intelligence', href: '/services/business-intelligence' },
+          { label: 'Workflow Automation', href: '/services/workflow-automation' },
+          { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+          { label: 'Discuss a Project', href: '/contact' },
+        ]}
+      />
     </div>
   );
 }

@@ -142,3 +142,144 @@
     font-size: 1.05rem;
   }
 }
+
+.blog-article-author {
+  color: #e5e7eb;
+}
+
+.seo-guide-section {
+  margin-top: 2.5rem;
+}
+
+.seo-guide-section h2,
+.seo-guide-methodology h2,
+.seo-guide-cta h2 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.seo-guide-figure {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  text-align: center;
+}
+
+.seo-guide-image {
+  max-height: 180px;
+  width: auto;
+  margin: 0 auto 0.75rem;
+  object-fit: contain;
+}
+
+.seo-guide-figure figcaption {
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.seo-table-wrapper {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.seo-comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 0.98rem;
+}
+
+.seo-comparison-table th,
+.seo-comparison-table td {
+  padding: 1rem 1.15rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  vertical-align: top;
+}
+
+.seo-comparison-table th {
+  background: #f8fafc;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.seo-provider-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.seo-provider-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.seo-provider-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.85rem;
+}
+
+.seo-provider-card p {
+  font-size: 0.96rem;
+  margin-bottom: 0.65rem;
+}
+
+.seo-questions-list {
+  padding-left: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.seo-guide-methodology {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: #eef2ff;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.seo-guide-cta {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.seo-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.seo-guide-link-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(108, 92, 231, 0.25);
+  color: #4f46e5;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.seo-guide-link-pill:hover {
+  background: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+}

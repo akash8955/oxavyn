@@ -1,42 +1,83 @@
+import React from 'react';
+import DynamicBackground from '@/components/DynamicBackground';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildBreadcrumbSchema,
+} from '@/lib/seo';
+import { getGlobalSettings } from '@/lib/globalData';
+
+const PAGE_TITLE = 'Compliance & Responsible Technology Practices | OXAVYN';
+const PAGE_DESCRIPTION =
+  "Learn about OXAVYN's approach to responsible technology development, data protection, software security, privacy, accessibility and applicable compliance requirements.";
+const PAGE_PATH = '/compliance';
+const PAGE_IMAGE = '/images/seo/compliance-responsible-tech-oxavyn.webp';
+
 export const metadata = {
-  title: "Compliance & Data Protection | OXAVYN",
-  description: "Learn about OXAVYN's approach to privacy, data protection, security, responsible AI, transparency and customer data handling.",
-  
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://oxavyn.com/compliance"
+    canonical: `${SITE_URL}${PAGE_PATH}`,
   },
   openGraph: {
-    title: "Compliance & Data Protection | OXAVYN",
-    description: "Learn about OXAVYN's approach to privacy, data protection, security, responsible AI, transparency and customer data handling.",
-    url: "https://oxavyn.com/compliance",
-    siteName: "Oxavyn",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}${PAGE_PATH}`,
+    siteName: COMPANY_NAME,
     images: [
       {
-        url: "/images/logo.png",
+        url: PAGE_IMAGE,
         width: 1200,
         height: 630,
-      }
+        alt: PAGE_TITLE,
+      },
     ],
-    locale: "en_US",
-    type: "website",
+    locale: 'en_US',
+    type: 'website',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Compliance & Data Protection | OXAVYN",
-    description: "Learn about OXAVYN's approach to privacy, data protection, security, responsible AI, transparency and customer data handling.",
-    images: ["/images/logo.png"],
+    card: 'summary_large_image',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [PAGE_IMAGE],
   },
 };
 
-import React from 'react';
-import DynamicBackground from '@/components/DynamicBackground';
-
-
 export const revalidate = 600;
 
-export default function Compliance() {
+export default async function Compliance() {
+  const { footerData } = await getGlobalSettings();
+  const organizationSchema = buildOrganizationSchema(footerData);
+  const webPageSchema = buildWebPageSchema({
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: PAGE_PATH,
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Compliance', path: PAGE_PATH },
+  ]);
+
   return (
     <main style={{ minHeight: '100vh', background: 'var(--background)' }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <h1 className="seo-sr-only">Compliance and Responsible Technology Practices</h1>
       <DynamicBackground page="LEGAL" section="Compliance" title="Banner Image" className="parallax-banner vh-110" />
 
       <div style={{ position: 'relative', maxWidth: '1000px', margin: '0 auto', padding: '4rem 2rem' }}>
@@ -354,6 +395,31 @@ export default function Compliance() {
 
         </div>
       </div>
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Responsible Technology, Security, Accessibility & Related Pages"
+        eyebrow="COMPLIANCE & RESPONSIBLE DEVELOPMENT"
+        sections={[
+          {
+            heading: 'Responsible Development & Security Pillars',
+            bullets: [
+              'Data Protection & Privacy: responsible collection, access permissions, and data minimisation principles.',
+              'Software Security & Integrations: role-based access, authentication, secure API design, and input validation.',
+              'Responsible AI & Accessibility: transparency, human oversight, readable UI, and responsive layouts.',
+              'Industry-specific requirements are evaluated per project (no unverified external certifications claimed).',
+            ],
+          },
+        ]}
+        linksHeading="Related Legal & Engineering Pages"
+        internalLinks={[
+          { label: 'Privacy Policy', href: '/privacy-policy' },
+          { label: 'Terms and Conditions', href: '/terms-and-conditions' },
+          { label: 'AI Development', href: '/services/ai-development' },
+          { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+          { label: 'Contact OXAVYN', href: '/contact' },
+        ]}
+      />
     </main>
   );
 }

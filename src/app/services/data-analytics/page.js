@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef } from 'react';
-import Head from 'next/head';
 import Link from 'next/link';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 import './DataDev.css';
 
 export default function DataAnalyticsDevelopment() {
@@ -27,11 +27,6 @@ export default function DataAnalyticsDevelopment() {
 
   return (
     <>
-      <Head>
-        <title>Data Analytics | Oxavyn</title>
-        <meta name="description" content="Turn complex business data into clear, intelligent, and actionable insights with Oxavyn's data analytics and visualization platforms." />
-      </Head>
-
       <main className="data-page">
         {/* SECTION 01: HERO | 0-100vh */}
         <section id="hero" style={{minHeight: '100vh', padding: '12rem 5% 6rem'}}>
@@ -492,7 +487,91 @@ export default function DataAnalyticsDevelopment() {
               DATA, ENGINEERED FOR WHAT'S NEXT.
             </p>
           </div>
-        </section>
+        </section>
+
+        <ServiceSeoAppendix
+          compact
+          summaryLabel="Explore Data Analytics Services, Process, FAQs & Related Solutions"
+          eyebrow="DATA ANALYTICS SERVICES & FAQ"
+          sections={[
+            {
+              heading: 'Make Better Business Decisions With Data Analytics',
+              paragraphs: [
+                'Businesses generate large amounts of data through customers, sales, operations, websites, and digital platforms. However, data becomes valuable when it is properly collected, analysed, and presented.',
+                'OXAVYN develops custom data analytics solutions that help businesses understand their information, identify meaningful patterns, and make informed decisions through structured reports, interactive dashboards, and actionable insights.',
+              ],
+            },
+            {
+              heading: 'Our Data Analytics Services',
+              bullets: [
+                'Business Data Analysis — identify trends, performance gaps, and growth opportunities',
+                'Data Visualization and Dashboards — convert complex datasets into visual reports and interactive charts',
+                'Sales and Revenue Analytics — evaluate revenue patterns and purchasing behaviour',
+                'Customer Analytics — understand customer interactions, preferences, and retention signals',
+                'Operational Analytics — evaluate operational performance and process inefficiencies',
+                'Data Integration and Reporting — connect multiple business systems into unified reporting',
+              ],
+            },
+            {
+              heading: 'Why Choose OXAVYN for Data Analytics?',
+              bullets: [
+                'Solutions designed around specific business requirements',
+                'Easy-to-understand dashboards and visual reports',
+                'Integration with existing business systems and databases',
+                'Structured and organised data preparation workflows',
+                'Scalable analytics architecture built for growing datasets',
+                'Focus on practical business insights for decision making',
+              ],
+            },
+            {
+              heading: 'Industries That Can Benefit From Data Analytics',
+              paragraphs: [
+                'Data analytics supports businesses across healthcare, e-commerce, education, retail, agencies, and consultancy services. Practical applications include sales reporting, customer behaviour analysis, operational performance tracking, and structured business planning.',
+              ],
+            },
+          ]}
+          processHeading="Our Data Analytics Development Process"
+          processSteps={[
+            'Business and data requirement analysis',
+            'Data collection and source identification',
+            'Data cleaning and preparation',
+            'Data analysis and interpretation',
+            'Dashboard and report development',
+            'Testing, deployment, and ongoing improvements',
+          ]}
+          faqs={[
+            {
+              q: 'What are data analytics services?',
+              a: 'Data analytics services involve collecting, organising, and analysing business data to identify trends, measure performance, and support informed decisions.',
+            },
+            {
+              q: 'How can data analytics help my business?',
+              a: 'It can help you understand sales, customers, operations, and business performance through meaningful reports and actionable insights.',
+            },
+            {
+              q: 'Can OXAVYN develop custom analytics dashboards?',
+              a: 'Yes. OXAVYN develops custom analytics dashboards and reporting solutions based on your business requirements and available data sources.',
+            },
+            {
+              q: 'Can you connect multiple data sources?',
+              a: 'Data from different business systems can be integrated where compatible APIs, database access, or suitable connection methods are available.',
+            },
+            {
+              q: 'Which businesses need data analytics?',
+              a: 'Startups, small businesses, and growing enterprises can all benefit from analysing their operational and customer information.',
+            },
+          ]}
+          linksHeading="Related OXAVYN Data & Software Solutions"
+          internalLinks={[
+            { label: 'Business Intelligence', href: '/services/business-intelligence' },
+            { label: 'Data Science', href: '/services/data-science' },
+            { label: 'Machine Learning', href: '/services/machine-learning' },
+            { label: 'Custom Software', href: '/services/custom-software' },
+            { label: 'Healthcare Solutions', href: '/industries/healthcare' },
+            { label: 'Retail Solutions', href: '/industries/retail' },
+            { label: 'Contact OXAVYN', href: '/contact' },
+          ]}
+        />
       </main>
     </>
   );

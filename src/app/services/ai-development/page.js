@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import DynamicMedia from '../../../components/DynamicMedia';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 import './AiDev.css';
 
 export default function AiDevelopmentPage() {
@@ -340,7 +341,7 @@ export default function AiDevelopmentPage() {
         <div className="ai-cta-container animate-on-scroll">
           <span className="ai-eyebrow">BUILD WITH AI</span>
           <h2 className="ai-heading" style={{fontSize: 'clamp(32px, 4vw, 48px)', marginBottom: '1rem'}}>
-            Your Next Product Should <span className="ai-gradient-text">Think Bigger.</span>
+            Explore AI Solutions <span className="ai-gradient-text">With OXAVYN.</span>
           </h2>
           <p className="ai-desc" style={{margin: '0 auto 2rem', fontSize: '1.1rem'}}>
             Oxavyn transforms ambitious ideas into intelligent digital experiences built for the future.
@@ -350,7 +351,90 @@ export default function AiDevelopmentPage() {
           </div>
         </div>
       </section>
+
 
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore AI Development Services, Process, FAQs & Related Solutions"
+        eyebrow="AI DEVELOPMENT & INTEGRATION"
+        sections={[
+          {
+            heading: 'Custom AI Development Services',
+            paragraphs: [
+              'Whether introducing AI features into an existing platform or building a new AI-powered software application, we align models and engineering with practical business use cases.',
+            ],
+            bullets: [
+              'Custom AI application development',
+              'AI-powered business software',
+              'AI chatbot development & virtual assistants',
+              'AI workflow automation & API integration',
+              'Machine learning & predictive integration',
+              'AI-powered search, recommendations & Generative AI apps',
+            ],
+          },
+          {
+            heading: 'AI Integration for Existing Software',
+            paragraphs: [
+              'Already running a website, customer portal, or internal software platform? We integrate intelligent search, automated document processing, conversational assistants, and AI-assisted workflows where technically suitable.',
+            ],
+          },
+          {
+            heading: 'Intelligent Business Process Automation',
+            paragraphs: [
+              'Reduce repetitive manual work across customer enquiries, document triage, and data processing with AI-supported automation combined with clear human review and validation.',
+            ],
+          },
+          {
+            heading: 'AI Chatbot, Virtual Assistant & Data Analysis',
+            paragraphs: [
+              'Build conversational assistants connected to approved knowledge sources and APIs, alongside data exploration, summarization, and classification pipelines built around privacy and accuracy.',
+            ],
+          },
+        ]}
+        processHeading="Our AI Development Process"
+        processSteps={[
+          'Identify the business problem and success metrics',
+          'Evaluate suitable AI use cases and workflows',
+          'Review available data and integration requirements',
+          'Select appropriate AI models and technologies',
+          'Develop and integrate the AI application',
+          'Test accuracy, latency, and reliability',
+          'Deploy and monitor according to project requirements',
+        ]}
+        faqs={[
+          {
+            q: 'What does an AI development company do?',
+            a: 'An AI development company helps businesses plan, engineer, and integrate applications and workflows powered by artificial intelligence.',
+          },
+          {
+            q: 'Can AI be integrated into an existing website?',
+            a: 'Yes. AI features such as search, assistants, and automated processing can be integrated where your website architecture supports APIs.',
+          },
+          {
+            q: 'Can you develop an AI chatbot for my business?',
+            a: 'Yes. Custom AI chatbots can be built for customer support, information retrieval, and internal workflow assistance using approved content.',
+          },
+          {
+            q: 'Can AI automate business operations?',
+            a: 'AI can automate selected repetitive steps depending on workflow complexity, data quality, and required human oversight.',
+          },
+          {
+            q: 'How much does AI development cost?',
+            a: 'Costs depend on the specific use case, model usage, data preparation, backend integrations, infrastructure, and project scope.',
+          },
+        ]}
+        linksHeading="Explore Related AI & Engineering Services"
+        internalLinks={[
+          { label: 'Generative AI Development', href: '/services/generative-ai' },
+          { label: 'Machine Learning Solutions', href: '/services/machine-learning' },
+          { label: 'Custom Software Development', href: '/services/custom-software' },
+          { label: 'Workflow Automation', href: '/services/workflow-automation' },
+          { label: 'Data Analytics', href: '/services/data-analytics' },
+          { label: 'Healthcare Software', href: '/industries/healthcare' },
+          { label: 'Education Solutions', href: '/industries/education' },
+          { label: 'Contact OXAVYN', href: '/contact' },
+        ]}
+      />
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import React, { useEffect, useRef } from 'react';
-import Head from 'next/head';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 import './BiDev.css';
 
 export default function BusinessIntelligence() {
@@ -27,11 +27,6 @@ export default function BusinessIntelligence() {
 
   return (
     <>
-      <Head>
-        <title>Business Intelligence | Oxavyn</title>
-        <meta name="description" content="Oxavyn transforms complex business information into intelligent dashboards, actionable insights, and decision-ready experiences." />
-      </Head>
-
       <main className="bi-page">
         {/* SECTION 01: HERO | 0-100vh */}
         <section id="hero" style={{minHeight: '100vh', padding: '12rem 5% 6rem'}}>
@@ -545,7 +540,94 @@ export default function BusinessIntelligence() {
               SEE CLEARER. DECIDE FASTER. GROW SMARTER.
             </p>
           </div>
-        </section>
+        </section>
+
+        <ServiceSeoAppendix
+          compact
+          summaryLabel="Explore Business Intelligence Solutions, FAQs & Related Services"
+          eyebrow="BUSINESS INTELLIGENCE SERVICES & FAQ"
+          sections={[
+            {
+              heading: 'Bring Your Business Data Together With Business Intelligence',
+              paragraphs: [
+                'Business decisions become difficult when important information is scattered across different systems, spreadsheets, and applications.',
+                'OXAVYN builds business intelligence services that bring organisational data together, monitor key performance indicators, and present clear interactive BI dashboards and structured reports.',
+              ],
+            },
+            {
+              heading: 'Our Business Intelligence Services',
+              bullets: [
+                'Custom BI Dashboard Development — present key metrics in clear, organised views',
+                'KPI Monitoring and Reporting — track business progress and spotlight attention areas',
+                'Executive Dashboards — consolidated performance visibility for leadership',
+                'Sales and Financial Reporting — structure revenue and sales metrics cleanly',
+                'Operational BI Solutions — track workflows, capacity, and operational efficiency',
+                'Data Integration for BI — connect compatible sources into a unified reporting layer',
+              ],
+            },
+            {
+              heading: 'Business Intelligence vs Data Analytics',
+              paragraphs: [
+                'Business intelligence primarily focuses on organising business information, monitoring KPIs, and presenting reports that support day-to-day and executive decisions. Data analytics focuses on examining data to identify patterns, relationships, and deeper trends.',
+                'Both disciplines work together so organisations understand what is happening across operations and why.',
+              ],
+            },
+            {
+              heading: 'Why Choose OXAVYN for Business Intelligence?',
+              bullets: [
+                'Business-focused dashboard and KPI layout design',
+                'Customised reporting structures aligned with your workflows',
+                'Clear KPI visualisation for executive and operational teams',
+                'Integration with compatible databases and software APIs',
+                'Scalable reporting architecture built for growing teams',
+                'Easy-to-understand insights without unnecessary clutter',
+              ],
+            },
+          ]}
+          processHeading="Our Business Intelligence Development Process"
+          processSteps={[
+            'Understand business goals and reporting requirements',
+            'Identify KPIs and relevant data sources',
+            'Plan the data structure and dashboard architecture',
+            'Develop interactive dashboards and reporting interfaces',
+            'Validate data accuracy and dashboard functionality',
+            'Deploy and refine the BI solution',
+          ]}
+          costHeading="Business Intelligence Use Cases"
+          costParagraph="Business intelligence supports sales monitoring, financial reporting, customer performance analysis, inventory visibility, operational tracking, and executive decision-making across growing companies and enterprises."
+          faqs={[
+            {
+              q: 'What is business intelligence?',
+              a: 'Business intelligence is the process of collecting, organising, and presenting business information through reports and dashboards to support better decisions.',
+            },
+            {
+              q: 'What is a BI dashboard?',
+              a: 'A BI dashboard is a visual interface that displays business metrics, KPIs, charts, and reports in one accessible place.',
+            },
+            {
+              q: 'What is the difference between BI and data analytics?',
+              a: 'BI focuses on business reporting and performance monitoring, while data analytics examines datasets to discover trends, patterns, and statistical insights.',
+            },
+            {
+              q: 'Can OXAVYN build custom BI dashboards?',
+              a: 'Yes. OXAVYN develops custom BI dashboards tailored to your reporting requirements, business goals, and available data sources.',
+            },
+            {
+              q: 'Can BI dashboards connect to existing software?',
+              a: 'Yes, where supported APIs, database connections, or compatible integration methods are available.',
+            },
+          ]}
+          linksHeading="Related OXAVYN BI & Integration Solutions"
+          internalLinks={[
+            { label: 'Data Analytics', href: '/services/data-analytics' },
+            { label: 'Data Science', href: '/services/data-science' },
+            { label: 'Custom Software', href: '/services/custom-software' },
+            { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+            { label: 'Agency & Consultancy', href: '/industries/agency-consultancy' },
+            { label: 'Gurugram Enterprise Software', href: '/locations/gurugram' },
+            { label: 'Contact OXAVYN', href: '/contact' },
+          ]}
+        />
       </main>
     </>
   );

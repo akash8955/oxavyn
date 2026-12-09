@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import DynamicMedia from './DynamicMedia';
 import DynamicBackground from './DynamicBackground';
+import ServiceSeoAppendix from './ServiceSeoAppendix';
 import './AboutEditorial.css';
 
 export default function AboutEditorial() {
@@ -319,6 +320,39 @@ export default function AboutEditorial() {
           </div>
         </div>
       </section>
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore What We Do, Our Technology Solutions & Service Links"
+        eyebrow="ABOUT OXAVYN CAPABILITIES"
+        sections={[
+          {
+            heading: 'Custom Software, Web & AI Solutions Built Around Your Needs',
+            paragraphs: [
+              'OXAVYN is a technology solutions company focused on custom software development, professional website development, web and mobile applications, artificial intelligence, and business integrations.',
+              'We help startups, growing businesses, and enterprises plan, design, develop, and integrate digital products—including CRM and ERP platforms, SaaS systems, and workflow automation.',
+            ],
+          },
+          {
+            heading: 'Our Technology Focus Areas',
+            bullets: [
+              'Custom business software and scalable web application development',
+              'Professional business websites and responsive e-commerce storefronts',
+              'Custom Android, iOS, and cross-platform mobile applications',
+              'AI integration, Generative AI workflows, and third-party API integrations',
+            ],
+          },
+        ]}
+        linksHeading="Explore Core OXAVYN Services"
+        internalLinks={[
+          { label: 'Custom Software Development', href: '/services/custom-software' },
+          { label: 'Web Development', href: '/services/web-development' },
+          { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+          { label: 'AI Development & Integration', href: '/services/ai-development' },
+          { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+          { label: 'Contact OXAVYN', href: '/contact' },
+        ]}
+      />
 
     </article>
   );

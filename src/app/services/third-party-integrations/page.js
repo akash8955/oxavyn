@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import React, { useEffect, useRef } from 'react';
-import Head from 'next/head';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 import './TpiDev.css';
 
 export default function ThirdPartyIntegrations() {
@@ -27,11 +27,6 @@ export default function ThirdPartyIntegrations() {
 
   return (
     <>
-      <Head>
-        <title>Third-Party Integrations | Oxavyn</title>
-        <meta name="description" content="Oxavyn connects the tools, platforms, APIs, and systems your business already depends on." />
-      </Head>
-
       <main className="tpi-page">
         {/* SECTION 01: HERO | 0-100vh */}
         <section id="hero" style={{minHeight: '100vh', padding: '12rem 5% 6rem'}}>
@@ -356,7 +351,106 @@ export default function ThirdPartyIntegrations() {
               CONNECTED. SYNCHRONIZED. READY.
             </p>
           </div>
-        </section>
+        </section>
+
+        <ServiceSeoAppendix
+          compact
+          summaryLabel="Explore Third-Party API Integration Services, FAQs & Related Links"
+          eyebrow="THIRD-PARTY API INTEGRATION & FAQ"
+          sections={[
+            {
+              heading: 'Connect Your Business Applications With Seamless Integrations',
+              paragraphs: [
+                'Businesses often rely on separate software tools for payments, customers, sales, inventory, communication, and daily operations. When those applications work in isolation, teams spend time copying information manually or switching between screens.',
+                'OXAVYN builds custom API integrations and webhook workflows that connect compatible business applications so data moves cleanly across websites, portals, and internal software.',
+              ],
+            },
+            {
+              heading: 'Our Third-Party Integration Services',
+              bullets: [
+                'API Integration and Development — connect compatible systems using REST APIs and custom endpoints',
+                'Payment Gateway Integration — enable supported payment workflows on websites and apps',
+                'CRM and ERP Integration — improve data consistency across sales, customer service, and operations',
+                'Cloud Application Integration — bridge cloud platforms with web apps and backend services',
+                'E-commerce Platform Integration — connect online stores with payment, shipping, and inventory systems',
+                'Communication API Integration — link supported email, SMS, and notification providers',
+                'Webhook Integration — trigger real-time actions from supported system events',
+                'Custom Software Integration — tailored integration architecture for internal applications',
+              ],
+            },
+            {
+              heading: 'Popular Integration Use Cases',
+              bullets: [
+                'Connecting website enquiry forms directly with CRM platforms',
+                'Integrating payment gateways cleanly into e-commerce checkout flows',
+                'Synchronising customer records across connected business apps',
+                'Connecting inventory systems with online storefronts and order workflows',
+                'Sending automated customer and team notifications via supported APIs',
+                'Transferring structured data across cloud software platforms',
+              ],
+            },
+            {
+              heading: 'Why Choose OXAVYN for Third-Party Integrations?',
+              bullets: [
+                'Custom integration engineered around your operational workflows',
+                'Support for compatible REST APIs, SDKs, and webhooks',
+                'Clean data mapping and error handling between platforms',
+                'Seamless connectivity with existing software and databases',
+                'Secure authentication, token management, and access control',
+                'Scalable integration structure built to expand cleanly',
+              ],
+            },
+          ]}
+          processHeading="Our API Integration Development Process"
+          processSteps={[
+            'Understand your business and integration requirements',
+            'Review available APIs and technical documentation',
+            'Identify authentication, permissions, and data requirements',
+            'Design the integration architecture and data mapping',
+            'Develop API connections, webhooks, and workflows',
+            'Test functionality, error handling, and security',
+            'Deploy and monitor the integration in production',
+          ]}
+          faqs={[
+            {
+              q: 'What are third-party API integration services?',
+              a: 'Third-party API integration services connect external applications and software platforms so they can exchange data and perform coordinated operations automatically.',
+            },
+            {
+              q: 'Can OXAVYN integrate payment gateways into my website?',
+              a: 'Yes. OXAVYN integrates supported payment gateways according to the payment provider’s API, documentation, and your website workflow.',
+            },
+            {
+              q: 'Can two different software applications be connected?',
+              a: 'Yes, whenever suitable APIs, webhooks, or other supported data-exchange methods are exposed by both applications.',
+            },
+            {
+              q: 'What is the difference between API integration and webhook integration?',
+              a: 'API integration lets applications request or send data through defined endpoints, whereas webhooks push event-triggered notifications automatically to another system.',
+            },
+            {
+              q: 'Can OXAVYN integrate my existing CRM or ERP?',
+              a: 'Yes. Integrations can be developed for compatible CRM and ERP platforms subject to their documented APIs and account permissions.',
+            },
+            {
+              q: 'How long does API integration take?',
+              a: 'Timelines depend on API complexity, authentication setup, documentation clarity, data structure mapping, and end-to-end testing scope.',
+            },
+          ]}
+          linksHeading="Related OXAVYN Software, Automation & Industry Solutions"
+          internalLinks={[
+            { label: 'Custom Software Development', href: '/services/custom-software' },
+            { label: 'Web Development', href: '/services/web-development' },
+            { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+            { label: 'CRM Automation', href: '/services/crm-automation' },
+            { label: 'Workflow Automation', href: '/services/workflow-automation' },
+            { label: 'AI Development', href: '/services/ai-development' },
+            { label: 'E-commerce Solutions', href: '/industries/e-commerce' },
+            { label: 'Retail Solutions', href: '/industries/retail' },
+            { label: 'Agency & Consultancy', href: '/industries/agency-consultancy' },
+            { label: 'Noida Software Solutions', href: '/locations/noida' },
+          ]}
+        />
       </main>
 
     </>

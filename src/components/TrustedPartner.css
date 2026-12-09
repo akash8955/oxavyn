@@ -27,14 +27,6 @@
   gap: 16px;
 }
 
-.trusted-partner-tagline {
-  margin-top: 24px;
-  font-size: 18px;
-  font-weight: 600;
-  color: #111827;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-
 .trusted-partner-heading {
   font-size: 44px;
   font-weight: 600;
@@ -49,9 +41,110 @@
 .trusted-partner-text {
   font-size: 17px;
   color: #4a4a4a;
-  line-height: 1.6;
+  line-height: 1.65;
   max-width: 950px;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.trusted-partner-pillars {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.trusted-pillar-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trusted-pillar-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+}
+
+.trusted-pillar-title {
+  font-size: 19px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.trusted-pillar-desc {
+  font-size: 15px;
+  color: #4b5563;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.trusted-pillar-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4f46e5;
+  text-decoration: none;
+}
+
+.trusted-pillar-link:hover {
+  text-decoration: underline;
+}
+
+.trusted-partner-cta-band {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.trusted-cta-heading {
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 16px 0;
+}
+
+.trusted-internal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.trusted-chip-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.trusted-chip-link:hover {
+  background: #eef2ff;
+  border-color: #6366f1;
+  color: #3730a3;
+}
+
+.trusted-chip-primary {
+  background: #111827;
+  border-color: #111827;
+  color: #ffffff;
+}
+
+.trusted-chip-primary:hover {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
 }
 
 @media (max-width: 768px) {

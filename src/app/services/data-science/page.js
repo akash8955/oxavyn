@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import React, { useEffect, useRef } from 'react';
-import Head from 'next/head';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 import './DsDev.css';
 
 export default function DataScienceDevelopment() {
@@ -27,11 +27,6 @@ export default function DataScienceDevelopment() {
 
   return (
     <>
-      <Head>
-        <title>Data Science | Oxavyn</title>
-        <meta name="description" content="Oxavyn combines data, statistical thinking, machine learning, and advanced visualization to uncover patterns and predict outcomes." />
-      </Head>
-
       <main className="ds-page">
         {/* SECTION 01: HERO | 0-100vh */}
         <section id="hero" style={{minHeight: '100vh', padding: '12rem 5% 6rem'}}>
@@ -556,7 +551,91 @@ export default function DataScienceDevelopment() {
               DATA, TRANSFORMED INTO INTELLIGENCE.
             </p>
           </div>
-        </section>
+        </section>
+
+        <ServiceSeoAppendix
+          compact
+          summaryLabel="Explore Data Science Services, Process, FAQs & Related Solutions"
+          eyebrow="DATA SCIENCE SERVICES & FAQ"
+          sections={[
+            {
+              heading: 'Discover Meaningful Insights Hidden in Your Data',
+              paragraphs: [
+                'Business data can reveal useful information about customer behaviour, business performance, market patterns, and future possibilities.',
+                'OXAVYN develops business data science solutions that examine complex datasets, combine statistical methods with machine learning approaches, and turn findings into practical data-driven applications.',
+              ],
+            },
+            {
+              heading: 'Our Data Science Services',
+              bullets: [
+                'Exploratory Data Analysis — examine dataset structure, patterns, and variable relationships',
+                'Predictive Analytics — estimate possible future outcomes from historical data',
+                'Statistical Analysis — investigate business questions with sound quantitative methods',
+                'Machine Learning Solutions — classification, prediction, and recommendation models',
+                'Customer Behaviour Analysis — study purchasing patterns, preferences, and engagement trends',
+                'Data Science Application Development — embed analytical models inside business workflows',
+              ],
+            },
+            {
+              heading: 'How Data Science Can Help Your Business',
+              paragraphs: [
+                'Data science helps businesses explore customer trends, estimate demand, analyse operational performance, identify unusual patterns, and support planning.',
+                'The suitability and reliability of any analytical model depend directly on the quality, availability, and relevance of your underlying data.',
+              ],
+            },
+            {
+              heading: 'Why Choose OXAVYN for Data Science Solutions?',
+              bullets: [
+                'Problem-focused analytical design aligned with business goals',
+                'Structured data preparation, cleaning, and exploration',
+                'Predictive modelling evaluated on practical business use cases',
+                'Seamless API integration into existing web and software apps',
+                'Clear, understandable outputs for business teams',
+                'Honest engineering built around your available data',
+              ],
+            },
+          ]}
+          processHeading="Our Data Science Development Process"
+          processSteps={[
+            'Define the business problem and evaluation metrics',
+            'Identify and collect relevant datasets',
+            'Clean and prepare data pipelines',
+            'Explore datasets and identify key patterns',
+            'Develop and evaluate suitable analytical models',
+            'Integrate insights or models into business applications',
+            'Monitor performance and refine when required',
+          ]}
+          faqs={[
+            {
+              q: 'What are data science services?',
+              a: 'Data science services combine data analysis, statistical methods, and computational modelling to solve business problems and generate useful insights.',
+            },
+            {
+              q: 'What is the difference between data science and data analytics?',
+              a: 'Data analytics focuses on examining historical data to answer specific questions, while data science often involves building predictive models and data-driven software applications.',
+            },
+            {
+              q: 'What is predictive analytics?',
+              a: 'Predictive analytics uses historical data and suitable statistical or machine learning models to estimate possible future outcomes.',
+            },
+            {
+              q: 'Does data science require large datasets?',
+              a: 'Not always. The amount of data required depends on the business problem, data quality, analytical method, and expected output.',
+            },
+            {
+              q: 'Can data science be integrated into existing applications?',
+              a: 'Yes. Suitable analytical models can be integrated into existing applications through APIs or other compatible engineering approaches.',
+            },
+          ]}
+          linksHeading="Related OXAVYN Data & AI Solutions"
+          internalLinks={[
+            { label: 'Data Analytics', href: '/services/data-analytics' },
+            { label: 'Business Intelligence', href: '/services/business-intelligence' },
+            { label: 'Machine Learning', href: '/services/machine-learning' },
+            { label: 'AI Development', href: '/services/ai-development' },
+            { label: 'Contact OXAVYN', href: '/contact' },
+          ]}
+        />
       </main>
 
     </>

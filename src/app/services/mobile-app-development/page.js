@@ -1,30 +1,45 @@
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  OG_IMAGE_PATH,
+  buildServiceSchema,
+  buildServiceBreadcrumbSchema,
+} from '@/lib/seo';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
+
+const PAGE_TITLE = "Mobile App Development Company | Android & iOS Apps | OXAVYN";
+const PAGE_DESCRIPTION =
+  "OXAVYN develops custom Android and iOS mobile applications with modern UI/UX, secure backend systems, API integrations and scalable app solutions.";
+
 export const metadata = {
-  title: "Custom Mobile App Development | App Development Company",
-  description: "Build scalable and user-focused mobile applications with OXAVYN Pvt. Ltd., from product design and iOS/Android engineering to API integrations and deployment.",
-  keywords: ["Mobile app development", "Custom Mobile App Development", "mobile app development company in Jaipur", "OXAVYN Pvt. Ltd."],
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://oxavyn.com/services/mobile-app-development"
+    canonical: `${SITE_URL}/services/mobile-app-development`,
   },
   openGraph: {
-    title: "Custom Mobile App Development | OXAVYN Pvt. Ltd.",
-    description: "Build scalable and user-focused mobile applications with OXAVYN Pvt. Ltd., from product design and iOS/Android engineering to API integrations and deployment.",
-    url: "https://oxavyn.com/services/mobile-app-development",
-    siteName: "OXAVYN Pvt. Ltd.",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}/services/mobile-app-development`,
+    siteName: COMPANY_NAME,
     images: [
       {
-        url: "/images/logo.png",
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-      }
+        alt: PAGE_TITLE,
+      },
     ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom Mobile App Development | OXAVYN Pvt. Ltd.",
-    description: "Build scalable and user-focused mobile applications with OXAVYN Pvt. Ltd., from product design and iOS/Android engineering to API integrations and deployment.",
-    images: ["/images/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE_PATH],
   },
 };
 
@@ -40,8 +55,24 @@ import TechConstellationClient from "./TechConstellationClient";
 
 
 export default function MobileAppDevelopmentPage() {
+  const serviceSchema = buildServiceSchema({
+    name: 'Mobile App Development Services',
+    serviceType: 'Android, iOS & Cross-Platform Mobile App Development',
+    description: PAGE_DESCRIPTION,
+    path: '/services/mobile-app-development',
+  });
+  const breadcrumbSchema = buildServiceBreadcrumbSchema('Mobile App Development', '/services/mobile-app-development');
+
   return (
     <main className="mobile-dev-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       
       {/* SECTION 01: HERO */}
       <section className="hero-section">
@@ -119,7 +150,7 @@ export default function MobileAppDevelopmentPage() {
           <div className="intro-abstract" style={{ position: "relative", zIndex: 10, display: "flex", justifyContent: "center" }}>
             <DynamicMedia 
               page="SERVICES" section="Mobile App Development" title="Built for Mobile" 
-              alt="Customers using mobile apps" 
+              alt="Custom business mobile application interface for Android and iOS users" 
               style={{ maxWidth: "100%", height: "auto", maxHeight: "550px", animation: "float 6s infinite ease-in-out" }} 
             />
           </div>
@@ -262,17 +293,17 @@ export default function MobileAppDevelopmentPage() {
         <div className="mockups-showcase">
           {/* Mockup 1 */}
           <div className="mockup-wrapper mockup-1">
-            <DynamicMedia page="SERVICES" section="Mobile App Development" title="Design to Be Remembered 1" alt="App look 1" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+            <DynamicMedia page="SERVICES" section="Mobile App Development" title="Design to Be Remembered 1" alt="Mobile app UI/UX dashboard and user journey screen" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
           </div>
           
           {/* Mockup 2 */}
           <div className="mockup-wrapper mockup-2">
-            <DynamicMedia page="SERVICES" section="Mobile App Development" title="Design to Be Remembered 2" alt="App look 2" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+            <DynamicMedia page="SERVICES" section="Mobile App Development" title="Design to Be Remembered 2" alt="Cross-platform mobile commerce and booking app interface" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
           </div>
           
           {/* Mockup 3 */}
           <div className="mockup-wrapper mockup-3">
-            <DynamicMedia page="SERVICES" section="Mobile App Development" title="Design to Be Remembered 3" alt="App look 3" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+            <DynamicMedia page="SERVICES" section="Mobile App Development" title="Design to Be Remembered 3" alt="Enterprise mobile app analytics and API-connected workflow screen" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
           </div>
         </div>
       </section>
@@ -334,7 +365,7 @@ export default function MobileAppDevelopmentPage() {
           <div className="why-visual" style={{ display: "flex", alignItems: "center", justifyContent: "center" }}>
             <DynamicMedia 
               page="SERVICES" section="Mobile App Development" title="Why Businesses Choose" 
-              alt="Why choose Oxavyn" 
+              alt="Why businesses choose OXAVYN as a mobile app development company" 
               style={{ maxWidth: "100%", height: "auto", maxHeight: "550px" }} 
             />
           </div>
@@ -345,8 +376,8 @@ export default function MobileAppDevelopmentPage() {
       <section className="cta-section">
         <div className="cta-orb"></div>
         <div className="cta-content" style={{ background: '#f8fafc', padding: '4rem 2rem', borderRadius: '24px', maxWidth: '800px', margin: '0 auto', color: '#111827', position: 'relative', zIndex: 2 }}>
-          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', fontWeight: 700, marginBottom: '0.5rem' }}>Have an App Idea?</h2>
-          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', fontWeight: 700, marginBottom: '1.5rem' }} className="gradient-text">Let's Build It.</h2>
+          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', fontWeight: 700, marginBottom: '0.5rem' }}>Build Your Mobile Application</h2>
+          <h2 style={{ fontSize: 'clamp(2rem, 3vw, 2.5rem)', fontWeight: 700, marginBottom: '1.5rem' }} className="gradient-text">With OXAVYN.</h2>
           <p className="section-desc" style={{ color: '#4b5563', margin: '0 auto 2rem auto' }}>
             Tell us what you're imagining. We'll help transform your idea into a product people love to use.
           </p>
@@ -357,6 +388,95 @@ export default function MobileAppDevelopmentPage() {
         </div>
       </section>
 
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Mobile App Development Services, Process, FAQs & Related Solutions"
+        eyebrow="MOBILE APP DEVELOPMENT CAPABILITIES"
+        sections={[
+          {
+            heading: 'Professional Mobile App Development Services',
+            paragraphs: [
+              'We help businesses plan and develop customer-facing and internal mobile applications with intuitive interfaces, practical functionality, and reliable backend architecture.',
+            ],
+            bullets: [
+              'Custom mobile application development',
+              'Android app development',
+              'iOS app development',
+              'Cross-platform application development (Flutter & React Native)',
+              'Business and enterprise mobile apps',
+              'E-commerce mobile applications',
+              'On-demand service applications',
+              'Booking and appointment applications',
+              'Customer and employee applications',
+            ],
+          },
+          {
+            heading: 'Android App Development & iOS App Development',
+            paragraphs: [
+              'Reach Android users with responsive navigation, backend connectivity, and relevant third-party integrations, or build for Apple iOS with consistent performance and usability.',
+              'Each platform approach is planned around your target users, device expectations, and long-term roadmap.',
+            ],
+          },
+          {
+            heading: 'Cross-Platform Mobile App Development',
+            paragraphs: [
+              'Need an application for both Android and iOS? Cross-platform app development using Flutter or React Native lets businesses launch across platforms with a shared codebase while choosing native capabilities wherever features demand it.',
+            ],
+          },
+          {
+            heading: 'UI/UX Design & Backend API Integration',
+            paragraphs: [
+              'A strong mobile app requires both clear user journeys and rock-solid engineering underneath. We design intuitive interfaces paired with secure backend databases, authentication, admin dashboards, and third-party API integrations.',
+            ],
+          },
+        ]}
+        processHeading="Our Mobile App Development Process"
+        processSteps={[
+          'Requirement discovery and project planning',
+          'Application structure and feature definition',
+          'UI/UX design and interactive prototyping',
+          'Frontend and backend mobile development',
+          'API integration and database configuration',
+          'Testing, quality checks, and device verification',
+          'App Store & Google Play deployment preparation and launch support',
+        ]}
+        costHeading="How Much Does Mobile App Development Cost?"
+        costParagraph="Mobile application development costs in India depend on application complexity, platform selection (Android, iOS, or cross-platform), feature scope, UI/UX design, backend architecture, third-party API integrations, and ongoing maintenance. Contact OXAVYN to share your application idea and receive a tailored project estimate."
+        faqs={[
+          {
+            q: 'How much does it cost to develop a mobile app?',
+            a: 'The cost depends on the features, target platforms, custom UI/UX design, backend architecture, and third-party integrations required.',
+          },
+          {
+            q: 'Can you develop Android and iOS applications?',
+            a: 'Yes. Development can be planned for Android, iOS, or cross-platform frameworks such as React Native and Flutter depending on your requirements.',
+          },
+          {
+            q: 'Can you develop a custom business application?',
+            a: 'Yes. Applications can be designed around specific internal business workflows, employee operations, and customer journeys.',
+          },
+          {
+            q: 'Can you integrate APIs into a mobile app?',
+            a: 'Yes. Suitable payment gateways, analytics, CRMs, and custom backend APIs can be integrated according to technical permissions and scope.',
+          },
+          {
+            q: 'How long does mobile app development take?',
+            a: 'Timelines depend on project scope, feature complexity, UI/UX design iterations, backend integrations, and quality testing requirements.',
+          },
+        ]}
+        linksHeading="Explore Related OXAVYN Services"
+        internalLinks={[
+          { label: 'OXAVYN Homepage', href: '/' },
+          { label: 'Custom Software Development', href: '/services/custom-software' },
+          { label: 'Website & Web App Development', href: '/services/web-development' },
+          { label: 'AI Development & Integration', href: '/services/ai-development' },
+          { label: 'E-commerce Solutions', href: '/industries/e-commerce' },
+          { label: 'Education Solutions', href: '/industries/education' },
+          { label: 'Retail Solutions', href: '/industries/retail' },
+          { label: 'Contact OXAVYN', href: '/contact' },
+        ]}
+      />
     </main>
   );
 }

@@ -2,6 +2,7 @@
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 import './CustomSoftware.css';
 
 export default function CustomSoftwarePage() {
@@ -283,8 +284,7 @@ export default function CustomSoftwarePage() {
         <div className="cs-cta-content animate-on-scroll">
           <span className="cs-eyebrow">LET'S BUILD SOMETHING BETTER</span>
           <h2 className="cs-heading" style={{fontSize: 'clamp(32px, 4vw, 52px)'}}>
-            Your Business Has a Vision.<br/>
-            Let's Turn It Into <span className="cs-gradient-text">Software.</span>
+            Develop Software Around Your <span className="cs-gradient-text">Business With OXAVYN.</span>
           </h2>
           <p className="cs-desc" style={{margin: '0 auto', paddingBottom: '2.5rem'}}>
             The best software starts with understanding—not coding. Tell us what you are trying to achieve, what is slowing your business down, or what you want to build next. Our team will help shape the right digital solution, from the first idea through design, development, launch, and continuous growth.
@@ -295,7 +295,99 @@ export default function CustomSoftwarePage() {
           </div>
         </div>
       </section>
+
 
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Custom Software Services, CRM/ERP Solutions, FAQs & Related Links"
+        eyebrow="CUSTOM SOFTWARE & ENTERPRISE SOLUTIONS"
+        sections={[
+          {
+            heading: 'Custom Software Development Services',
+            paragraphs: [
+              'We help businesses plan and build tailored business applications around their operational processes, internal teams, and long-term digital roadmap.',
+            ],
+            bullets: [
+              'Custom business software development',
+              'Enterprise application development',
+              'CRM software development',
+              'ERP software development',
+              'SaaS application development',
+              'Workflow automation systems',
+              'Inventory management software',
+              'Customer management platforms',
+              'Admin dashboards and reporting systems',
+              'Third-party software integrations',
+            ],
+          },
+          {
+            heading: 'CRM, ERP & Business Management Software',
+            paragraphs: [
+              'Managing operations across disconnected spreadsheets slows teams down. We develop centralized CRM systems for lead tracking and customer history, as well as custom ERP modules covering inventory, finance, employees, purchasing, sales, and reporting.',
+            ],
+          },
+          {
+            heading: 'SaaS Application Development & Admin Dashboards',
+            paragraphs: [
+              'Planning to launch a SaaS product or centralize internal operations? We engineer SaaS architectures with user accounts, subscription workflows, role-based custom admin panels, and third-party API connectivity.',
+            ],
+          },
+          {
+            heading: 'Custom Software vs Ready-Made Software',
+            paragraphs: [
+              'Ready-made tools are useful when standard features cover your workflow. Custom software is the stronger fit when you need specialized processes, tailored user experiences, unified integrations, or full ownership over functionality as you grow.',
+            ],
+          },
+        ]}
+        processHeading="Our Custom Software Development Process"
+        processSteps={[
+          'Understand your business challenges',
+          'Collect and document operational requirements',
+          'Define system architecture and project scope',
+          'Design intuitive user interfaces and workflows',
+          'Develop frontend, backend, and database components',
+          'Integrate required external APIs and services',
+          'Test security, reliability, and edge cases',
+          'Deploy and support the solution per project scope',
+        ]}
+        faqs={[
+          {
+            q: 'What is custom software development?',
+            a: 'It is the process of designing and engineering software tailored around the exact operational workflows and requirements of a business.',
+          },
+          {
+            q: 'How much does custom software development cost?',
+            a: 'Cost depends on system features, third-party integrations, architecture complexity, user roles, and overall project scope.',
+          },
+          {
+            q: 'Can you develop CRM and ERP software?',
+            a: 'Yes. Custom CRM and ERP applications can be engineered around your sales, inventory, finance, and departmental workflows.',
+          },
+          {
+            q: 'Can custom software integrate with existing applications?',
+            a: 'Yes. Suitable REST APIs, webhooks, and integration bridges can connect your new software with existing platforms where supported.',
+          },
+          {
+            q: 'How long does custom software development take?',
+            a: 'Timelines depend on documented requirements, module complexity, third-party integrations, and quality assurance scope.',
+          },
+        ]}
+        linksHeading="Explore Related OXAVYN Services"
+        internalLinks={[
+          { label: 'Web Development', href: '/services/web-development' },
+          { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+          { label: 'AI Development', href: '/services/ai-development' },
+          { label: 'CRM Automation', href: '/services/crm-automation' },
+          { label: 'Workflow Automation', href: '/services/workflow-automation' },
+          { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+          { label: 'Healthcare Software', href: '/industries/healthcare' },
+          { label: 'Retail Solutions', href: '/industries/retail' },
+          { label: 'Agency & Consultancy', href: '/industries/agency-consultancy' },
+          { label: 'Noida Software Solutions', href: '/locations/noida' },
+          { label: 'Gurugram Enterprise Software', href: '/locations/gurugram' },
+          { label: 'Contact Us', href: '/contact' },
+        ]}
+      />
     </div>
   );
 }

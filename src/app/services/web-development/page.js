@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import './WebDev.css';
 import DynamicMedia from '../../../components/DynamicMedia';
+import ServiceSeoAppendix from '../../../components/ServiceSeoAppendix';
 
 export default function WebDevelopmentPage() {
   
@@ -49,7 +50,7 @@ export default function WebDevelopmentPage() {
         </div>
         
         <div className="web-hero-visual">
-          <DynamicMedia page="SERVICES" section="Web Development" title="Digital Experiences Built for What's Next." alt="Web Development" className="luxury-visual-img" />
+          <DynamicMedia page="SERVICES" section="Web Development" title="Digital Experiences Built for What's Next." alt="Responsive website and web application design developed by OXAVYN" className="luxury-visual-img" />
         </div>
       </section>
 
@@ -57,15 +58,15 @@ export default function WebDevelopmentPage() {
       <section className="web-exp">
         <div className="mobile-split-layout">
           <div className="mobile-split-image">
-            <DynamicMedia page="SERVICES" section="Web Development" title="The Digital Experience" alt="Digital Experience" className="luxury-visual-img" />
+            <DynamicMedia page="SERVICES" section="Web Development" title="The Digital Experience" alt="User-focused digital web experience interface design by OXAVYN" className="luxury-visual-img" />
           </div>
           <div className="mobile-split-text-group">
             <div className="mobile-split-heading">
               <span className="eyebrow">THE DIGITAL EXPERIENCE</span>
-              <h1 className="huge-heading">
+              <h2 className="huge-heading">
                 Your Website Is Your<br />
                 <span className="gradient-text">First Digital Impression.</span>
-              </h1>
+              </h2>
             </div>
             <div className="mobile-split-desc">
               <div className="section-desc">
@@ -81,10 +82,10 @@ export default function WebDevelopmentPage() {
       <section className="web-build">
         <div style={{textAlign: 'center', marginBottom: '4rem'}}>
           <span className="eyebrow">WHAT WE BUILD</span>
-          <h1 className="huge-heading" style={{margin: '0 auto'}}>
+          <h2 className="huge-heading" style={{margin: '0 auto'}}>
             From Digital Presence<br />
             <span className="gradient-text">to Digital Product.</span>
-          </h1>
+          </h2>
         </div>
         
         <div className="build-cards-grid">
@@ -115,10 +116,10 @@ export default function WebDevelopmentPage() {
       <section className="web-method">
         <div style={{textAlign: 'center', margin: '0 auto', maxWidth: '800px'}}>
           <span className="eyebrow">THE OXAVYN METHOD</span>
-          <h1 className="huge-heading">
+          <h2 className="huge-heading">
             A Clear Process.<br />
             <span className="gradient-text">A Better Product.</span>
-          </h1>
+          </h2>
           <div className="section-desc" style={{margin: '0 auto'}}>
             <p>Great software rarely comes from jumping straight into development. It comes from understanding the problem, establishing the right direction, and making informed decisions at every stage. That's why Oxavyn follows a structured six-step approach.</p>
           </div>
@@ -164,10 +165,10 @@ export default function WebDevelopmentPage() {
           <div className="tech-split-text-group">
             <div className="tech-split-heading">
               <span className="eyebrow">TECHNOLOGY</span>
-              <h1 className="huge-heading">
+              <h2 className="huge-heading">
                 Powerful Technology.<br />
                 <span className="gradient-text">Invisible Complexity.</span>
-              </h1>
+              </h2>
             </div>
             <div className="tech-split-desc">
               <div className="section-desc">
@@ -177,7 +178,7 @@ export default function WebDevelopmentPage() {
             </div>
           </div>
           <div className="tech-split-image">
-            <DynamicMedia page="SERVICES" section="Web Development" title="Technology" alt="Technology" className="luxury-visual-img" />
+            <DynamicMedia page="SERVICES" section="Web Development" title="Technology" alt="Modern full-stack web engineering technology architecture at OXAVYN" className="luxury-visual-img" />
           </div>
         </div>
       </section>
@@ -186,16 +187,16 @@ export default function WebDevelopmentPage() {
       <section className="web-ux">
         <div className="mobile-split-layout">
           <div className="mobile-split-image">
-            <DynamicMedia page="SERVICES" section="Web Development" title="User Experience" alt="User Experience" className="luxury-visual-img" />
+            <DynamicMedia page="SERVICES" section="Web Development" title="User Experience" alt="Intuitive responsive UX layout for business websites and web portals" className="luxury-visual-img" />
           </div>
           
           <div className="mobile-split-text-group">
             <div className="mobile-split-heading">
               <span className="eyebrow">USER EXPERIENCE</span>
-              <h1 className="huge-heading">
+              <h2 className="huge-heading">
                 Beautiful by Design.<br />
                 <span className="gradient-text">Effortless by Nature.</span>
-              </h1>
+              </h2>
             </div>
             <div className="mobile-split-desc">
               <div className="section-desc">
@@ -211,10 +212,10 @@ export default function WebDevelopmentPage() {
       <section className="web-perf">
         <div style={{textAlign: 'center', margin: '0 auto', maxWidth: '800px'}}>
           <span className="eyebrow">PERFORMANCE</span>
-          <h1 className="huge-heading">
+          <h2 className="huge-heading">
             Built to Look Fast.<br />
             <span className="gradient-text">Engineered to Be Fast.</span>
-          </h1>
+          </h2>
           <div className="section-desc" style={{margin: '0 auto'}}>
             <p>Visual quality means little when an experience feels slow. Performance is therefore considered from the architecture and development stage rather than added as an afterthought.</p>
             <p>We focus on efficient code, optimized assets, responsive architecture, intelligent data handling, and reliable infrastructure to create experiences that feel fast and dependable.</p>
@@ -250,10 +251,10 @@ export default function WebDevelopmentPage() {
         <div className="split-grid why-split-grid">
           <div className="split-content">
             <span className="eyebrow">WHY OXAVYN</span>
-            <h1 className="huge-heading">
+            <h2 className="huge-heading">
               Technology With<br />
               <span className="gradient-text">a Business Purpose.</span>
-            </h1>
+            </h2>
             <div className="section-desc">
               <p>Technology is valuable when it creates meaningful outcomes. At Oxavyn, every project begins with the business problem rather than the technology itself.</p>
               <p>We take the time to understand what you're trying to improve, what your users need, and what success looks like for your organization. That perspective influences everything from product architecture and UX to development priorities and future scalability.</p>
@@ -284,10 +285,10 @@ export default function WebDevelopmentPage() {
           <div className="tech-split-text-group">
             <div className="tech-split-heading">
               <span className="eyebrow">MORE THAN DEVELOPMENT</span>
-              <h1 className="huge-heading">
+              <h2 className="huge-heading">
                 We Don't Just Build.<br />
                 <span className="gradient-text">We Build With You.</span>
-              </h1>
+              </h2>
             </div>
             <div className="tech-split-desc">
               <div className="section-desc">
@@ -298,11 +299,79 @@ export default function WebDevelopmentPage() {
           </div>
           
           <div className="tech-split-image">
-            <DynamicMedia page="SERVICES" section="Web Development" title="More Than Development" alt="Partnership" className="luxury-visual-img" />
+            <DynamicMedia page="SERVICES" section="Web Development" title="More Than Development" alt="Collaborative web engineering and digital product delivery at OXAVYN" className="luxury-visual-img" />
           </div>
         </div>
       </section>
-      
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Website Development Services, FAQs & Related Solutions"
+        eyebrow="WEBSITE & WEB APP DEVELOPMENT FAQ"
+        sections={[
+          {
+            heading: 'Professional Business Website & Custom Web Application Development',
+            bullets: [
+              'Corporate and Business Website Development',
+              'Custom Website Development and Website Redesign Services',
+              'E-commerce Website Development & Payment Gateway Integration',
+              'Custom Admin Panel Development & Content Management Systems',
+              'Responsive Website Design, Third-Party API Integration & SEO Foundations',
+            ],
+          },
+          {
+            heading: 'Common Problems Solved Through Custom Web Development',
+            paragraphs: [
+              'We help businesses replace slow templates and outdated sites with fast, responsive, SEO-friendly websites connected cleanly to custom admin panels, payment gateways, and CRM/API workflows designed to generate real enquiries.',
+            ],
+          },
+        ]}
+        faqs={[
+          {
+            q: 'How much does website development cost?',
+            a: 'Website development costs depend on page scope, custom design, admin panel complexity, e-commerce workflows, and third-party API integrations. Share your goals via our contact page for a tailored quotation.',
+          },
+          {
+            q: 'How long does it take to develop a website?',
+            a: 'A standard corporate business website typically takes a few weeks, while custom web applications, SaaS dashboards, or complex portals follow phased discovery, design, engineering, and QA milestones.',
+          },
+          {
+            q: 'Can you develop a custom admin panel?',
+            a: 'Yes. We engineer custom admin panels with role-based access control, dynamic content management, enquiry tracking, and media uploads tailored to your internal team.',
+          },
+          {
+            q: 'Can you redesign an existing website?',
+            a: 'Yes. Our website redesign and modernization services upgrade slow or outdated sites into responsive, mobile-first platforms designed to convert visitors into enquiries.',
+          },
+          {
+            q: 'Can you integrate payment gateways and third-party APIs?',
+            a: 'Yes. We implement secure payment gateways, CRM tools, analytics platforms, and custom external API integrations cleanly into your website or web app.',
+          },
+          {
+            q: 'Do you develop e-commerce websites?',
+            a: 'Yes. We build fast, conversion-focused e-commerce platforms with structured catalogs, cart/checkout flows, inventory management, and integrated payment processing.',
+          },
+          {
+            q: 'Do you provide SEO-friendly website development?',
+            a: 'Yes. Every website is built with semantic HTML headings, clean metadata, fast page loads, mobile responsiveness, structured sitemaps, and indexable server rendering.',
+          },
+        ]}
+        linksHeading="Related OXAVYN Services & Industry Solutions"
+        internalLinks={[
+          { label: 'View Case Studies', href: '/case-studies' },
+          { label: 'Custom Software', href: '/services/custom-software' },
+          { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+          { label: 'AI Development', href: '/services/ai-development' },
+          { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+          { label: 'E-commerce Industry', href: '/industries/e-commerce' },
+          { label: 'Education Industry', href: '/industries/education' },
+          { label: 'Retail Industry', href: '/industries/retail' },
+          { label: 'Agency & Consultancy', href: '/industries/agency-consultancy' },
+          { label: 'Jaipur Solutions', href: '/locations/jaipur' },
+          { label: 'Alwar Solutions', href: '/locations/alwar' },
+        ]}
+      />
+
     </div>
   );
 }

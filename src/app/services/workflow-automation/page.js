@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import React, { useEffect, useRef } from 'react';
-import Head from 'next/head';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 import './WaDev.css';
 
 export default function WorkflowAutomation() {
@@ -27,11 +27,6 @@ export default function WorkflowAutomation() {
 
   return (
     <>
-      <Head>
-        <title>Workflow Automation | Oxavyn</title>
-        <meta name="description" content="Oxavyn connects your tools, systems, people, and business processes into intelligent workflows." />
-      </Head>
-
       <main className="wa-page">
         {/* SECTION 01: HERO | 0-100vh */}
         <section id="hero" style={{minHeight: '100vh', padding: '12rem 5% 6rem'}}>
@@ -482,7 +477,97 @@ export default function WorkflowAutomation() {
               CONNECTED. AUTOMATED. INTELLIGENT.
             </p>
           </div>
-        </section>
+        </section>
+
+        <ServiceSeoAppendix
+          compact
+          summaryLabel="Explore Workflow Automation Services, Use Cases, FAQs & Links"
+          eyebrow="WORKFLOW AUTOMATION SERVICES & FAQ"
+          sections={[
+            {
+              heading: 'Reduce Repetitive Work With Intelligent Workflow Automation',
+              paragraphs: [
+                'Many businesses spend valuable time managing repetitive tasks, transferring information between applications, and handling manual approval processes.',
+                'OXAVYN builds custom workflow automation software that connects tools, streamlines task assignment, automates notifications and approvals, and improves everyday process consistency.',
+              ],
+            },
+            {
+              heading: 'Our Workflow Automation Services',
+              bullets: [
+                'Custom Workflow Development — built around your exact operations and roles',
+                'Approval Workflow Automation — structured approvals for requests, documents, and internal steps',
+                'Task and Notification Automation — automated reminders, assignments, and status updates',
+                'Business Application Integration — move information reliably between compatible tools',
+                'Data Entry and Synchronisation — reduce manual copying across connected systems',
+                'Document and Form Automation — streamline submissions and data collection',
+                'Automated Reporting — trigger or schedule reports based on workflow events',
+              ],
+            },
+            {
+              heading: 'Examples of Business Workflow Automation',
+              bullets: [
+                'Automatically assign new customer enquiries to the right team member',
+                'Send real-time notifications when a task or request is submitted',
+                'Route documents cleanly through multi-step approval stages',
+                'Update records when information changes in connected applications',
+                'Generate operational reports based on defined business triggers',
+                'Trigger timely follow-up tasks after key customer interactions',
+              ],
+            },
+            {
+              heading: 'Why Choose OXAVYN for Workflow Automation?',
+              bullets: [
+                'Automation engineered around real business processes',
+                'Custom workflow rules, conditions, and approval stages',
+                'Reliable integration with compatible third-party APIs and apps',
+                'Less repetitive manual data handling across teams',
+                'Clear operational visibility across workflow statuses',
+                'Scalable workflow architecture as teams grow',
+              ],
+            },
+          ]}
+          processHeading="Our Workflow Automation Development Process"
+          processSteps={[
+            'Understand existing business processes',
+            'Identify repetitive and time-consuming tasks',
+            'Define automation rules and workflow conditions',
+            'Design the workflow and system integrations',
+            'Develop and test automation logic',
+            'Deploy the workflow and monitor its operation',
+          ]}
+          faqs={[
+            {
+              q: 'What is workflow automation?',
+              a: 'Workflow automation uses software and defined rules to perform repetitive tasks and route work through business processes with less manual intervention.',
+            },
+            {
+              q: 'Which business processes can be automated?',
+              a: 'Suitable processes include approvals, task assignments, notifications, data synchronisation, document handling, and scheduled reporting.',
+            },
+            {
+              q: 'Can workflow automation connect different applications?',
+              a: 'Yes. Compatible applications can be connected through APIs, webhooks, or other supported integration methods.',
+            },
+            {
+              q: 'Is workflow automation suitable for small businesses?',
+              a: 'Yes. Small and growing businesses can automate repetitive operational steps to organise work and save team hours.',
+            },
+            {
+              q: 'Can OXAVYN develop custom automation software?',
+              a: 'Yes. OXAVYN builds custom workflow automation software tailored to your business requirements and existing tools.',
+            },
+          ]}
+          linksHeading="Related OXAVYN Automation & Software Solutions"
+          internalLinks={[
+            { label: 'CRM Automation', href: '/services/crm-automation' },
+            { label: 'Custom Software', href: '/services/custom-software' },
+            { label: 'AI Development', href: '/services/ai-development' },
+            { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+            { label: 'Agency & Consultancy', href: '/industries/agency-consultancy' },
+            { label: 'Gurugram Enterprise Software', href: '/locations/gurugram' },
+            { label: 'Contact OXAVYN', href: '/contact' },
+          ]}
+        />
       </main>
 
     </>

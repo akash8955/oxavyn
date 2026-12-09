@@ -1,15 +1,83 @@
 import React from 'react';
 import DynamicBackground from '@/components/DynamicBackground';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  buildOrganizationSchema,
+  buildWebPageSchema,
+  buildBreadcrumbSchema,
+} from '@/lib/seo';
+import { getGlobalSettings } from '@/lib/globalData';
+
+const PAGE_TITLE = 'Refund and Cancellation Policy | OXAVYN';
+const PAGE_DESCRIPTION =
+  'Review the OXAVYN Refund and Cancellation Policy for information about service cancellations, refund requests, project payments and applicable conditions.';
+const PAGE_PATH = '/refund-and-cancellation';
+const PAGE_IMAGE = '/images/seo/refund-cancellation-oxavyn.webp';
 
 export const metadata = {
-  title: 'Refund & Cancellation Policy | Oxavyn',
-  description: 'Refund and Cancellation Policy for Oxavyn services.',
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
+  alternates: {
+    canonical: `${SITE_URL}${PAGE_PATH}`,
+  },
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}${PAGE_PATH}`,
+    siteName: COMPANY_NAME,
+    images: [
+      {
+        url: PAGE_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: PAGE_TITLE,
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [PAGE_IMAGE],
+  },
 };
+
 export const revalidate = 600;
 
-export default function RefundAndCancellation() {
+export default async function RefundAndCancellation() {
+  const { footerData } = await getGlobalSettings();
+  const organizationSchema = buildOrganizationSchema(footerData);
+  const webPageSchema = buildWebPageSchema({
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: PAGE_PATH,
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Refund and Cancellation Policy', path: PAGE_PATH },
+  ]);
+
   return (
     <main style={{ minHeight: '100vh', background: 'var(--background)' }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <h1 className="seo-sr-only">Refund and Cancellation Policy</h1>
       <DynamicBackground page="LEGAL" section="Refund & Cancellation Policy" title="Banner Image" className="parallax-banner vh-110" />
 
       <div style={{ position: 'relative', maxWidth: '1000px', margin: '0 auto', padding: '4rem 2rem' }}>
@@ -269,6 +337,27 @@ export default function RefundAndCancellation() {
 
         </div>
       </div>
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Refund & Cancellation Summary & Related Policy Pages"
+        eyebrow="REFUND & CANCELLATION OVERVIEW"
+        sections={[
+          {
+            heading: 'Project Cancellation & Refund Request Guidance',
+            bullets: [
+              'Cancellation or refund requests should be submitted in writing via our verified Contact page with client name, project reference, and payment details.',
+              'Eligibility takes into account project stage, completed engineering work, third-party domain/hosting expenses, and applicable agreed terms.',
+            ],
+          },
+        ]}
+        linksHeading="Related Legal & Support Pages"
+        internalLinks={[
+          { label: 'Terms and Conditions', href: '/terms-and-conditions' },
+          { label: 'Privacy Policy', href: '/privacy-policy' },
+          { label: 'Contact OXAVYN', href: '/contact' },
+        ]}
+      />
     </main>
   );
 }

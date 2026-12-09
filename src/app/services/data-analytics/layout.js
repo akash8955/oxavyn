@@ -1,32 +1,76 @@
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  OG_IMAGE_PATH,
+  buildOrganizationSchema,
+  buildServiceSchema,
+  buildServiceBreadcrumbSchema,
+} from '@/lib/seo';
+import { getGlobalSettings } from '@/lib/globalData';
+
+const PAGE_TITLE = "Data Analytics Company | Business Data Analytics Services | OXAVYN";
+const PAGE_DESCRIPTION =
+  "OXAVYN provides data analytics services to help businesses analyse data, identify trends, build dashboards and make informed decisions through actionable insights.";
+const PAGE_PATH = "/services/data-analytics";
+
 export const metadata = {
-  title: "Data Analytics Services | Business Data Solutions | OXAVYN",
-  description: "Turn business data into actionable insights with OXAVYN data analytics, dashboards, reporting and intelligent decision-support solutions.",
-  keywords: ["data analytics services"],
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
   alternates: {
-    canonical: "https://oxavyn.com/services/data-analytics"
+    canonical: `${SITE_URL}${PAGE_PATH}`,
   },
   openGraph: {
-    title: "Data Analytics Services | Business Data Solutions | OXAVYN",
-    description: "Turn business data into actionable insights with OXAVYN data analytics, dashboards, reporting and intelligent decision-support solutions.",
-    url: "https://oxavyn.com/services/data-analytics",
-    siteName: "Oxavyn",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}${PAGE_PATH}`,
+    siteName: COMPANY_NAME,
     images: [
       {
-        url: "/images/logo.png",
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-      }
+        alt: PAGE_TITLE,
+      },
     ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Data Analytics Services | Business Data Solutions | OXAVYN",
-    description: "Turn business data into actionable insights with OXAVYN data analytics, dashboards, reporting and intelligent decision-support solutions.",
-    images: ["/images/logo.png"],
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [OG_IMAGE_PATH],
   },
 };
-export default function Layout({ children }) {
-  return children;
+
+export default async function Layout({ children }) {
+  const { footerData } = await getGlobalSettings();
+  const organizationSchema = buildOrganizationSchema(footerData);
+  const serviceSchema = buildServiceSchema({
+    name: "Data Analytics Services",
+    serviceType: "Business Data Analytics",
+    description: PAGE_DESCRIPTION,
+    path: PAGE_PATH,
+  });
+  const breadcrumbSchema = buildServiceBreadcrumbSchema("Data Analytics", PAGE_PATH);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {children}
+    </>
+  );
 }

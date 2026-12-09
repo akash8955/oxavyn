@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import DynamicMedia from '@/components/DynamicMedia';
 import ResponsiveVideo from '@/components/ResponsiveVideo';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 
 export default function EducationClient() {
   const [formData, setFormData] = useState({
@@ -168,7 +169,7 @@ export default function EducationClient() {
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <DynamicMedia page="INDUSTRIES" section="Education" title="Education Is an Ecosystem" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="Education" title="Education Is an Ecosystem" alt="Education LMS platform connecting student management, courses, and administration" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -241,7 +242,7 @@ export default function EducationClient() {
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <DynamicMedia page="INDUSTRIES" section="Education" title="Turn Education Data" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="Education" title="Turn Education Data" alt="Educational analytics and student performance reporting dashboard" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -401,6 +402,95 @@ export default function EducationClient() {
         </div>
       </section>
 
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Education Software, LMS Solutions, FAQs & Related Services"
+        eyebrow="EDUCATION SOFTWARE DEVELOPMENT & FAQ"
+        sections={[
+          {
+            heading: 'Build Digital Learning Experiences With Custom Education Software',
+            paragraphs: [
+              'Schools, colleges, coaching institutes, and EdTech teams need structured digital platforms to coordinate students, batches, courses, learning materials, and daily administration.',
+              'OXAVYN builds custom LMS platforms, student and teacher portals, online course apps, and institute management software tailored to your academic model.',
+            ],
+          },
+          {
+            heading: 'Our Education Software Development Services',
+            bullets: [
+              'Learning Management System Development — custom LMS for courses, materials, and progress',
+              'Online Learning Platform Development — web platforms for lessons and educational resources',
+              'Student Management Software — centralise registrations, student profiles, and records',
+              'School and Institute Management Software — admissions, schedules, fees, and administration',
+              'Online Course Platform Development — publish structured courses and batch access',
+              'Education Mobile App Development — mobile companion apps for students and educators',
+              'Virtual Classroom Integration — integrate supported live-video and classroom tools',
+              'Student and Teacher Portals — separate role-based dashboards with proper permissions',
+            ],
+          },
+          {
+            heading: 'Features of a Custom Education Platform',
+            bullets: [
+              'Student registration, authentication, and course/batch management',
+              'Video lesson access, study material uploads, and assignments',
+              'Live classroom API integration, quizzes, and progress tracking',
+              'Teacher dashboards, notifications, and fee payment gateway integration',
+              'Centralised admin management panel and operational reporting',
+            ],
+          },
+          {
+            heading: 'Education Businesses We Support',
+            paragraphs: [
+              'Our education software development supports schools, colleges, coaching institutes, online educators, vocational training providers, EdTech startups, and corporate training teams.',
+            ],
+          },
+        ]}
+        processHeading="Our Education Software Development Process"
+        processSteps={[
+          'Understand the institution’s learning and administrative model',
+          'Identify student, educator, and admin portal requirements',
+          'Define LMS features, content workflows, and system architecture',
+          'Design intuitive learning and course management interfaces',
+          'Develop web/mobile applications and backend services',
+          'Integrate live-video, payment gateways, and third-party APIs',
+          'Test, deploy, and refine platform capabilities',
+        ]}
+        faqs={[
+          {
+            q: 'What is education software development?',
+            a: 'Education software development covers designing and engineering custom learning platforms, LMS tools, student management portals, and administrative systems for education providers.',
+          },
+          {
+            q: 'Can OXAVYN develop a custom LMS?',
+            a: 'Yes. OXAVYN develops custom learning management systems tailored to your course catalogue, batch structure, assessments, and student workflows.',
+          },
+          {
+            q: 'Can an education platform support live classes?',
+            a: 'Yes. Supported live-video or virtual classroom services can be integrated cleanly via their available APIs and SDKs.',
+          },
+          {
+            q: 'Can students access recorded lectures?',
+            a: 'Yes. A custom education portal can host or stream recorded lessons alongside downloadable study materials depending on your video storage setup.',
+          },
+          {
+            q: 'Can an education website include online payments?',
+            a: 'Yes. Supported payment gateways can be integrated for course enrolments, batch fees, or subscription access.',
+          },
+          {
+            q: 'Can teachers and students have separate dashboards?',
+            a: 'Yes. Role-based dashboards give students, teachers, parents, and administrators dedicated views and permissions.',
+          },
+        ]}
+        linksHeading="Related OXAVYN EdTech & Engineering Services"
+        internalLinks={[
+          { label: 'Web Development', href: '/services/web-development' },
+          { label: 'Mobile App Development', href: '/services/mobile-app-development' },
+          { label: 'Custom Software Development', href: '/services/custom-software' },
+          { label: 'AI Development', href: '/services/ai-development' },
+          { label: 'Workflow Automation', href: '/services/workflow-automation' },
+          { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+        ]}
+      />
     </div>
   );
 }

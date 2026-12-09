@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import React, { useEffect, useRef } from 'react';
-import Head from 'next/head';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 import './CrmDev.css';
 
 export default function CrmAutomation() {
@@ -27,11 +27,6 @@ export default function CrmAutomation() {
 
   return (
     <>
-      <Head>
-        <title>CRM Automation | Oxavyn</title>
-        <meta name="description" content="Oxavyn connects customer data, sales activity, and intelligent automation into one seamless CRM experience." />
-      </Head>
-
       <main className="crm-page">
         {/* SECTION 01: HERO | 0-100vh */}
         <section id="hero" style={{minHeight: '100vh', padding: '12rem 5% 6rem'}}>
@@ -372,7 +367,101 @@ export default function CrmAutomation() {
               CUSTOMERS CONNECTED. WORKFLOWS AUTOMATED. GROWTH ACCELERATED.
             </p>
           </div>
-        </section>
+        </section>
+
+        <ServiceSeoAppendix
+          compact
+          summaryLabel="Explore CRM Automation Services, Process, FAQs & Related Links"
+          eyebrow="CRM AUTOMATION SERVICES & FAQ"
+          sections={[
+            {
+              heading: 'Manage Customer Relationships More Efficiently',
+              paragraphs: [
+                'Managing customer information, tracking leads, and following up with prospective buyers becomes difficult when workflows depend on manual entry or disconnected applications.',
+                'OXAVYN develops custom CRM automation solutions that organise customer data, streamline sales pipelines, and automate follow-ups so your team maintains clear visibility across every interaction.',
+              ],
+            },
+            {
+              heading: 'Our CRM Automation Services',
+              bullets: [
+                'Lead Management Automation — capture incoming leads, assign owners, and track stages',
+                'Automated Customer Follow-Ups — condition-based follow-up workflows and reminders',
+                'CRM Workflow Automation — automate record updates, task creation, and notifications',
+                'CRM Integration Services — connect CRM platforms with websites, apps, and marketing tools',
+                'Sales Pipeline Automation — monitor opportunities and trigger next-step tasks automatically',
+                'Customer Data Management — keep customer profiles structured and synchronised',
+                'Custom CRM Development — tailor CRM functionality around your exact workflows',
+              ],
+            },
+            {
+              heading: 'How CRM Automation Helps Businesses',
+              bullets: [
+                'Organise customer and lead records in one structured system',
+                'Reduce repetitive manual data entry across sales teams',
+                'Improve lead assignment speed and stage tracking',
+                'Build consistent, reliable follow-up workflows',
+                'Monitor active sales pipeline performance cleanly',
+                'Connect customer context across websites and internal apps',
+                'Maintain clear visibility into customer communication history',
+              ],
+            },
+            {
+              heading: 'Why Choose OXAVYN for CRM Automation?',
+              bullets: [
+                'CRM workflows designed around your actual sales process',
+                'Custom CRM API integrations across compatible platforms',
+                'Organised lead management and pipeline visibility',
+                'Automated follow-up tasks and team notifications',
+                'Seamless connectivity with existing websites and forms',
+                'Scalable CRM architecture built for growing businesses',
+              ],
+            },
+          ]}
+          processHeading="Our CRM Automation Development Process"
+          processSteps={[
+            'Understand your sales and customer management process',
+            'Review the existing CRM and connected applications',
+            'Identify repetitive tasks and integration requirements',
+            'Design CRM automation workflows and triggers',
+            'Develop and configure the required CRM integrations',
+            'Test workflows and data synchronisation',
+            'Deploy and refine the automation solution',
+          ]}
+          faqs={[
+            {
+              q: 'What is CRM automation?',
+              a: 'CRM automation uses software and predefined workflow rules to streamline customer data management, lead tracking, follow-ups, and sales-related activities.',
+            },
+            {
+              q: 'What is CRM integration?',
+              a: 'CRM integration connects a customer relationship management system with other business applications such as websites, forms, and communication tools so relevant data stays synced.',
+            },
+            {
+              q: 'Can CRM follow-ups be automated?',
+              a: 'Yes. Follow-up tasks, reminders, and notifications can be triggered based on defined rules, customer activity, and supported CRM features.',
+            },
+            {
+              q: 'Can OXAVYN integrate an existing CRM with a website?',
+              a: 'Yes. Website forms, booking flows, and customer portals can be integrated with compatible CRM platforms using supported APIs or webhooks.',
+            },
+            {
+              q: 'Can OXAVYN develop a custom CRM?',
+              a: 'Yes. OXAVYN develops custom CRM software and tailored customer management modules built around your specific business workflows.',
+            },
+          ]}
+          linksHeading="Related OXAVYN CRM & Web Solutions"
+          internalLinks={[
+            { label: 'Workflow Automation', href: '/services/workflow-automation' },
+            { label: 'Custom Software', href: '/services/custom-software' },
+            { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+            { label: 'Web Development', href: '/services/web-development' },
+            { label: 'E-commerce Solutions', href: '/industries/e-commerce' },
+            { label: 'Retail Solutions', href: '/industries/retail' },
+            { label: 'Agency & Consultancy', href: '/industries/agency-consultancy' },
+            { label: 'Jaipur Software Solutions', href: '/locations/jaipur' },
+            { label: 'Contact OXAVYN', href: '/contact' },
+          ]}
+        />
       </main>
 
     </>

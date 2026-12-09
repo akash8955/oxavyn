@@ -1,54 +1,107 @@
-export const metadata = {
-  title: "OXAVYN Blog | Technology, AI, Software & Digital Transformation",
-  description: "Explore articles from OXAVYN covering AI, web development, mobile apps, software, automation, data, business technology and digital transformation.",
-  
-  alternates: {
-    canonical: "https://oxavyn.com/blog"
-  },
-  openGraph: {
-    title: "OXAVYN Blog | Technology, AI, Software & Digital Transformation",
-    description: "Explore articles from OXAVYN covering AI, web development, mobile apps, software, automation, data, business technology and digital transformation.",
-    url: "https://oxavyn.com/blog",
-    siteName: "Oxavyn",
-    images: [
-      {
-        url: "/images/logo.png",
-        width: 1200,
-        height: 630,
-      }
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "OXAVYN Blog | Technology, AI, Software & Digital Transformation",
-    description: "Explore articles from OXAVYN covering AI, web development, mobile apps, software, automation, data, business technology and digital transformation.",
-    images: ["/images/logo.png"],
-  },
-};
-
 import React from 'react';
-import mongoose from 'mongoose';
-
 import connectToDatabase from '@/lib/db';
 import Blog from '../../models/Blog';
 import BlogClient from './BlogClient';
+import { SEO_COMPARISON_ARTICLES } from '@/data/seoComparisonArticles';
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  buildOrganizationSchema,
+  buildCollectionPageSchema,
+  buildBreadcrumbSchema,
+} from '@/lib/seo';
+import { getGlobalSettings } from '@/lib/globalData';
 
+const PAGE_TITLE = 'Technology Blog | Software Development, AI & Business Automation | OXAVYN';
+const PAGE_DESCRIPTION =
+  'Explore the OXAVYN technology blog for practical guides on software development, web and mobile apps, artificial intelligence, integrations and business automation.';
+const PAGE_PATH = '/blog';
+const PAGE_IMAGE = '/images/seo/blog-technology-insights-oxavyn.webp';
+
+export const metadata = {
+  title: {
+    absolute: PAGE_TITLE,
+  },
+  description: PAGE_DESCRIPTION,
+  alternates: {
+    canonical: `${SITE_URL}${PAGE_PATH}`,
+  },
+  openGraph: {
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    url: `${SITE_URL}${PAGE_PATH}`,
+    siteName: COMPANY_NAME,
+    images: [
+      {
+        url: PAGE_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: PAGE_TITLE,
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [PAGE_IMAGE],
+  },
+};
 
 export const revalidate = 600;
 
 async function getBlogs() {
-  await connectToDatabase();
-  const blogs = await Blog.find().sort({ createdAt: -1 }).lean();
-  return blogs.map(b => ({
-    ...b,
-    _id: b._id.toString(),
-    id: b._id.toString()
-  }));
+  let dbBlogs = [];
+  try {
+    await connectToDatabase();
+    const blogs = await Blog.find().sort({ createdAt: -1 }).lean();
+    dbBlogs = blogs.map((b) => ({
+      ...b,
+      _id: b._id.toString(),
+      id: b._id.toString(),
+    }));
+  } catch (err) {
+    console.error('Failed to fetch DB blogs:', err);
+  }
+
+  return [...dbBlogs, ...SEO_COMPARISON_ARTICLES];
 }
 
 export default async function BlogPage() {
-  const blogs = await getBlogs();
-  return <BlogClient blogs={blogs} />;
+  const [blogs, { footerData }] = await Promise.all([getBlogs(), getGlobalSettings()]);
+
+  const organizationSchema = buildOrganizationSchema(footerData);
+  const collectionSchema = buildCollectionPageSchema({
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    path: PAGE_PATH,
+    items: blogs.slice(0, 12).map((b) => ({
+      name: b.title,
+      url: `/blog/${b.id}`,
+    })),
+  });
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: PAGE_PATH },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <BlogClient blogs={blogs} />
+    </>
+  );
 }

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import DynamicMedia from '@/components/DynamicMedia';
 import ResponsiveVideo from '@/components/ResponsiveVideo';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 
 export default function HealthcareClient() {
   const [formData, setFormData] = useState({
@@ -131,9 +132,9 @@ export default function HealthcareClient() {
               variants={staggerContainer}
               style={{ textAlign: 'center', width: '100%', maxWidth: '800px', margin: '0 auto' }}
             >
-              <motion.h3 className="hc-subheading" variants={fadeInUp} style={{ margin: '0 auto 1rem' }}>
+              <motion.p className="hc-subheading" variants={fadeInUp} style={{ margin: '0 auto 1rem' }}>
                 Bring patients, healthcare teams, operations, data, and business processes together through one intelligent digital ecosystem.
-              </motion.h3>
+              </motion.p>
               
               <motion.p className="hc-paragraph" variants={fadeInUp} style={{ margin: '0 auto 2rem' }}>
                 Healthcare organizations manage thousands of interactions every day — from patient enquiries and appointments to clinical operations, billing, inventory, staff coordination, reporting, and follow-ups. Oxavyn helps connect these processes through integrated healthcare technology, CRM, ERP, analytics, and automation, creating a more organized and efficient digital environment.
@@ -218,7 +219,7 @@ export default function HealthcareClient() {
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <DynamicMedia page="INDUSTRIES" section="Healthcare" title="Run Healthcare Operations" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="Healthcare" title="Run Healthcare Operations" alt="Healthcare ERP and clinic management workflow dashboard interface" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -268,7 +269,7 @@ export default function HealthcareClient() {
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
-                <DynamicMedia page="INDUSTRIES" section="Healthcare" title="Turn Healthcare Data" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="Healthcare" title="Turn Healthcare Data" alt="Healthcare analytics and patient data intelligence reporting dashboard" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -432,6 +433,95 @@ export default function HealthcareClient() {
         </div>
       </section>
 
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Healthcare Software Solutions, FAQs & Related Services"
+        eyebrow="HEALTHCARE SOFTWARE DEVELOPMENT & FAQ"
+        sections={[
+          {
+            heading: 'Build Better Digital Experiences for Healthcare Businesses',
+            paragraphs: [
+              'Healthcare organisations rely on structured digital systems to coordinate appointments, patient records, administrative operations, and communication cleanly.',
+              'OXAVYN develops custom healthcare software tailored to clinical and operational requirements—from patient-facing portals to hospital and clinic management software.',
+            ],
+          },
+          {
+            heading: 'Our Healthcare Software Development Services',
+            bullets: [
+              'Hospital Management Software — organise administrative workflows, departments, and records',
+              'Clinic Management Software — appointment scheduling, patient registration, and clinic operations',
+              'Patient Management Systems — structured applications for patient information workflows',
+              'Healthcare Web Applications — responsive platforms for healthcare service providers and startups',
+              'Patient Portals — allow users to manage appointments and view permitted service updates',
+              'Appointment Booking Systems — scheduling workflows for clinics and practitioners',
+              'Healthcare CRM Solutions — streamline patient enquiries and communication history',
+              'Healthcare Workflow Automation — automate reminders, administrative tasks, and notifications',
+            ],
+          },
+          {
+            heading: 'Digital Solutions for Different Healthcare Businesses',
+            bullets: [
+              'Hospitals and multi-speciality healthcare facilities',
+              'Clinics and independent medical practices',
+              'Diagnostic and pathology testing centres',
+              'Healthcare startups and digital service platforms',
+              'Healthcare service providers and medical administration teams',
+            ],
+          },
+          {
+            heading: 'Important Features for Healthcare Software',
+            paragraphs: [
+              'Healthcare software may include role-based access control, appointment scheduling, patient registration, administrative dashboards, reporting, reminders, and third-party API integrations. Applicable privacy, security, and regulatory requirements must be planned around deployment location, services offered, and handled data.',
+            ],
+          },
+        ]}
+        processHeading="Our Healthcare Software Development Process"
+        processSteps={[
+          'Understand healthcare operational and compliance requirements',
+          'Define application features and role-based user permissions',
+          'Plan system architecture and structured data handling',
+          'Design accessible, user-friendly patient and staff interfaces',
+          'Develop frontend, backend, and compatible API integrations',
+          'Test functionality, access controls, and performance',
+          'Deploy and support ongoing operational improvements',
+        ]}
+        faqs={[
+          {
+            q: 'What is healthcare software development?',
+            a: 'Healthcare software development involves designing and building digital applications that support healthcare administration, clinic management, patient-related workflows, and hospital operations.',
+          },
+          {
+            q: 'Can OXAVYN develop custom hospital management software?',
+            a: 'Yes. OXAVYN develops custom hospital management software engineered around your departments, roles, and operational requirements.',
+          },
+          {
+            q: 'Can you develop clinic appointment booking software?',
+            a: 'Yes. Custom appointment scheduling, slot management, and automated reminder workflows can be built for clinics and healthcare providers.',
+          },
+          {
+            q: 'Can healthcare software integrate with existing systems?',
+            a: 'Integrations with compatible lab, billing, CRM, or external software can be developed when documented APIs and permissions are available.',
+          },
+          {
+            q: 'Is healthcare software required to follow data privacy regulations?',
+            a: 'Healthcare applications often process sensitive personal data; applicable privacy, security, and regulatory requirements are evaluated for the relevant jurisdiction and use case.',
+          },
+          {
+            q: 'Can you build a patient portal?',
+            a: 'Yes. OXAVYN builds role-based patient portals supporting appointment booking, account management, and access to permitted service information.',
+          },
+        ]}
+        linksHeading="Related OXAVYN Healthcare & Engineering Services"
+        internalLinks={[
+          { label: 'Custom Software Development', href: '/services/custom-software' },
+          { label: 'AI Development', href: '/services/ai-development' },
+          { label: 'Data Analytics', href: '/services/data-analytics' },
+          { label: 'Workflow Automation', href: '/services/workflow-automation' },
+          { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+          { label: 'Contact OXAVYN', href: '/contact' },
+        ]}
+      />
     </div>
   );
 }

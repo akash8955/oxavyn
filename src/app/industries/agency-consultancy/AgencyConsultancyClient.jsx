@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import DynamicMedia from '@/components/DynamicMedia';
 import ResponsiveVideo from '@/components/ResponsiveVideo';
+import ServiceSeoAppendix from '@/components/ServiceSeoAppendix';
 
 export default function AgencyConsultancyClient() {
   const [formData, setFormData] = useState({
@@ -166,7 +167,7 @@ export default function AgencyConsultancyClient() {
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <DynamicMedia page="INDUSTRIES" section="Agencies" title="Beyond Projects" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="Agencies" title="Beyond Projects" alt="Agency lifecycle software connecting clients, projects, teams, and billing operations" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -217,7 +218,7 @@ export default function AgencyConsultancyClient() {
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                <DynamicMedia page="INDUSTRIES" section="Agencies" title="Turn Every Client" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="Agencies" title="Turn Every Client" alt="Consultancy CRM interface showing lead pipeline, client profiles, and proposal status" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -279,7 +280,7 @@ export default function AgencyConsultancyClient() {
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
               <div style={{ minHeight: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <DynamicMedia page="INDUSTRIES" section="Agencies" title="Client Relationships" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+                <DynamicMedia page="INDUSTRIES" section="Agencies" title="Client Relationships" alt="Agency project tracking, team allocation, and ERP operations dashboard" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
               </div>
             </motion.div>
           </div>
@@ -369,7 +370,7 @@ export default function AgencyConsultancyClient() {
 
             {/* MEDIA SIDE */}
             <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="std-media-side">
-              <DynamicMedia page="INDUSTRIES" section="Agencies" title="Financial Intelligence" alt="Media" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
+              <DynamicMedia page="INDUSTRIES" section="Agencies" title="Financial Intelligence" alt="Agency business intelligence dashboard tracking revenue, client utilization, and project margins" style={{ width: '100%', height: '100%', minHeight: '350px', objectFit: 'cover', borderRadius: '12px' }} />
             </motion.div>
           </div>
 
@@ -521,6 +522,97 @@ export default function AgencyConsultancyClient() {
         </div>
       </section>
 
+
+      <ServiceSeoAppendix
+        compact
+        summaryLabel="Explore Agency Software, Client Portals, FAQs & Related Solutions"
+        eyebrow="AGENCY & CONSULTANCY SOFTWARE & FAQ"
+        sections={[
+          {
+            heading: 'Technology That Helps Agencies Manage and Grow Their Operations',
+            paragraphs: [
+              'Agencies and consultancy firms balance multiple client accounts, active deliverables, internal teams, deadlines, and external communication daily. Managing that work across separate spreadsheets and chat threads introduces avoidable bottlenecks.',
+              'OXAVYN develops custom software solutions around the way agencies actually operate—organising client relationships, unifying project workflows, and integrating existing business tools.',
+            ],
+          },
+          {
+            heading: 'Our Software Development Services for Agencies',
+            bullets: [
+              'Custom Agency Management Software — organise accounts, internal tasks, deliverables, and operations',
+              'Client Portal Development — secure logins for project updates, shared documents, and service requests',
+              'CRM Development for Agencies — track enquiries, proposals, follow-ups, and client histories',
+              'Project and Task Management Systems — structured task assignments, milestones, and team coordination',
+              'Workflow Automation — automate task routing, approvals, reminders, and follow-up steps',
+              'Business Dashboard Development — monitor project progress, revenue, and team workload clearly',
+              'Third-Party Integrations — connect compatible CRM, billing, communication, and productivity APIs',
+            ],
+          },
+          {
+            heading: 'Software Solutions for Different Types of Agencies & Problems Solved',
+            bullets: [
+              'Supports digital marketing agencies, web development agencies, IT consultancies, creative studios, recruitment agencies, and professional service firms',
+              'Connects disconnected business applications so data stays synchronised cleanly',
+              'Replaces fragmented spreadsheets with centralised client records and task visibility',
+              'Reduces repetitive manual coordination and structures client communication via client portals',
+            ],
+          },
+          {
+            heading: 'Why Choose OXAVYN for Agency Software Development?',
+            bullets: [
+              'Custom applications engineered around your exact agency workflow',
+              'Client portals, agency CRM, and project tracking unified cleanly',
+              'Automated repetitive notifications, approvals, and handoffs',
+              'Third-party API integration with compatible business platforms',
+              'Responsive UX across desktop and mobile with scalable architecture',
+            ],
+          },
+        ]}
+        processHeading="Our Software Development Process"
+        processSteps={[
+          'Understand your agency business model and client workflow',
+          'Identify operational bottlenecks across projects and teams',
+          'Define software features, client portal access, and internal roles',
+          'Design the application and clean relational database architecture',
+          'Develop the core software, dashboards, and third-party APIs',
+          'Test security, role permissions, and deploy cleanly',
+          'Iterate and refine capabilities based on team and client feedback',
+        ]}
+        faqs={[
+          {
+            q: 'Can OXAVYN develop custom software for digital agencies?',
+            a: 'Yes. OXAVYN develops custom agency management software covering client records, project milestones, team task tracking, and executive reporting.',
+          },
+          {
+            q: 'Can you build a client portal for my consultancy?',
+            a: 'Yes. Custom client portals can feature role-based authentication, live project progress views, shared documents, approval requests, and support tickets.',
+          },
+          {
+            q: 'Can an agency CRM be customised?',
+            a: 'Yes. An agency CRM can be built or customised around your lead capture sources, proposal pipeline stages, and account follow-up workflows.',
+          },
+          {
+            q: 'Can you automate agency workflows?',
+            a: 'Yes. Repetitive steps such as onboarding checklists, task assignments, approval alerts, and client follow-up reminders can be automated.',
+          },
+          {
+            q: 'Can you integrate existing agency software?',
+            a: 'Yes. Compatible accounting, payment, CRM, email, and project tools can be connected when APIs, webhooks, or supported interfaces are available.',
+          },
+          {
+            q: 'Can you build software that grows with my agency?',
+            a: 'Yes. Architecture and modular features are designed to expand alongside new service lines, higher project volume, and larger teams.',
+          },
+        ]}
+        linksHeading="Related OXAVYN Agency & Engineering Solutions"
+        internalLinks={[
+          { label: 'Custom Software Development', href: '/services/custom-software' },
+          { label: 'Web Development', href: '/services/web-development' },
+          { label: 'CRM Automation', href: '/services/crm-automation' },
+          { label: 'Workflow Automation', href: '/services/workflow-automation' },
+          { label: 'Third-Party Integrations', href: '/services/third-party-integrations' },
+          { label: 'Business Intelligence', href: '/services/business-intelligence' },
+        ]}
+      />
     </div>
   );
 }
