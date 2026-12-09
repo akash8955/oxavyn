@@ -12,7 +12,7 @@ export const metadata = {
     siteName: "Oxavyn",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -24,7 +24,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Client Success Stories | Digital Transformation | OXAVYN",
     description: "Discover client success stories and digital transformation journeys involving technology, software, AI, automation and connected digital experiences.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    images: ["/images/logo.png"],
   },
 };
 

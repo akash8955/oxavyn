@@ -12,7 +12,7 @@ export const metadata = {
     siteName: "Oxavyn",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -24,7 +24,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Privacy Policy | OXAVYN",
     description: "Read the OXAVYN Privacy Policy to understand how information is collected, used, protected and managed across our website and services.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    images: ["/images/logo.png"],
   },
 };
 
@@ -444,7 +444,7 @@ export default function PrivacyPolicy() {
           <p style={{ lineHeight: '1.6', marginBottom: '1.5rem', color: 'var(--foreground)' }}>If you have questions, concerns, requests, or complaints regarding this Privacy Policy or the handling of personal information, you may use the relevant Contact or Enquiry functionality available on the OXAVYN website.</p>
           <h3 style={{ marginBottom: '1rem', color: 'var(--foreground)', fontSize: '1.25rem' }}>OXAVYN</h3>
           <p style={{ lineHeight: '1.6', marginBottom: '1rem', color: 'var(--foreground)' }}>Website: <a href="https://oxavyn.com" style={{ color: 'var(--accent-primary)', textDecoration: 'underline' }}>https://oxavyn.com</a></p>
-          <p style={{ lineHeight: '1.6', marginBottom: '1.5rem', color: 'var(--foreground)', fontWeight: 'bold' }}>© 2026 OXAVYN. All Rights Reserved.</p>
+          <p style={{ lineHeight: '1.6', marginBottom: '1.5rem', color: 'var(--foreground)', fontWeight: 'bold' }}>Â© 2026 OXAVYN. All Rights Reserved.</p>
 
         </div>
       </div>

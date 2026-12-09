@@ -1,18 +1,23 @@
 export const metadata = {
-  title: "CRM Automation Services | CRM Solutions | OXAVYN",
-  description: "Improve customer operations with CRM automation, lead workflows, customer journeys, integrations and intelligent business processes from OXAVYN.",
-  keywords: ["CRM automation services"],
+  title: "Custom CRM & ERP Solutions | CRM Automation Services",
+  description: "Improve customer and enterprise operations with custom CRM and ERP development, lead workflows, integrations, and intelligent business automation from OXAVYN Pvt. Ltd.",
+  keywords: [
+    "CRM and ERP development",
+    "Custom CRM and ERP Solutions",
+    "CRM automation services",
+    "OXAVYN Pvt. Ltd."
+  ],
   alternates: {
     canonical: "https://oxavyn.com/services/crm-automation"
   },
   openGraph: {
-    title: "CRM Automation Services | CRM Solutions | OXAVYN",
-    description: "Improve customer operations with CRM automation, lead workflows, customer journeys, integrations and intelligent business processes from OXAVYN.",
+    title: "Custom CRM & ERP Solutions | OXAVYN Pvt. Ltd.",
+    description: "Improve customer and enterprise operations with custom CRM and ERP development, lead workflows, integrations, and intelligent business automation from OXAVYN Pvt. Ltd.",
     url: "https://oxavyn.com/services/crm-automation",
-    siteName: "Oxavyn",
+    siteName: "OXAVYN Pvt. Ltd.",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -22,11 +27,12 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CRM Automation Services | CRM Solutions | OXAVYN",
-    description: "Improve customer operations with CRM automation, lead workflows, customer journeys, integrations and intelligent business processes from OXAVYN.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    title: "Custom CRM & ERP Solutions | OXAVYN Pvt. Ltd.",
+    description: "Improve customer and enterprise operations with custom CRM and ERP development, lead workflows, integrations, and intelligent business automation from OXAVYN Pvt. Ltd.",
+    images: ["/images/logo.png"],
   },
 };
+
 export default function Layout({ children }) {
   return children;
 }

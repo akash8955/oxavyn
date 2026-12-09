@@ -12,7 +12,7 @@ export const metadata = {
     siteName: "Oxavyn",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -24,7 +24,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "OXAVYN Help Center | Technology & Service Support",
     description: "Find answers and helpful information about OXAVYN services, projects, technology solutions, student programs and digital products.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    images: ["/images/logo.png"],
   },
 };
 

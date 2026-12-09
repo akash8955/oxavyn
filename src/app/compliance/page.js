@@ -12,7 +12,7 @@ export const metadata = {
     siteName: "Oxavyn",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -24,7 +24,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Compliance & Data Protection | OXAVYN",
     description: "Learn about OXAVYN's approach to privacy, data protection, security, responsible AI, transparency and customer data handling.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    images: ["/images/logo.png"],
   },
 };
 
@@ -350,7 +350,7 @@ export default function Compliance() {
             <li style={{ marginBottom: '0.5rem' }}><strong>Accountability:</strong> We take privacy and security concerns seriously and continuously work to improve our practices.</li>
           </ul>
 
-          <p style={{ lineHeight: '1.6', marginBottom: '1.5rem', color: 'var(--foreground)', fontWeight: 'bold' }}>© 2026 OXAVYN. All Rights Reserved.</p>
+          <p style={{ lineHeight: '1.6', marginBottom: '1.5rem', color: 'var(--foreground)', fontWeight: 'bold' }}>Â© 2026 OXAVYN. All Rights Reserved.</p>
 
         </div>
       </div>

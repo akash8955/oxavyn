@@ -15,7 +15,7 @@ export const metadata = {
     siteName: "Oxavyn",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -27,7 +27,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Business Process Automation Services | OXAVYN",
     description: "OXAVYN helps businesses automate processes, connect systems, reduce repetitive work and create more efficient digital operations.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    images: ["/images/logo.png"],
   },
 };
 export default async function Layout({ children }) {

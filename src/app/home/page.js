@@ -1,20 +1,32 @@
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  OG_IMAGE_PATH,
+  DEFAULT_SEO_TITLE,
+  DEFAULT_SEO_DESCRIPTION,
+  SEO_KEYWORDS,
+} from "../../lib/seo";
+
 export const metadata = {
-  title: "Oxavyn | Web, App & AI Solutions Company",
-  description: "Oxavyn builds modern websites, mobile applications, AI solutions and custom software that help businesses grow, automate operations and create better digital experiences.",
-  keywords: ["web app and AI solutions company","web development company","app development company","AI solutions company","software development company","digital solutions company"],
+  title: {
+    absolute: DEFAULT_SEO_TITLE,
+  },
+  description: DEFAULT_SEO_DESCRIPTION,
+  keywords: SEO_KEYWORDS,
   alternates: {
-    canonical: "https://oxavyn.com/"
+    canonical: `${SITE_URL}/`
   },
   openGraph: {
-    title: "Oxavyn | Web, App & AI Solutions Company",
-    description: "Oxavyn builds modern websites, mobile applications, AI solutions and custom software that help businesses grow, automate operations and create better digital experiences.",
-    url: "https://oxavyn.com/",
-    siteName: "Oxavyn",
+    title: DEFAULT_SEO_TITLE,
+    description: DEFAULT_SEO_DESCRIPTION,
+    url: `${SITE_URL}/`,
+    siteName: COMPANY_NAME,
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
+        alt: "OXAVYN Pvt. Ltd. - Custom Software & AI Integration Company",
       }
     ],
     locale: "en_US",
@@ -22,9 +34,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Oxavyn | Web, App & AI Solutions Company",
-    description: "Oxavyn builds modern websites, mobile applications, AI solutions and custom software that help businesses grow, automate operations and create better digital experiences.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    title: DEFAULT_SEO_TITLE,
+    description: DEFAULT_SEO_DESCRIPTION,
+    images: [OG_IMAGE_PATH],
   },
 };
 

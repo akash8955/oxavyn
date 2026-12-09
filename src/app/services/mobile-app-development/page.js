@@ -1,18 +1,18 @@
 export const metadata = {
-  title: "Mobile App Development Company in Jaipur | OXAVYN",
-  description: "Build scalable and user-focused mobile applications with OXAVYN, from product design and development to integrations and deployment.",
-  keywords: ["mobile app development company in Jaipur"],
+  title: "Custom Mobile App Development | App Development Company",
+  description: "Build scalable and user-focused mobile applications with OXAVYN Pvt. Ltd., from product design and iOS/Android engineering to API integrations and deployment.",
+  keywords: ["Mobile app development", "Custom Mobile App Development", "mobile app development company in Jaipur", "OXAVYN Pvt. Ltd."],
   alternates: {
     canonical: "https://oxavyn.com/services/mobile-app-development"
   },
   openGraph: {
-    title: "Mobile App Development Company in Jaipur | OXAVYN",
-    description: "Build scalable and user-focused mobile applications with OXAVYN, from product design and development to integrations and deployment.",
+    title: "Custom Mobile App Development | OXAVYN Pvt. Ltd.",
+    description: "Build scalable and user-focused mobile applications with OXAVYN Pvt. Ltd., from product design and iOS/Android engineering to API integrations and deployment.",
     url: "https://oxavyn.com/services/mobile-app-development",
-    siteName: "Oxavyn",
+    siteName: "OXAVYN Pvt. Ltd.",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -22,9 +22,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mobile App Development Company in Jaipur | OXAVYN",
-    description: "Build scalable and user-focused mobile applications with OXAVYN, from product design and development to integrations and deployment.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    title: "Custom Mobile App Development | OXAVYN Pvt. Ltd.",
+    description: "Build scalable and user-focused mobile applications with OXAVYN Pvt. Ltd., from product design and iOS/Android engineering to API integrations and deployment.",
+    images: ["/images/logo.png"],
   },
 };
 

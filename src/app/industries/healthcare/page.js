@@ -12,7 +12,7 @@ export const metadata = {
     siteName: "Oxavyn",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -24,7 +24,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Healthcare Technology Solutions | Healthcare Software | OXAVYN",
     description: "OXAVYN builds healthcare technology solutions including management systems, CRM, ERP, analytics, automation and connected digital experiences.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    images: ["/images/logo.png"],
   },
 };
 

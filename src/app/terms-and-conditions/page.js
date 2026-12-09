@@ -12,7 +12,7 @@ export const metadata = {
     siteName: "Oxavyn",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -24,7 +24,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Terms & Conditions | OXAVYN",
     description: "Read the OXAVYN Terms & Conditions governing website use, services, projects, payments, intellectual property and related responsibilities.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    images: ["/images/logo.png"],
   },
 };
 
@@ -252,7 +252,7 @@ export default function TermsAndConditions() {
           <h3 style={{ marginBottom: '1rem', color: 'var(--foreground)', fontSize: '1.25rem' }}>OXAVYN</h3>
           <p style={{ lineHeight: '1.6', marginBottom: '1rem', color: 'var(--foreground)' }}>Website: <a href="https://oxavyn.com" style={{ color: 'var(--accent-primary)', textDecoration: 'underline' }}>https://oxavyn.com</a></p>
           <p style={{ lineHeight: '1.6', marginBottom: '1rem', color: 'var(--foreground)' }}>Users may use the relevant Contact or Enquiry functionality available on the OXAVYN website for service-related or legal matters.</p>
-          <p style={{ lineHeight: '1.6', marginBottom: '1.5rem', color: 'var(--foreground)', fontWeight: 'bold' }}>© 2026 OXAVYN. All Rights Reserved.</p>
+          <p style={{ lineHeight: '1.6', marginBottom: '1.5rem', color: 'var(--foreground)', fontWeight: 'bold' }}>Â© 2026 OXAVYN. All Rights Reserved.</p>
 
         </div>
       </div>

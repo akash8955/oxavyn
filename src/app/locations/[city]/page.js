@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
       siteName: "Oxavyn",
       images: [
         {
-          url: "/images/oxavyn-digital-transformation.jpg",
+          url: "/images/logo.png",
           width: 1200,
           height: 630,
         }
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
       card: "summary_large_image",
       title: `Web, App & AI Development Company in ${city} | OXAVYN`,
       description: `OXAVYN provides web development, mobile app development, AI, custom software and digital solutions for businesses in ${city}.`,
-      images: ["/images/oxavyn-digital-transformation.jpg"],
+      images: ["/images/logo.png"],
     },
   };
 }

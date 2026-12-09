@@ -2,20 +2,20 @@ import { notFound } from 'next/navigation';
 import { getGlobalSettings } from '@/lib/globalData';
 
 export const metadata = {
-  title: "SaaS Development Company in Jaipur | OXAVYN",
-  description: "Build scalable SaaS products with OXAVYN, including product architecture, web applications, subscription systems, integrations and cloud-ready platforms.",
-  keywords: ["SaaS development company"],
+  title: "SaaS Product Development | SaaS Development Company",
+  description: "Build scalable SaaS platforms with OXAVYN Pvt. Ltd., including multi-tenant product architecture, web applications, subscription billing, API integrations, and cloud-ready systems.",
+  keywords: ["SaaS development", "SaaS Product Development", "SaaS development company", "OXAVYN Pvt. Ltd."],
   alternates: {
     canonical: "https://oxavyn.com/services/saas-development"
   },
   openGraph: {
-    title: "SaaS Development Company in Jaipur | OXAVYN",
-    description: "Build scalable SaaS products with OXAVYN, including product architecture, web applications, subscription systems, integrations and cloud-ready platforms.",
+    title: "SaaS Product Development | OXAVYN Pvt. Ltd.",
+    description: "Build scalable SaaS platforms with OXAVYN Pvt. Ltd., including multi-tenant product architecture, web applications, subscription billing, API integrations, and cloud-ready systems.",
     url: "https://oxavyn.com/services/saas-development",
-    siteName: "Oxavyn",
+    siteName: "OXAVYN Pvt. Ltd.",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -25,9 +25,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SaaS Development Company in Jaipur | OXAVYN",
-    description: "Build scalable SaaS products with OXAVYN, including product architecture, web applications, subscription systems, integrations and cloud-ready platforms.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    title: "SaaS Product Development | OXAVYN Pvt. Ltd.",
+    description: "Build scalable SaaS platforms with OXAVYN Pvt. Ltd., including multi-tenant product architecture, web applications, subscription billing, API integrations, and cloud-ready systems.",
+    images: ["/images/logo.png"],
   },
 };
 export default async function Layout({ children }) {

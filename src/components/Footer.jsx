@@ -296,7 +296,7 @@ export default function Footer({
       {/* Bottom Copyright Section */}
       <div className="footer-bottom">
         <div className="footer-bottom-container">
-          <p className="copyright">© 2026 Oxavyn. All rights reserved.</p>
+          <p className="copyright">© 2026 OXAVYN Pvt. Ltd. All rights reserved.</p>
           <div className="footer-legal-links">
             <Link href="/terms-and-conditions">Terms & Conditions</Link>
             <Link href="/privacy-policy">Privacy Policy</Link>

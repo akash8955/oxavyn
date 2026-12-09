@@ -1,5 +1,7 @@
-import { redirect } from "next/navigation";
+import HomePage, { metadata as homeMetadata } from "./home/page";
+
+export const metadata = homeMetadata;
 
 export default function Root() {
-  redirect("/home");
+  return <HomePage />;
 }

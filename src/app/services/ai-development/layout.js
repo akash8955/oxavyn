@@ -1,18 +1,24 @@
 export const metadata = {
-  title: "AI Development Company in Jaipur | AI Solutions | OXAVYN",
-  description: "OXAVYN develops practical AI solutions for businesses, including AI applications, intelligent workflows, AI assistants and business automation.",
-  keywords: ["AI development company in Jaipur"],
+  title: "AI Development & Integration Services | AI Development Company",
+  description: "OXAVYN Pvt. Ltd. develops practical AI solutions and AI integration services for businesses, including Generative AI, intelligent workflows, assistants, and automation.",
+  keywords: [
+    "AI development company",
+    "AI integration services",
+    "AI automation company",
+    "AI development company in Jaipur",
+    "OXAVYN Pvt. Ltd."
+  ],
   alternates: {
     canonical: "https://oxavyn.com/services/ai-development"
   },
   openGraph: {
-    title: "AI Development Company in Jaipur | AI Solutions | OXAVYN",
-    description: "OXAVYN develops practical AI solutions for businesses, including AI applications, intelligent workflows, AI assistants and business automation.",
+    title: "AI Development & Integration Services | OXAVYN Pvt. Ltd.",
+    description: "OXAVYN Pvt. Ltd. develops practical AI solutions and AI integration services for businesses, including Generative AI, intelligent workflows, assistants, and automation.",
     url: "https://oxavyn.com/services/ai-development",
-    siteName: "Oxavyn",
+    siteName: "OXAVYN Pvt. Ltd.",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -22,11 +28,12 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Development Company in Jaipur | AI Solutions | OXAVYN",
-    description: "OXAVYN develops practical AI solutions for businesses, including AI applications, intelligent workflows, AI assistants and business automation.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    title: "AI Development & Integration Services | OXAVYN Pvt. Ltd.",
+    description: "OXAVYN Pvt. Ltd. develops practical AI solutions and AI integration services for businesses, including Generative AI, intelligent workflows, assistants, and automation.",
+    images: ["/images/logo.png"],
   },
 };
+
 export default function Layout({ children }) {
   return children;
 }

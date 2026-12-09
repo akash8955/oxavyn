@@ -15,6 +15,7 @@ export default async function sitemap() {
   if (!showStudentSections) {
     hiddenRoutes.add('/students/internships');
     hiddenRoutes.add('/students/foundational-career');
+    hiddenRoutes.add('/students/skill-enhancement');
   }
   if (!showSaasDevelopment) hiddenRoutes.add('/services/saas-development');
   if (!showBusinessProcessAutomation) hiddenRoutes.add('/services/business-process-automation');
@@ -25,7 +26,6 @@ export default async function sitemap() {
     '/about',
     '/contact',
     '/careers',
-    '/services',
     '/services/web-development',
     '/services/mobile-app-development',
     '/services/custom-software',
@@ -39,29 +39,30 @@ export default async function sitemap() {
     '/services/workflow-automation',
     '/services/crm-automation',
     '/services/business-process-automation',
-    '/services/crm',
-    '/services/erp',
     '/services/third-party-integrations',
     '/students',
     '/students/internships',
     '/students/foundational-career',
-    '/industries',
+    '/students/skill-enhancement',
     '/industries/healthcare',
     '/industries/e-commerce',
     '/industries/education',
     '/industries/retail',
     '/industries/agency-consultancy',
-    '/resources',
-    '/insights',
+    '/locations/jaipur',
+    '/locations/noida',
+    '/locations/gurugram',
+    '/locations/alwar',
+    '/locations/rewari',
     '/blog',
     '/case-studies',
     '/client-success-stories',
     '/help-center',
-    '/technology-guide',
+    '/technology-guides',
     '/faq',
     '/privacy-policy',
     '/terms-and-conditions',
-    '/refund-cancellation-policy',
+    '/refund-and-cancellation',
     '/compliance',
   ];
 

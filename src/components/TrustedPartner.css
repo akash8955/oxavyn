@@ -10,6 +10,31 @@
   width: 100%;
 }
 
+.trusted-partner-eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4f46e5;
+  margin-bottom: 12px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.trusted-partner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trusted-partner-tagline {
+  margin-top: 24px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
 .trusted-partner-heading {
   font-size: 44px;
   font-weight: 600;

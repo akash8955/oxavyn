@@ -1,18 +1,24 @@
 export const metadata = {
-  title: "Web Development Company in Jaipur | OXAVYN",
-  description: "OXAVYN builds modern, responsive and scalable websites and web applications designed around business goals, user experience and long-term growth.",
-  keywords: ["web development company in Jaipur","website development company","web application development","custom web development"],
+  title: "Professional Website Development | Web Development Company",
+  description: "OXAVYN Pvt. Ltd. provides professional website development and custom web applications designed around scalability, security, and long-term business growth.",
+  keywords: [
+    "Professional website development",
+    "Web development company",
+    "web development company in Jaipur",
+    "custom web application development",
+    "OXAVYN Pvt. Ltd."
+  ],
   alternates: {
     canonical: "https://oxavyn.com/services/web-development"
   },
   openGraph: {
-    title: "Web Development Company in Jaipur | OXAVYN",
-    description: "OXAVYN builds modern, responsive and scalable websites and web applications designed around business goals, user experience and long-term growth.",
+    title: "Professional Website Development | OXAVYN Pvt. Ltd.",
+    description: "OXAVYN Pvt. Ltd. provides professional website development and custom web applications designed around scalability, security, and long-term business growth.",
     url: "https://oxavyn.com/services/web-development",
-    siteName: "Oxavyn",
+    siteName: "OXAVYN Pvt. Ltd.",
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: "/images/logo.png",
         width: 1200,
         height: 630,
       }
@@ -22,11 +28,12 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Development Company in Jaipur | OXAVYN",
-    description: "OXAVYN builds modern, responsive and scalable websites and web applications designed around business goals, user experience and long-term growth.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    title: "Professional Website Development | OXAVYN Pvt. Ltd.",
+    description: "OXAVYN Pvt. Ltd. provides professional website development and custom web applications designed around scalability, security, and long-term business growth.",
+    images: ["/images/logo.png"],
   },
 };
+
 export default function Layout({ children }) {
   return children;
 }

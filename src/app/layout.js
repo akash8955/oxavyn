@@ -4,6 +4,16 @@ import Footer from "../components/Footer";
 import "./globals.css";
 import { getGlobalMedia, getGlobalSettings } from '../lib/globalData';
 import { MediaProvider } from '../components/MediaProvider';
+import {
+  SITE_URL,
+  COMPANY_NAME,
+  OG_IMAGE_PATH,
+  DEFAULT_SEO_TITLE,
+  DEFAULT_SEO_DESCRIPTION,
+  SEO_KEYWORDS,
+  buildOrganizationSchema,
+  buildWebsiteSchema,
+} from '../lib/seo';
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,23 +26,24 @@ const outfit = Outfit({
 });
 
 export const metadata = {
-  metadataBase: new URL('https://oxavyn.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Oxavyn | Web, App & AI Solutions Company",
-    template: "%s | OXAVYN"
+    default: DEFAULT_SEO_TITLE,
+    template: "%s | OXAVYN Pvt. Ltd."
   },
-  description: "Oxavyn builds modern websites, mobile applications, AI solutions and custom software that help businesses grow, automate operations and create better digital experiences.",
-  keywords: ["web app and AI solutions company", "web development company", "app development company", "AI solutions company", "software development company", "digital solutions company"],
+  description: DEFAULT_SEO_DESCRIPTION,
+  keywords: SEO_KEYWORDS,
   openGraph: {
-    title: "Oxavyn | Web, App & AI Solutions Company",
-    description: "Oxavyn builds modern websites, mobile applications, AI solutions and custom software that help businesses grow, automate operations and create better digital experiences.",
-    url: "https://oxavyn.com",
-    siteName: "Oxavyn",
+    title: DEFAULT_SEO_TITLE,
+    description: DEFAULT_SEO_DESCRIPTION,
+    url: SITE_URL,
+    siteName: COMPANY_NAME,
     images: [
       {
-        url: "/images/oxavyn-digital-transformation.jpg",
+        url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
+        alt: "OXAVYN Pvt. Ltd. - Custom Software & AI Integration Company",
       }
     ],
     locale: "en_US",
@@ -40,17 +51,21 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Oxavyn | Web, App & AI Solutions Company",
-    description: "Oxavyn builds modern websites, mobile applications, AI solutions and custom software that help businesses grow, automate operations and create better digital experiences.",
-    images: ["/images/oxavyn-digital-transformation.jpg"],
+    title: DEFAULT_SEO_TITLE,
+    description: DEFAULT_SEO_DESCRIPTION,
+    images: [OG_IMAGE_PATH],
   },
   icons: {
     icon: [
-      { url: '/images/favicon.png?v=2', type: 'image/png' },
-      { url: '/favicon.ico?v=2', sizes: 'any' }
+      { url: '/icon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-96x96.png', sizes: '96x96', type: 'image/png' },
+      { url: '/icon-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon.ico', sizes: '48x48', type: 'image/x-icon' }
     ],
-    shortcut: '/images/favicon.png?v=2',
-    apple: '/images/favicon.png?v=2',
+    shortcut: '/favicon.ico',
+    apple: [
+      { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }
+    ],
   },
 };
 
@@ -80,13 +95,20 @@ export default async function RootLayout({ children }) {
     showHelpCenter,
   };
 
+  const organizationSchema = buildOrganizationSchema(footerData);
+  const websiteSchema = buildWebsiteSchema();
+
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable}`}>
       <head>
-        <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png?v=2" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon.png?v=2" />
-        <link rel="apple-touch-icon" href="/images/favicon.png?v=2" />
-        <link rel="shortcut icon" href="/images/favicon.png?v=2" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
       </head>
       <body>
         <MediaProvider initialMedia={allMedia}>
