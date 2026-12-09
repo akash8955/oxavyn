@@ -3,33 +3,43 @@
 import React, { useEffect, useState } from 'react';
 import './LoadingSlider.css';
 
-export default function LoadingSlider({ message = 'Loading Experience...' }) {
+export default function LoadingSlider({
+  message = 'Loading Experience...',
+  isDone = false,
+  isExiting = false,
+}) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (isDone) {
+      setProgress(100);
+      return;
+    }
+
     let rafId;
     const start = performance.now();
+    setProgress(8);
 
     const tick = (now) => {
       const elapsed = now - start;
-      // Smooth exponential approach from 0% toward 98% while route loads
-      const next = Math.min(98, Math.round(98 * (1 - Math.exp(-elapsed / 1100))));
+      // Smooth exponential approach from 8% toward 94% while waiting for ready/route completion
+      const next = Math.min(94, Math.max(8, Math.round(94 * (1 - Math.exp(-elapsed / 950)))));
       setProgress(next);
 
-      if (next < 98) {
+      if (next < 94) {
         rafId = requestAnimationFrame(tick);
       }
     };
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, [isDone]);
 
   return (
     <div
-      className="loading-slider-overlay"
+      className={`loading-slider-overlay ${isExiting ? 'is-exiting' : ''}`}
       role="status"
-      aria-busy="true"
+      aria-busy={!isDone}
       aria-live="polite"
       aria-label={message}
     >

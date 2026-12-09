@@ -1,6 +1,8 @@
+import React from 'react';
 import { Inter, Outfit } from "next/font/google";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import NavigationLoader from "../components/NavigationLoader";
 import "./globals.css";
 import { getGlobalMedia, getGlobalSettings } from '../lib/globalData';
 import { MediaProvider } from '../components/MediaProvider';
@@ -112,6 +114,7 @@ export default async function RootLayout({ children }) {
         />
       </head>
       <body>
+        <NavigationLoader />
         <MediaProvider initialMedia={allMedia}>
           <Navbar
             initialShowStudentSections={showStudentSections}
