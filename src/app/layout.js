@@ -41,7 +41,7 @@ export const metadata = {
         url: OG_IMAGE_PATH,
         width: 1200,
         height: 630,
-        alt: "OXAVYN - Custom Software, Website & AI Development Company",
+        alt: "OXAVYN Software Company - Custom Software, Website & AI Development",
       }
     ],
     locale: "en_US",

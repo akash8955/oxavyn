@@ -1,11 +1,11 @@
 export const SITE_URL = 'https://oxavyn.com';
 export const COMPANY_NAME = 'OXAVYN';
-export const COMPANY_OFFICIAL_NAME = 'OXAVYN Pvt. Ltd.';
+export const COMPANY_OFFICIAL_NAME = 'OXAVYN Software Company';
 export const OG_IMAGE_PATH = '/images/logo.png';
 
-export const DEFAULT_SEO_TITLE = 'OXAVYN | Custom Software, Website & AI Development Company';
+export const DEFAULT_SEO_TITLE = 'OXAVYN Software Company | Custom Software, Website & AI Development';
 export const DEFAULT_SEO_DESCRIPTION =
-  'OXAVYN builds custom business software, professional websites, web and mobile applications, AI-powered solutions and third-party integrations to help businesses grow.';
+  'OXAVYN Software Company builds custom business software, professional websites, web and mobile applications, AI-powered solutions and third-party integrations to help businesses grow.';
 
 export function buildOrganizationSchema(footerData) {
   const socials = footerData?.socials || {};
@@ -21,7 +21,7 @@ export function buildOrganizationSchema(footerData) {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: COMPANY_NAME,
-    alternateName: ['OXAVYN Pvt. Ltd.', 'OXAVYN Private Limited', 'Oxavyn'],
+    alternateName: ['OXAVYN Software Company', 'Oxavyn', 'Oxavyn Software'],
     url: `${SITE_URL}/`,
     logo: {
       '@type': 'ImageObject',
@@ -54,7 +54,7 @@ export function buildWebsiteSchema() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: COMPANY_NAME,
-    alternateName: ['OXAVYN Pvt. Ltd.', 'OXAVYN Private Limited'],
+    alternateName: ['OXAVYN Software Company', 'Oxavyn'],
     url: `${SITE_URL}/`,
   };
 }

@@ -38,10 +38,10 @@ export default function AboutEditorial() {
       <section style={{ padding: '4rem 2rem', background: '#f8fafc', textAlign: 'center' }}>
         <div className="banner-content fade-in-up" style={{ maxWidth: '800px', margin: '0 auto', color: '#111827' }}>
           <h1 style={{ fontSize: '3rem', fontWeight: 'bold', marginBottom: '1rem', color: '#111827' }}>
-            About OXAVYN Pvt. Ltd.
+            About OXAVYN Software Company
           </h1>
           <p style={{ fontSize: '1.2rem', color: '#4b5563', lineHeight: '1.6' }}>
-            OXAVYN Pvt. Ltd. (OXAVYN Private Limited) is a custom software development and AI integration company building scalable websites, mobile applications, SaaS platforms, and intelligent automation systems.
+            OXAVYN Software Company is a custom software development and AI integration company building scalable websites, mobile applications, SaaS platforms, and intelligent automation systems.
           </p>
         </div>
       </section>
@@ -79,7 +79,7 @@ export default function AboutEditorial() {
             </div>
 
             <p className="paragraph" style={{ color: '#475569', fontSize: '1.1rem', lineHeight: '1.8' }}>
-              At OXAVYN Pvt. Ltd., we combine modern technologies, innovative design, and advanced software engineering to deliver scalable, secure, and business-focused digital products—including custom software, web and mobile apps, Generative AI, CRM and ERP solutions, and third-party API integrations.
+              At OXAVYN Software Company, we combine modern technologies, innovative design, and advanced software engineering to deliver scalable, secure, and business-focused digital products—including custom software, web and mobile apps, Generative AI, CRM and ERP solutions, and third-party API integrations.
             </p>
             <p className="paragraph" style={{ color: '#475569', fontSize: '1.1rem', lineHeight: '1.8', marginTop: '1rem' }}>
               From startups to enterprises, we partner with visionary teams to streamline operations, automate workflows, and turn ambitious ideas into powerful digital experiences.

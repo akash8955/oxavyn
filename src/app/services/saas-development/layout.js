@@ -3,16 +3,16 @@ import { getGlobalSettings } from '@/lib/globalData';
 
 export const metadata = {
   title: "SaaS Product Development | SaaS Development Company",
-  description: "Build scalable SaaS platforms with OXAVYN Pvt. Ltd., including multi-tenant product architecture, web applications, subscription billing, API integrations, and cloud-ready systems.",
-  keywords: ["SaaS development", "SaaS Product Development", "SaaS development company", "OXAVYN Pvt. Ltd."],
+  description: "Build scalable SaaS platforms with OXAVYN Software Company, including multi-tenant product architecture, web applications, subscription billing, API integrations, and cloud-ready systems.",
+  keywords: ["SaaS development", "SaaS Product Development", "SaaS development company", "OXAVYN Software Company"],
   alternates: {
     canonical: "https://oxavyn.com/services/saas-development"
   },
   openGraph: {
-    title: "SaaS Product Development | OXAVYN Pvt. Ltd.",
-    description: "Build scalable SaaS platforms with OXAVYN Pvt. Ltd., including multi-tenant product architecture, web applications, subscription billing, API integrations, and cloud-ready systems.",
+    title: "SaaS Product Development | OXAVYN Software Company",
+    description: "Build scalable SaaS platforms with OXAVYN Software Company, including multi-tenant product architecture, web applications, subscription billing, API integrations, and cloud-ready systems.",
     url: "https://oxavyn.com/services/saas-development",
-    siteName: "OXAVYN Pvt. Ltd.",
+    siteName: "OXAVYN",
     images: [
       {
         url: "/images/logo.png",
@@ -25,8 +25,8 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SaaS Product Development | OXAVYN Pvt. Ltd.",
-    description: "Build scalable SaaS platforms with OXAVYN Pvt. Ltd., including multi-tenant product architecture, web applications, subscription billing, API integrations, and cloud-ready systems.",
+    title: "SaaS Product Development | OXAVYN Software Company",
+    description: "Build scalable SaaS platforms with OXAVYN Software Company, including multi-tenant product architecture, web applications, subscription billing, API integrations, and cloud-ready systems.",
     images: ["/images/logo.png"],
   },
 };

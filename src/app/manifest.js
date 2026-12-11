@@ -1,9 +1,9 @@
 export default function manifest() {
   return {
-    name: 'OXAVYN Pvt. Ltd.',
+    name: 'OXAVYN Software Company',
     short_name: 'OXAVYN',
     description:
-      'OXAVYN Pvt. Ltd. is a custom software and AI integration company offering website development, mobile apps, AI solutions, SaaS platforms, and third-party API integrations.',
+      'OXAVYN Software Company is a custom software and AI integration company offering website development, mobile apps, AI solutions, SaaS platforms, and third-party API integrations.',
     start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',
